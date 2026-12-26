@@ -1,6 +1,10 @@
 # paper
 Data mining, web science, machine learning and so on.
 
+### Paper notes
+
+- [CHI 2026: データ × 可視化 × コミュニケーション](chi2026.md) (22 papers, in Japanese)
+
 ### List
 
 As of Dec 26, 2026. TBC: not confirmed on the official site. Blank: no information found.
