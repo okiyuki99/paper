@@ -23,15 +23,32 @@ FAccTは公平性・説明責任・透明性を扱う会議です。CHI 2026版�
 
 - 投稿は前年から21.3%増えた。
 - 「修正して再提出」は、この年に初めて導入された。採択論文の約3分の2（325本中216本）がこの段階を経ている。
-- 論文のほかに、参加型の企画「CRAFT」が20件、チュートリアルが22件、基調講演が3件ある。
 
 出典：[査読の振り返り](https://facct-blog.github.io/2026-06-22/review-process)、[受賞論文](https://facct-blog.github.io/2026-06-25/best-papers)（いずれも公式ブログ）、[公式プログラム](https://programs.sigchi.org/facct/2026)
 
-### 採択論文のテーマ
+### 公式の投稿トラック
 
-投稿時に著者が選んだ主な分野ごとの、採択論文の数です。分野ごとの投稿数は公表されていないため、採択率はわかりません。
+FAccTにも「リサーチトラック」「アプリケーショントラック」という分け方はありません。公式の募集は、発表の形式ごとに分かれています。
 
-| 分野（日本語は意訳） | 採択 | 割合 |
+| トラック | 内容 | 採択 |
+|---|---|---:|
+| Papers | 論文 | 325 |
+| CRAFT | 批評や実験を重視する参加型の企画 | 20 |
+| Tutorials | 講習 | 22 |
+| Socials | 関心や立場を共有する人の交流会 | 13 |
+| Doctoral Colloquium | 博士課程の学生向けの集まり | 未確認 |
+
+採択数は、論文が公式発表、ほかは公式プログラムの掲載数です。論文以外の投稿数と採択率は、公式の発表を見つけられませんでした。
+
+論文は投稿時に、本文を論文集に載せるArchivalと、要旨だけを載せるNon-archivalのどちらかを選びます。査読の手順は同じです。
+
+出典：[論文の募集要項](https://facctconference.org/2026/cfp.html)、[CRAFT](https://facctconference.org/2026/cfpcraft.html)、[Tutorials](https://facctconference.org/2026/cft.html)、[Socials](https://facctconference.org/2026/cfsocial.html)、[Doctoral Colloquium](https://facctconference.org/2026/callfordc.html)
+
+### 論文の公式分野（focus area）
+
+論文は、投稿時に著者が6つの分野から1つ以上を選びます。下の表は、主な分野ごとの採択数です。
+
+| 分野（日本語は参考訳） | 採択 | 割合 |
 |---|---:|---:|
 | Evaluations and evaluation practices<br>評価とその実践 | 115 | 35% |
 | Experiences and interactions<br>体験とやりとり | 78 | 24% |
@@ -40,21 +57,72 @@ FAccTは公平性・説明責任・透明性を扱う会議です。CHI 2026版�
 | Law and policy<br>法と政策 | 30 | 9% |
 | Normative foundations and implications<br>規範的な基礎と含意 | 30 | 9% |
 
-### セッション一覧
+出典：[分野の説明](https://facctconference.org/2026/cfp.html)、[採択数](https://facct-blog.github.io/2026-06-22/review-process)。分野ごとの投稿数と、各論文が選んだ分野は公開情報で確認できなかったため、分野ごとの採択率と、このメモの22本の分野はわかりません。
 
-論文セッションは55あります。左のテーマは、セッション名をもとにこのメモで付けたものです。
+### 論文セッション
 
-| テーマ | セッション | このメモの論文 |
-|---|---|---|
-| 公平性の測り方と偏り | Balancing Fairness, Performance, and Efficiency / Fairness Metrics and Mechanisms / Fairness, Data, and Uncertainty / Fairness, Risk, and Bias / Gender Bias in Generative AI / Intersectionality and Bias / Multiplicity | [12](#p12)、[14](#p14) |
-| 文化・言語・アイデンティティの表され方 | Cultural Bias and Representation / Disability Justice and AI Accessibility / Identity, Recognition, and Representation in AI Systems / Image and Facial Recognition Harms / LLMs, Language, and Accountability / Language, Translation, and Narrative | [10](#p10)、[15](#p15) |
-| 規制・監査・説明責任 | AI Governance: Registers and Regulatory Trade-Offs / Accountability / Auditing and Assurance of AI Systems / EU AI Act / Platform Governance / Red-teaming / Regulatory Frameworks for AI: Auctions, Simulation, Antitrust, and Identity / Rules and Recourse | [5](#p5)、[20](#p20) |
-| 行政・司法・医療・教育などの現場 | AI and the Justice System / Education, Youth, and AI / Emergency Management and Civic Tech / Healthcare and AI / Hiring by Algorithm / News, Media, and Fact-Checking / Public Sector AI Systems | [1](#p1)、[3](#p3)、[6](#p6)、[7](#p7)、[8](#p8)、[9](#p9)、[22](#p22) |
-| 人とAIの関わりと判断 | AI Companions, Sycophancy, and Delusion / Explainable AI / Human Judgment and Decision-making / Human-AI Collaboration, Reliance, and Oversight / Human-AI Interactions / Mental Health and AI / Privacy and Trust | [2](#p2)、[4](#p4)、[11](#p11)、[13](#p13)、[17](#p17) |
-| データ・文書化・開発の実務 | AI and Design / Documentation Frameworks, Recommender Systems, and AI Archives / Ecosystems of AI: Open Source and Leaderboards / Labeling and Annotation / Research and Academia / Responsible AI in Practice | [16](#p16)、[18](#p18)、[19](#p19) |
-| 参加・民主化・価値観 | Alignment / Democratizing AI / Imitation and Ethics / Morals and Norms / Participatory AI / Pluralistic Alignment | [21](#p21) |
-| 労働・環境・社会の力関係 | AI Hype and Myths / AI, Labor, and the Workplace / Climate and Energy Impacts / Energy and Sustainability / Gender-Based Violence and CSAM / Global Conflicts / Workers and Data Work |  |
-| AIエージェント | AI Agents |  |
+<details>
+<summary>公式プログラムの55セッションを開く（アルファベット順）</summary>
+
+かっこ内は、このメモで紹介した論文です。
+
+- Accountability（[20](#p20)）
+- AI Agents
+- AI and Design
+- AI and the Justice System
+- AI Companions, Sycophancy, and Delusion
+- AI Governance: Registers and Regulatory Trade-Offs（[5](#p5)）
+- AI Hype and Myths
+- AI, Labor, and the Workplace
+- Alignment
+- Auditing and Assurance of AI Systems
+- Balancing Fairness, Performance, and Efficiency
+- Climate and Energy Impacts
+- Cultural Bias and Representation（[10](#p10)）
+- Democratizing AI
+- Disability Justice and AI Accessibility
+- Documentation Frameworks, Recommender Systems, and AI Archives（[16](#p16)）
+- Ecosystems of AI: Open Source and Leaderboards
+- Education, Youth, and AI（[22](#p22)）
+- Emergency Management and Civic Tech（[7](#p7)）
+- Energy and Sustainability
+- EU AI Act
+- Explainable AI
+- Fairness Metrics and Mechanisms
+- Fairness, Data, and Uncertainty（[14](#p14)）
+- Fairness, Risk, and Bias
+- Gender Bias in Generative AI
+- Gender-Based Violence and CSAM
+- Global Conflicts
+- Healthcare and AI
+- Hiring by Algorithm
+- Human Judgment and Decision-making（[2](#p2)、[4](#p4)、[17](#p17)）
+- Human-AI Collaboration, Reliance, and Oversight
+- Human-AI Interactions（[11](#p11)）
+- Identity, Recognition, and Representation in AI Systems
+- Image and Facial Recognition Harms（[15](#p15)）
+- Imitation and Ethics
+- Intersectionality and Bias（[12](#p12)）
+- Labeling and Annotation
+- Language, Translation, and Narrative
+- LLMs, Language, and Accountability
+- Mental Health and AI
+- Morals and Norms
+- Multiplicity
+- News, Media, and Fact-Checking（[1](#p1)、[3](#p3)）
+- Participatory AI（[21](#p21)）
+- Platform Governance
+- Pluralistic Alignment
+- Privacy and Trust（[13](#p13)）
+- Public Sector AI Systems（[6](#p6)、[8](#p8)、[9](#p9)）
+- Red-teaming
+- Regulatory Frameworks for AI: Auctions, Simulation, Antitrust, and Identity
+- Research and Academia（[18](#p18)）
+- Responsible AI in Practice（[19](#p19)）
+- Rules and Recourse
+- Workers and Data Work
+
+</details>
 
 ## 22本を通して見えること
 
@@ -97,7 +165,7 @@ FAccTは公平性・説明責任・透明性を扱う会議です。CHI 2026版�
 | [21](#p21) | C | 検索結果の偏りに、利用者は気づけるか |  |
 | [22](#p22) | C | 未成年への広告規制は、画面の上で守られているか | 🏆 Best Paper |
 
-分類：A＝データやAIをどう伝えるか：開示と説明、B＝データは誰にとって有害か：指標・記録・公開、C＝データから行動・改善へ：届いた先で何が起きるか
+分類（このメモでの整理で、会議の公式分類ではない）：A＝データやAIをどう伝えるか：開示と説明、B＝データは誰にとって有害か：指標・記録・公開、C＝データから行動・改善へ：届いた先で何が起きるか
 
 ## A. データやAIをどう伝えるか：開示と説明
 
@@ -482,5 +550,5 @@ Sara Solarova, Matej Mosnar, Matus Tibensky ほか6名<br>
 - [4](#p4)は本文を入手できず、公式の要旨と著者の発表スライドをもとに書いた。数値は特に原文で確かめること。
 - 公開版は、FAccTの最終版と細部が異なる場合がある。
 - 「関心とのつながり」と「22本を通して見えること」は、このメモでの解釈であり、論文の主張そのものではない。
-- 「会議の概要」のセッションのテーマ分けは、セッション名だけを見てこのメモで行った。
+- 「会議の概要」の分類とセッション名は、公式サイトと公式プログラムのもの。
 - 作成：2026年12月27日
