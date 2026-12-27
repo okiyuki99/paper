@@ -8,6 +8,54 @@ FAccT 2026（2026年6月25〜28日、モントリオール）の論文から、�
 
 FAccTは公平性・説明責任・透明性を扱う会議です。CHI 2026版と比べると可視化そのものの研究は少なく、「誰にとって有害か」を扱う論文が厚くなっています。
 
+## 会議の概要
+
+| 項目 | FAccT 2026 | 参考：前年 |
+|---|---|---|
+| 論文の投稿数 | 985本（過去最多） | 812本 |
+| 採択数 | 325本 | |
+| 採択率 | 33% | |
+| 書類の不備などによる査読前の不採択 | 52本 | |
+| 1回目の査読の結果 | 採択 109本、修正して再提出 304本 | |
+| 再提出からの採択 | 216本（71%） | |
+| 受賞 | 🏆 Best Paper 3本、🏅 Honorable Mention 5本 | |
+| 論文セッション | 55 | |
+
+- 投稿は前年から21.3%増えた。
+- 「修正して再提出」は、この年に初めて導入された。採択論文の約3分の2（325本中216本）がこの段階を経ている。
+- 論文のほかに、参加型の企画「CRAFT」が20件、チュートリアルが22件、基調講演が3件ある。
+
+出典：[査読の振り返り](https://facct-blog.github.io/2026-06-22/review-process)、[受賞論文](https://facct-blog.github.io/2026-06-25/best-papers)（いずれも公式ブログ）、[公式プログラム](https://programs.sigchi.org/facct/2026)
+
+### 採択論文のテーマ
+
+投稿時に著者が選んだ主な分野ごとの、採択論文の数です。分野ごとの投稿数は公表されていないため、採択率はわかりません。
+
+| 分野（日本語は意訳） | 採択 | 割合 |
+|---|---:|---:|
+| Evaluations and evaluation practices<br>評価とその実践 | 115 | 35% |
+| Experiences and interactions<br>体験とやりとり | 78 | 24% |
+| Power and practice<br>権力と実践 | 40 | 12% |
+| System development and deployment<br>システムの開発と導入 | 32 | 10% |
+| Law and policy<br>法と政策 | 30 | 9% |
+| Normative foundations and implications<br>規範的な基礎と含意 | 30 | 9% |
+
+### セッション一覧
+
+論文セッションは55あります。左のテーマは、セッション名をもとにこのメモで付けたものです。
+
+| テーマ | セッション | このメモの論文 |
+|---|---|---|
+| 公平性の測り方と偏り | Balancing Fairness, Performance, and Efficiency / Fairness Metrics and Mechanisms / Fairness, Data, and Uncertainty / Fairness, Risk, and Bias / Gender Bias in Generative AI / Intersectionality and Bias / Multiplicity | [12](#p12)、[14](#p14) |
+| 文化・言語・アイデンティティの表され方 | Cultural Bias and Representation / Disability Justice and AI Accessibility / Identity, Recognition, and Representation in AI Systems / Image and Facial Recognition Harms / LLMs, Language, and Accountability / Language, Translation, and Narrative | [10](#p10)、[15](#p15) |
+| 規制・監査・説明責任 | AI Governance: Registers and Regulatory Trade-Offs / Accountability / Auditing and Assurance of AI Systems / EU AI Act / Platform Governance / Red-teaming / Regulatory Frameworks for AI: Auctions, Simulation, Antitrust, and Identity / Rules and Recourse | [5](#p5)、[20](#p20) |
+| 行政・司法・医療・教育などの現場 | AI and the Justice System / Education, Youth, and AI / Emergency Management and Civic Tech / Healthcare and AI / Hiring by Algorithm / News, Media, and Fact-Checking / Public Sector AI Systems | [1](#p1)、[3](#p3)、[6](#p6)、[7](#p7)、[8](#p8)、[9](#p9)、[22](#p22) |
+| 人とAIの関わりと判断 | AI Companions, Sycophancy, and Delusion / Explainable AI / Human Judgment and Decision-making / Human-AI Collaboration, Reliance, and Oversight / Human-AI Interactions / Mental Health and AI / Privacy and Trust | [2](#p2)、[4](#p4)、[11](#p11)、[13](#p13)、[17](#p17) |
+| データ・文書化・開発の実務 | AI and Design / Documentation Frameworks, Recommender Systems, and AI Archives / Ecosystems of AI: Open Source and Leaderboards / Labeling and Annotation / Research and Academia / Responsible AI in Practice | [16](#p16)、[18](#p18)、[19](#p19) |
+| 参加・民主化・価値観 | Alignment / Democratizing AI / Imitation and Ethics / Morals and Norms / Participatory AI / Pluralistic Alignment | [21](#p21) |
+| 労働・環境・社会の力関係 | AI Hype and Myths / AI, Labor, and the Workplace / Climate and Energy Impacts / Energy and Sustainability / Gender-Based Violence and CSAM / Global Conflicts / Workers and Data Work |  |
+| AIエージェント | AI Agents |  |
+
 ## 22本を通して見えること
 
 1. **詳しく見せるほど良い、とは限らない。** ニュースのAI利用は、詳しく開示した記事だけ信頼が下がる場合があった（[1](#p1)）。不確実性は、情報どうしの関係ごとに示すか単語ごとに示すかで、人の動きが変わった（[2](#p2)）。量より、どんな行動を助けたいかに合わせた粒度が設計になる。
@@ -434,4 +482,5 @@ Sara Solarova, Matej Mosnar, Matus Tibensky ほか6名<br>
 - [4](#p4)は本文を入手できず、公式の要旨と著者の発表スライドをもとに書いた。数値は特に原文で確かめること。
 - 公開版は、FAccTの最終版と細部が異なる場合がある。
 - 「関心とのつながり」と「22本を通して見えること」は、このメモでの解釈であり、論文の主張そのものではない。
+- 「会議の概要」のセッションのテーマ分けは、セッション名だけを見てこのメモで行った。
 - 作成：2026年12月27日
