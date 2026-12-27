@@ -92,13 +92,14 @@ As of Dec 26, 2026. Newest year first, in date order within each year. TBC: not 
 
 |学会|場所|日程|
 |---|---|---|
+|AAAI|Honolulu, HI, USA（ホノルル、アメリカ）|Jan 27 - Feb 1|
 |FAccT (旧称 FAT\*)|Atlanta, GA, USA（アトランタ、アメリカ）|Jan 29-31|
-|AAAI||Feb.|
-|WSDM||Feb.|
-|WebConf||Apr.|
-|CHI||Apr.|
+|WSDM|Melbourne, Australia（メルボルン、オーストラリア）|Feb 11-15|
 |InfoCom|Paris, France（パリ、フランス）|Apr 29 - May 2|
+|CHI|Glasgow, UK（グラスゴー、イギリス）|May 4-9|
+|WebConf|San Francisco, CA, USA（サンフランシスコ、アメリカ）|May 13-17|
 |NetSci|USA（アメリカ）|May 27-31|
+|ICML|Long Beach, CA, USA（ロングビーチ、アメリカ）|Jun 9-15|
 |ICWSM|Munich, Germany（ミュンヘン、ドイツ）|Jun 11-14|
 |IC2S2|Amsterdam, Netherlands（アムステルダム、オランダ）|Jul 17-20|
 |SIGIR|Paris, France（パリ、フランス）|Jul 21-25|
@@ -113,6 +114,5 @@ As of Dec 26, 2026. Newest year first, in date order within each year. TBC: not 
 |CIKM|Beijing, China（北京、中国）|Nov 3-7|
 |ICDM|Beijing, China（北京、中国）|Nov 8-11|
 |SocInfo|Doha, Qatar（ドーハ、カタール）|Nov 18-21|
+|NIPS|Vancouver, Canada（バンクーバー、カナダ）|Dec 8-14|
 |BigData|Los Angeles, CA, USA（ロサンゼルス、アメリカ）|Dec 9-12|
-|ICML||Dec.|
-|NIPS||Dec.|
