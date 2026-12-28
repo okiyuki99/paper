@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>論文の図解</title>
+<meta name="description" content="CHI 2026とFAccT 2026の論文を日本語で図解したページの一覧。">
+<style>
+:root { color-scheme: light dark; --ink: #1b2b44; --soft: #4a5b74; --line: #d5dde8; --bg: #fff; --c: #255ea2; --p: #70529a; }
+@media (prefers-color-scheme: dark) { :root { --ink: #e8effa; --soft: #b0bfd6; --line: #2c3c55; --bg: #121b28; --c: #7fb3f2; --p: #c3a5ec; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.85 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic Medium", Meiryo, sans-serif; line-break: strict; }
+main { max-width: 760px; margin: 0 auto; padding: clamp(2.5rem, 8vw, 5.5rem) 1.25rem 4rem; }
+h1 { font-size: clamp(1.8rem, 5vw, 2.5rem); line-height: 1.3; margin: 0 0 .6rem; }
+p { margin: 0; color: var(--soft); }
+ul { list-style: none; margin: 2.5rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+li { padding: 1.8rem 0; border-bottom: 1px solid var(--line); }
+h2 { font-size: clamp(1.2rem, 3.4vw, 1.5rem); line-height: 1.45; margin: 0 0 .5rem; word-break: auto-phrase; }
+h2 a { color: var(--c); text-underline-offset: .25em; text-decoration-thickness: 1px; }
+li:nth-child(2) h2 a { color: var(--p); }
+h2 a:hover { text-decoration-thickness: 3px; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.paper { margin-top: .7rem; font-size: .85rem; line-height: 1.65; overflow-wrap: anywhere; }
+footer { margin-top: 2rem; font-size: .85rem; }
+footer a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+<h1>論文の図解</h1>
+<p>論文の問い、方法、結果、限界を日本語の図解でまとめています。</p>
+<ul>
+<li>
+<h2><a href="visualization-style-guides.html">可視化スタイルガイドの合意と矛盾</a></h2>
+<p>53組織のガイドを比べ、グラフの描き方の助言がどこで一致し、どこで食い違うかを調べた研究。</p>
+<p class="paper" lang="en">Alvitta Ottley. Consensus and Contradictions: A Cross-Organizational Analysis of Visualization Style Guides. CHI 2026.</p>
+</li>
+<li>
+<h2><a href="user-aligned-explanations.html">利用者に寄せたAIの説明は判断を動かすか</a></h2>
+<p>AIの説明を利用者の判断基準に寄せると、判断と信頼がどう変わるかを167人で調べた実験。</p>
+<p class="paper" lang="en">Mingzhe Yang, Rina Kagawa, Yukino Baba. Do User-Aligned Explanations Steer Human Decisions? Context-Dependent Influence and Ethical Implications. FAccT 2026.</p>
+</li>
+</ul>
+<footer><p><a href="https://github.com/okiyuki99/paper">GitHubのリポジトリ</a>に、CHI 2026とFAccT 2026の論文メモもあります。</p></footer>
+</main>
+</body>
+</html>

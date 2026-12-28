@@ -5,6 +5,7 @@ Data mining, web science, machine learning and so on.
 
 - [CHI 2026: データ × 可視化 × コミュニケーション](chi2026.md) (22 papers, in Japanese)
 - [FAccT 2026: データ × 公平性 × コミュニケーション](facct2026.md) (22 papers, in Japanese)
+- [論文の図解](https://okiyuki99.github.io/paper/) (2 papers, in Japanese)
 
 ### List
 
