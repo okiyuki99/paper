@@ -489,7 +489,7 @@ body:has(#dark-mode:checked) { --c1: #4b8fdc; --c2: #d07a45; --cm: #66727d; }
 </tr>
 <tr>
 <td>変更後</td>
-<td>性別、年齢、重症度などで絞り込める。自分の病院と国の中央値を、色のはっきりした棒で比べられる</td>
+<td>性別、年齢、脳卒中の種類、治療で絞り込める。自分の病院と国の中央値を、色のはっきりした棒で比べられる</td>
 </tr>
 </tbody></table>
 <p>原論文の Fig. 1 と Fig. 2 に画面が載っている。この論文にはCC BYの表示がないので、本ページでは図を転載せず、言葉と描き直した図で説明する。</p>
@@ -533,6 +533,7 @@ body:has(#dark-mode:checked) { --c1: #4b8fdc; --c2: #d07a45; --cm: #66727d; }
 <p><span class="source-ref">（PDF pp. 8–9, §6.2）</span></p>
 <h2 id="section-4">4. 分析の流れ</h2>
 <figure class="reading-path"><figcaption><span class="figure-kicker">手順</span><strong>心当たりを確かめ、探り、説明する</strong><p>これまでの研究は、CQISの利用を探索的な分析とみることが多かった。この調査では、全員が確認から始めていた。</p></figcaption><ol><li><span class="path-index">01</span><div class="path-content"><div class="path-title"><h3>確認する</h3><span>最初</span></div><p>問題があると思う指標を調べ、前の四半期や他の病院と比べる。</p><dl><div><dt>こうする理由</dt><dd>医師は現場の知識から、すでに仮説を持っているため。</dd></div><div><dt>代償と仮定</dt><dd>見る指標の順番が決まっていると、予想外の問題は見落としやすい。</dd></div><div><dt>次の段階に渡すもの</dt><dd>悪化した指標</dd></div></dl><span class="source-badge">PDF p. 9, §6.3</span></div></li><li><span class="path-index">02</span><div class="path-content"><div class="path-title"><h3>探索する</h3><span>次</span></div><p>推移の図から外れた時期や患者を探す。ほかの指標も見て回る。</p><dl><div><dt>こうする理由</dt><dd>悪化の原因を考えるため。</dd></div><div><dt>次の段階に渡すもの</dt><dd>原因の候補</dd></div></dl><span class="source-badge">PDF pp. 9–10, §6.3</span></div></li><li><span class="path-index">03</span><div class="path-content"><div class="path-title"><h3>発表する</h3><span>最後</span></div><p>説明用の図を自分で作り、同僚や経営層に見せる。</p><dl><div><dt>こうする理由</dt><dd>改善には、ほかの人の納得と協力が必要になるため。</dd></div><div><dt>代償と仮定</dt><dd>RES-Q の図をそのまま使った人は15人だけだった。</dd></div><div><dt>この段階で残るもの</dt><dd>改善の計画</dd></div></dl><span class="source-badge">PDF p. 10, §6.3</span></div></li></ol></figure><p>「予想外の問題は見落としやすい」は、本ページで補った見方である。</p>
+<p>医師はデータをうのみにしているわけではない。55人は到着から10分未満で治療したというような、ありえない記録を現場の知識で除いていた。一方、RES-Q のデータや画面を信用できないという声はなかった。著者は、参加者の多くが自分でデータの収集と入力を取りまとめているためではないかとみる<span class="source-ref">（PDF pp. 9, 13, §6.3, §7.3）</span>。</p>
 <p>改善が必要かどうかの判断には、3つの基準がある。</p>
 <ol>
 <li>過去の自分の病院より悪化した、または伸びていない。</li>
@@ -542,7 +543,7 @@ body:has(#dark-mode:checked) { --c1: #4b8fdc; --c2: #d07a45; --cm: #66727d; }
 <p>どれを優先するかは人によって違い、時間と技能の制約から、多くの人は主に1つだけを使っていた<span class="source-ref">（PDF p. 10, §6.4.1）</span>。</p>
 <h2 id="section-5">5. 4つの困りごと</h2>
 <figure class="data-figure"><div class="figure-head"><div><span class="figure-kicker">本ページで描き直し · 原論文 §6.4 の人数</span><h3>多くの医師が、分析機能と表現力のある図を求めた</h3><p>その要望や状況を挙げた人数（全74人）</p></div><span class="source-badge">PDF pp. 10–12, §6.4</span></div><div class="bars-chart"><div class="bar-row"><div class="bar-label">指標を探すのが大変</div><div class="bar-track" role="img" aria-label="指標を探すのが大変：74人"><span class="bar-fill" style="width:100%"></span></div><div class="bar-values"><strong>74人</strong></div></div><div class="bar-row"><div class="bar-label">情報量の多い図を作りたい</div><div class="bar-track" role="img" aria-label="情報量の多い図を作りたい：69人"><span class="bar-fill" style="width:93.24%"></span></div><div class="bar-values"><strong>69人</strong></div></div><div class="bar-row"><div class="bar-label">システム内で分析したい</div><div class="bar-track" role="img" aria-label="システム内で分析したい：59人"><span class="bar-fill" style="width:79.73%"></span></div><div class="bar-values"><strong>59人</strong></div></div><div class="bar-row"><div class="bar-label">注意点を自動で知らせてほしい</div><div class="bar-track" role="img" aria-label="注意点を自動で知らせてほしい：54人"><span class="bar-fill" style="width:72.97%"></span></div><div class="bar-values"><strong>54人</strong></div></div><div class="bar-row"><div class="bar-label">分析を定期的に自動実行したい</div><div class="bar-track" role="img" aria-label="分析を定期的に自動実行したい：46人"><span class="bar-fill" style="width:62.16%"></span></div><div class="bar-values"><strong>46人</strong></div></div><div class="bar-row"><div class="bar-label">情報が複数の図に分かれている</div><div class="bar-track" role="img" aria-label="情報が複数の図に分かれている：29人"><span class="bar-fill" style="width:39.19%"></span></div><div class="bar-values"><strong>29人</strong></div></div><div class="bar-row"><div class="bar-label">図が多すぎて圧倒される</div><div class="bar-track" role="img" aria-label="図が多すぎて圧倒される：22人"><span class="bar-fill" style="width:29.73%"></span></div><div class="bar-values"><strong>22人</strong></div></div><div class="bar-axis" aria-hidden="true"><span>0</span><span>74人</span></div></div><details class="chart-table"><summary>図の数値を表で見る</summary><table><thead><tr><th>項目</th><th>値（人）</th></tr></thead><tbody><tr><th>指標を探すのが大変</th><td>74</td></tr><tr><th>情報量の多い図を作りたい</th><td>69</td></tr><tr><th>システム内で分析したい</th><td>59</td></tr><tr><th>注意点を自動で知らせてほしい</th><td>54</td></tr><tr><th>分析を定期的に自動実行したい</th><td>46</td></tr><tr><th>情報が複数の図に分かれている</th><td>29</td></tr><tr><th>図が多すぎて圧倒される</th><td>22</td></tr></tbody></table></details><figcaption class="data-note">10回の調査は質問の内容が違う。挙げなかった人が、必要ないと答えたとは限らない。</figcaption></figure><h3>干し草の山から針を探す</h3>
-<p>74人全員が改善点を探す作業を干し草の山から針を探すことにたとえた。指標が多いうえに、基準も3つある。患者の種類ごとに比べれば、組み合わせはさらに増える。患者を分けた比較を実際にしていたのは、分析が得意な5人だけだった。</p>
+<p>74人全員が改善点を探す作業を干し草の山から針を探すことにたとえた。指標が多いうえに、基準も3つある。患者の種類ごとに比べれば、組み合わせはさらに増える。74人全員が、自分の病院には治療の難しい患者の種類があると話した。それでも、患者を分けた比較を実際にしていたのは、分析が得意な5人だけだった。変更後の画面では患者を絞り込めるが、一度に見られるのは1つの集団だけで、集団どうしを比べにくい。</p>
 <p>54人は注意が必要な指標を自動で示す機能を求めた。3つの基準のどれに当てはまるかを、印で示すという案である。</p>
 <blockquote>
 <p>必要なことを、なぜダッシュボードが教えてくれないのだろう。データはすべてそこにある。（中略）全部を見たい気持ちは変わらないが、せめて注目すべき結果を強調してほしい。</p>
@@ -561,6 +562,7 @@ body:has(#dark-mode:checked) { --c1: #4b8fdc; --c2: #d07a45; --cm: #66727d; }
 
 <p>69人はこのような図やもっと複雑な図を作りたいが、技能、道具、時間が足りないと答えた。また、全員が自分は可視化の初心者だと申告している。</p>
 <h2 id="section-6">6. 著者の設計提案</h2>
+<p>著者は、同僚や経営層との話し合いを支えることがCQISの最も重要な役割だと考える。そのため、よくある質問に答えるグラフを増やすだけでは足りず、情報の多さや散らばりをかえって悪化させるおそれがあると述べる<span class="source-ref">（PDF p. 12, §7）</span>。</p>
 <table>
 <thead>
 <tr>
@@ -586,8 +588,8 @@ body:has(#dark-mode:checked) { --c1: #4b8fdc; --c2: #d07a45; --cm: #66727d; }
 </tr>
 </tbody></table>
 <p>絞り込みや色のはっきりした比較の棒といった小さな変更でも、不満は減り、データを書き出す必要も減った。著者は分析画面を加える前に、利用者がどんな答えを探しているかを調べて画面に組み込むよう勧める<span class="source-ref">（PDF pp. 12–13, §7）</span>。</p>
-<p>一方、機能を増やすことには注意も要る。ある医師は選択肢の少ない最初の画面が最も役に立ったと話している<span class="source-ref">（PDF p. 10, §6.4.1）</span>。</p>
-<p>対話型AIは、多くの参加者が求めた機能である。ただし、著者はひな型や図の例を示すだけでも足りる可能性があるとし、どちらがよいかは今後の研究に委ねている<span class="source-ref">（PDF p. 13, §7.2）</span>。</p>
+<p>一方、機能を増やすことには注意も要る。ある医師は選択肢の少ない最初の画面が最も役に立ったと話している<span class="source-ref">（PDF p. 10, §6.4.1）</span>。これは2020年の聞き取りでの発言なので、上の表の「変更後」の画面についての評価ではない。</p>
+<p>対話型AIは、多くの参加者が求めた機能である。ChatGPTが広まる前の最初の5回でも、36人中25人が、人と話すようにシステムとやり取りしたいと答えていた<span class="source-ref">（PDF p. 11, §6.4.3）</span>。ただし、著者はひな型や図の例を示すだけでも足りる可能性があるとし、どちらがよいかは今後の研究に委ねている<span class="source-ref">（PDF p. 13, §7.2）</span>。</p>
 <h2 id="section-7">7. 数字を読むときの注意</h2>
 <h3>人数は割合として読まない</h3>
 <p>10回の調査は質問も活動の内容も違う。54人が知らせる機能を求めたことは、残りの20人が不要だと考えたことを意味しない。話題に出なかっただけかもしれない。人数は、その話が一部の人だけのものではないことを示す目安として読むのがよい。</p>
@@ -612,6 +614,14 @@ body:has(#dark-mode:checked) { --c1: #4b8fdc; --c2: #d07a45; --cm: #66727d; }
 <td>§6.4.2 では38人中35人、§6.4.3 では「2人を除く全員」</td>
 </tr>
 <tr>
+<td>ChatGPT公開後の人数</td>
+<td>本文では38人。2023年以降の4回の参加者は合計35人で、2022年の6回目を含めないと38人に届かない</td>
+</tr>
+<tr>
+<td>患者を分けた比較の要望</td>
+<td>§6.3 では11人、§6.4.1 では17人。数え方の違いは説明されていない</td>
+</tr>
+<tr>
 <td>地域別の人数</td>
 <td>合計すると76人になる</td>
 </tr>
@@ -626,10 +636,11 @@ body:has(#dark-mode:checked) { --c1: #4b8fdc; --c2: #d07a45; --cm: #66727d; }
 <p>最初の2つは著者も限界に挙げている<span class="source-ref">（PDF p. 14, §7.5）</span>。3つ目は本ページの補足である。</p>
 <h3>提案の効果は未検証</h3>
 <p>知らせる機能や自動の報告書は、参加者の要望と著者の提案である。診療の質が上がるかどうかは確かめていない。分析画面の試作品は、7人が短い課題で使っただけである<span class="source-ref">（PDF pp. 7, 13, §4.2, §7.1）</span>。</p>
-<p>自動の知らせには、知らせなかった問題を見落とす危険もある。参加者が結果を見直すと言っていても、忙しい日に続けられるかどうかは、使ってみなければわからない。この点は本ページの解釈である。</p>
+<p>自動の知らせには、知らせなかった問題を見落とす危険もある。論文の人物像の1つ、実務を優先するプリンスは、自動化に頼りすぎる危険を認めたうえで、早く情報を得るためなら仕方がないと考えている<span class="source-ref">（PDF p. 9, §6.2）</span>。参加者が結果を見直すと言っていても、忙しい日に続けられるかどうかは、使ってみなければわからない。この点は本ページの解釈である。</p>
 <h2 id="section-8">8. ほかのダッシュボードへの応用</h2>
 <p>著者は、診療の質を扱うほかの分野には結果の大部分が当てはまるとみる。一方、1人の患者や生徒を見る画面とは問題が違うという。扱うデータの量が多く、決まった対処法もなく、多くの関係者の納得が必要になるからである<span class="source-ref">（PDF pp. 13–14, §7.4）</span>。</p>
-<p>業務用のダッシュボードを見直すときには、次の点を確かめるとよい。論文の結果をもとに本ページで整理した。</p>
+<p>教育や経済など、医療以外の質を監視する仕組みには、結果は当てはまらないようだとも述べている。扱うデータが少なく、1ページに収まることが多いためである。ただし、医療以外の研究はまだ少ない。</p>
+<p>多くの指標を比べ、結果を関係者に説明する画面なら、次の点を確かめる手がかりになる。論文の結果をもとに本ページで整理したもので、医療以外での有効性は確かめられていない。</p>
 <ul>
 <li>「改善が必要」と判断する基準は何か。その基準との差が、画面にそのまま出ているか。</li>
 <li>利用者が毎回同じ手順で行っている計算は、保存して再実行できるか。</li>
