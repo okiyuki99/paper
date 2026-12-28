@@ -449,10 +449,10 @@ body:has(#dark-mode:checked) { --c1: #4b8fdc; --c2: #d07a45; --cm: #66727d; }
 .jv text.v { fill: var(--ink); font-size: 12px; font-weight: 700; }
 @media (max-width: 700px) { .jv-panels { grid-template-columns: 1fr; gap: 1.2rem; } .jv { padding-inline: .8rem; } }
 </style></head>
-<body data-theme="cobalt"><a class="skip-link" href="#content">本文へ移動</a><input class="source-toggle" id="show-sources" type="checkbox"><input class="theme-toggle" id="dark-mode" type="checkbox"><header class="topbar"><a class="brand" href="#top">PAPER / READING</a><span>図解で読む論文</span><label class="source-toggle-label" for="show-sources">出典の位置を表示</label><label class="theme-toggle-label" for="dark-mode">ダークモード</label><a href="#content">読み始める ↘</a></header><div id="top" class="hero"><div class="hero-inner"><div class="hero-copy"><div class="hero-kicker"><p class="eyebrow">論文の図解 · BRIEF READING</p><p class="eyebrow-time">約20分</p></div><h1>AIの助言者を増やすと判断は良くなるか</h1><p class="hero-sub">AIの助言者を1つから3つに増やすと、3つの課題のうち2つで正解率が上がった。5つに増やしても、1つの場合より有意に良くはならなかった。AIの意見がそろうほど人は多数意見に合わせ、大きく割れると自信も正解率も上がらなかった。</p><p class="hero-reader"><strong>想定する読者</strong> · HCIの研究者で、この論文をまだ読んでいない人。</p><div class="hero-goals"><p>読み終えたらできること</p><ul><li>助言者の数、意見のそろい方、人間らしさの影響を区別する</li><li>意見が割れたときに正解率が伸びない理由を複数挙げる</li><li>複数のAIの一致を、信頼の根拠にしてよいかを判断する</li></ul></div><a class="hero-link" href="#section-1">本文へ進む <span aria-hidden="true">↘</span></a></div><div class="hero-map"><p class="hero-map-title">論文の全体図 <span>01 — 05</span></p><ol><li><span class="hero-map-index">01</span><div><div class="hero-map-heading"><strong>問い</strong><b>1つ、3つ、5つ</b></div><p>複数のAIから助言を受けると、判断は正確になるのか、流されやすくなるのか。</p><span class="source-badge">PDF pp. 1–2, §1</span></div></li><li><span class="hero-map-index">02</span><div><div class="hero-map-heading"><strong>方法</strong><b>348人、50問ずつ</b></div><p>まず自分で答え、AIの助言を見たあとで最終的に答える。</p><span class="source-badge">PDF pp. 4–7, §3</span></div></li><li><span class="hero-map-index">03</span><div><div class="hero-map-heading"><strong>数</strong><b>3つで2課題が改善</b></div><p>5つに増やしても、1つの場合との有意差はなかった。</p><span class="source-badge">PDF p. 8, §4.2</span></div></li><li><span class="hero-map-index">04</span><div><div class="hero-map-heading"><strong>一致</strong><b>84% と 44%</b></div><p>収入の課題で多数意見に変えた割合。左は3つのAIの意見がそろった場合、右は2対1に分かれた場合。</p><span class="source-badge">PDF p. 11, Table 7</span></div></li><li><span class="hero-map-index">05</span><div><div class="hero-map-heading"><strong>人間らしさ</strong><b>正解率に差なし</b></div><p>顔写真や名前を付けても、正解率とAIへの依存は変わらなかった。</p><span class="source-badge">PDF p. 14, §5.2</span></div></li></ol><div class="hero-map-outcome"><span aria-hidden="true">↳</span><div><strong>助言者は扱える数に絞り、反対意見も見せる。</strong><span class="source-badge">PDF pp. 16–17, §6.6</span></div></div></div></div></div><div class="reading-shell"><nav class="toc" aria-label="目次"><input class="toc-toggle" id="toc-open" type="checkbox"><div class="toc-head"><div class="toc-title">目次</div><label class="toc-toggle-label" for="toc-open">目次を開く（10章）</label></div><div class="toc-links"><a href="#section-1">1. 複数のAIに聞く場面</a><a href="#section-2">2. 実験の設計</a><a href="#section-3">3. 助言者の数</a><a href="#section-4">4. 意見のそろい方</a><a href="#section-5">5. 人間らしい見せ方</a><a href="#section-6">6. 同調と多数決の違い</a><a href="#section-7">7. 数字を読むときの注意</a><a href="#section-8">8. AIの助言を設計する人への示唆</a><a href="#section-9">9. 理解の確認</a><a href="#section-10">10. 資料</a></div></nav><main id="content" class="article"><div class="article-inner"><!-- 確認記録
+<body data-theme="cobalt"><a class="skip-link" href="#content">本文へ移動</a><input class="source-toggle" id="show-sources" type="checkbox"><input class="theme-toggle" id="dark-mode" type="checkbox"><header class="topbar"><a class="brand" href="#top">PAPER / READING</a><span>図解で読む論文</span><label class="source-toggle-label" for="show-sources">出典の位置を表示</label><label class="theme-toggle-label" for="dark-mode">ダークモード</label><a href="#content">読み始める ↘</a></header><div id="top" class="hero"><div class="hero-inner"><div class="hero-copy"><div class="hero-kicker"><p class="eyebrow">論文の図解 · BRIEF READING</p><p class="eyebrow-time">約20分</p></div><h1>AIの助言者を増やすと判断は良くなるか</h1><p class="hero-sub">AIの助言者を1つから3つに増やすと、3つの課題のうち2つで正解率が上がった。5つに増やしても、1つの場合より有意に良くはならなかった。AIの意見がそろうほど人は多数意見に合わせ、大きく割れると自信も正解率も上がらなかった。</p><p class="hero-reader"><strong>想定する読者</strong> · HCIの研究者で、この論文をまだ読んでいない人。</p><div class="hero-goals"><p>読み終えたらできること</p><ul><li>助言者の数、意見のそろい方、人間らしさの影響を区別する</li><li>意見が割れたときに正解率が伸びない理由を複数挙げる</li><li>複数のAIの一致を、信頼の根拠にしてよいかを判断する</li></ul></div><a class="hero-link" href="#section-1">本文へ進む <span aria-hidden="true">↘</span></a></div><div class="hero-map"><p class="hero-map-title">論文の全体図 <span>01 — 05</span></p><ol><li><span class="hero-map-index">01</span><div><div class="hero-map-heading"><strong>問い</strong><b>1つ、3つ、5つ</b></div><p>複数のAIから助言を受けると、判断は正確になるのか、流されやすくなるのか。</p><span class="source-badge">PDF pp. 1–2, §1</span></div></li><li><span class="hero-map-index">02</span><div><div class="hero-map-heading"><strong>方法</strong><b>348人、50問ずつ</b></div><p>まず自分で答え、AIの助言を見たあとで最終的に答える。</p><span class="source-badge">PDF pp. 4–7, §3</span></div></li><li><span class="hero-map-index">03</span><div><div class="hero-map-heading"><strong>数</strong><b>3つで2課題が改善</b></div><p>5つに増やしても、1つの場合との有意差はなかった。</p><span class="source-badge">PDF p. 8, §4.2</span></div></li><li><span class="hero-map-index">04</span><div><div class="hero-map-heading"><strong>一致</strong><b>84% と 44%</b></div><p>収入の課題で多数意見に変えた割合。左は3つのAIの意見がそろった場合、右は2対1に分かれた場合。</p><span class="source-badge">PDF p. 11, Table 7</span></div></li><li><span class="hero-map-index">05</span><div><div class="hero-map-heading"><strong>人間らしさ</strong><b>正解率に差なし</b></div><p>顔写真や名前を付けても、正解率とAIへの依存は変わらなかった。</p><span class="source-badge">PDF p. 14, §5.2</span></div></li></ol><div class="hero-map-outcome"><span aria-hidden="true">↳</span><div><strong>助言者は扱える数に絞り、反対意見も見せる。</strong><span class="source-badge">PDF pp. 16–17, §6.6</span></div></div></div></div></div><div class="reading-shell"><nav class="toc" aria-label="目次"><input class="toc-toggle" id="toc-open" type="checkbox"><div class="toc-head"><div class="toc-title">目次</div><label class="toc-toggle-label" for="toc-open">目次を開く（11章）</label></div><div class="toc-links"><a href="#section-1">1. 複数のAIに聞く場面</a><a href="#section-2">2. 実験の設計</a><a href="#section-3">3. 助言者の数</a><a href="#section-4">4. 意見のそろい方</a><a href="#section-5">5. 人間らしい見せ方</a><a href="#section-6">6. 同調と多数決の違い</a><a href="#section-7">7. 数字を読むときの注意</a><a href="#section-8">8. AIの助言を設計する人への示唆</a><a href="#section-9">9. 引用文献で確かめたこと</a><a href="#section-10">10. 理解の確認</a><a href="#section-11">11. 資料</a></div></nav><main id="content" class="article"><div class="article-inner"><!-- 確認記録
 - 論文: Yuta Tsuchiya, Yukino Baba, "More Isn't Always Better: Balancing Decision Accuracy and Conformity Pressures in Multi-AI Advice", CHI '26, 21ページ, DOI 10.1145/3772318.3791648, CC BY 4.0
 - PDF SHA-256: 811db39912df702e7c850673377afefb051480ae89f3c6145482d0d033451307
-- 読んだ範囲: 本文§1–7、Fig. 1–12、Table 1–15、付録A。補足資料は読んでいない。
+- 読んだ範囲: 本文§1–7、Fig. 1–12、Table 1–15、付録A。補足資料の案内は本文にない。引用文献は5本を確かめた（一部2本、要旨3本。9章）。
 - 想定読者: HCIの研究者で、この論文を読んでいない人。
 - 本ページでの計算: Table 10 の前後の平均の差。
 - 掲載しなかった図: Fig. 11 は顔写真を含むため載せず、内容を文章で説明した。
@@ -647,8 +647,58 @@ body:has(#dark-mode:checked) { --c1: #4b8fdc; --c2: #d07a45; --cm: #66727d; }
 <li>一致の数と一緒に、AIどうしがどれだけ独立しているかも示すと、「5つ中5つが賛成」の重みを判断しやすくなる。</li>
 <li>ほぼ半々に割れたときは、助言者をさらに増やすより、「この問題はAIでは判断が難しい」と伝えるほうが役に立つ可能性がある。</li>
 </ul>
-<h2 id="section-9">9. 理解の確認</h2>
-<section class="understanding-check"><p class="figure-kicker">理解の確認</p><h3>結果を設計の判断に使う</h3><ol><li><p class="check-question">5つのAIの正解率が1つの場合と有意に違わなかった。「3つが最適な数だ」と結論してよいか。</p><p class="check-hint">3章</p><details><summary>答えを見る</summary><p>結論できない。比べたのは1つ、3つ、5つだけで、再犯の課題では3つでも差がなかった。著者も最適な数を固定せず、課題と利用者に合わせて調整するよう勧めている。</p><span class="source-badge">PDF pp. 8, 16, §4.2.1, §6.6</span></details></li><li><p class="check-question">3対2に割れた問題で正解率が上がらなかった理由を、「混乱」以外に1つ挙げる。</p><p class="check-hint">7章の図</p><details><summary>答えを見る</summary><p>多数意見の正解率が0.41〜0.57と低く、従っても正解しにくかったこと。割れる問題はもともと難しいとも考えられる。</p><span class="source-badge">PDF pp. 10–11, §4.3.1, Fig. 8</span></details></li><li><p class="check-question">同じ会社のモデルから作った5つのAIが、全員同じ答えを出した。どれだけ信頼を上げてよいか。</p><p class="check-hint">6章</p><details><summary>答えを見る</summary><p>5人の独立した専門家の一致と同じようには扱えない。学習データや偏りを共有していれば、同じ間違いをする可能性がある。別の根拠で確かめる必要がある。</p><span class="source-badge">PDF p. 16, §6.3 をもとにした解釈</span></details></li></ol></section><h2 id="section-10">10. 資料</h2>
+<h2 id="section-9">9. 引用文献で確かめたこと</h2>
+<p>複数のAIや集団の影響について、論文が根拠にした研究を確かめた。</p>
+<table>
+<thead>
+<tr>
+<th>文献</th>
+<th>読んだ範囲</th>
+<th>わかったこと</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://arxiv.org/abs/2411.04578">Song ほか, 2025</a></td>
+<td>要旨、結果の一部、考察、限界</td>
+<td>94人が1つ、3つ、5つのAIと社会問題を話し合った。反対の立場のAIに寄った意見の変化が1つの場合より有意に大きかったのは、3つの場合だけだった</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2401.07058">Lu ほか, 2024</a></td>
+<td>要旨、考察</td>
+<td>AIの助言に2つ目の意見をいつも添えると、AIへの頼りすぎは減り、正しい助言を無視することは増えた</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1145/3442627">Salomons ほか, 2021</a></td>
+<td>要旨</td>
+<td>63人が3台のロボットとゲームをした。正しいと信じて合わせる同調と、圧力による同調の両方が見られた</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1073/pnas.1008636108">Lorenz ほか, 2011</a></td>
+<td>要旨</td>
+<td>144人の実験。他人の推定を知ると意見の幅が狭まり、集団の正確さは上がらないまま自信が高まった</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1037/a0015145">Soll &amp; Larrick, 2009</a></td>
+<td>要旨</td>
+<td>人は2つの推定の平均を取るより、どちらかを選びがちだった。多くの参加者は、いつも平均したほうが正確だった</td>
+</tr>
+</tbody></table>
+<h3>AIの数と影響の強さ</h3>
+<p>Song らの実験でも、AIを増やすほど意見が変わるわけではなかった。AIが反対の立場を取ったとき、3つの場合は1つの場合より意見が大きく変わったが、5つの場合には有意差がなかった。圧力は5つの場合にも1つの場合より強く感じられていた。Song らは、強い圧力への反発が起きたと解釈している。</p>
+<p>一方、AIが参加者と同じ立場を取ると、5つの場合に意見が最も極端になった。3つの場合との差は有意である。</p>
+<p>正解率が5つで伸びなかった理由として、Tsuchiya と Baba は意見の割れによる混乱を挙げる。Song らの実験ではAIの意見がいつもそろっていたので、混乱は理由にならない。2つの研究で似た結果が出ても、同じ仕組みが働いたとは限らない。この比較は本ページの解釈である。</p>
+<h3>一致は正しさの手がかりになるか</h3>
+<p>Song らの参加者は、AIの数が増えると圧力を強く感じたが、AIの意見を正しさの手がかりとみなす程度には有意差がなかった。Salomons らのロボットの実験では、両方の同調が見られた。</p>
+<p>Song らが扱ったのは正解のない社会問題である。正解のある予測課題では、AIの一致が正しさの手がかりとして働いた可能性がある。6章の「集計と同調が混ざっている」という著者の見方は、課題の種類によって割合が変わるかもしれない。</p>
+<h3>いつ別の意見を見せるか</h3>
+<p>Lu らの実験では、参加者が必要なときだけ人の意見を求められるようにすると、正しい助言の無視を増やさずに頼りすぎを減らせる場合があった。ただし、効果が見られたのは、その意見がAIと比較的よく一致する場合に限られる。助言者の数を決めることに加えて、利用者が見る時期を選べるようにする設計も候補になる。</p>
+<h3>読めなかった資料</h3>
+<ul>
+<li>論文の本文に補足資料の案内はない。</li>
+<li>同調の古典である Asch (1956)、文化による違いを総括した Bond と Smith (1996)、複数の助言の使い方を調べた Yaniv と Milyavsky (2007) は入手できなかった。</li>
+</ul>
+<h2 id="section-10">10. 理解の確認</h2>
+<section class="understanding-check"><p class="figure-kicker">理解の確認</p><h3>結果を設計の判断に使う</h3><ol><li><p class="check-question">5つのAIの正解率が1つの場合と有意に違わなかった。「3つが最適な数だ」と結論してよいか。</p><p class="check-hint">3章</p><details><summary>答えを見る</summary><p>結論できない。比べたのは1つ、3つ、5つだけで、再犯の課題では3つでも差がなかった。著者も最適な数を固定せず、課題と利用者に合わせて調整するよう勧めている。</p><span class="source-badge">PDF pp. 8, 16, §4.2.1, §6.6</span></details></li><li><p class="check-question">3対2に割れた問題で正解率が上がらなかった理由を、「混乱」以外に1つ挙げる。</p><p class="check-hint">7章の図</p><details><summary>答えを見る</summary><p>多数意見の正解率が0.41〜0.57と低く、従っても正解しにくかったこと。割れる問題はもともと難しいとも考えられる。</p><span class="source-badge">PDF pp. 10–11, §4.3.1, Fig. 8</span></details></li><li><p class="check-question">同じ会社のモデルから作った5つのAIが、全員同じ答えを出した。どれだけ信頼を上げてよいか。</p><p class="check-hint">6章</p><details><summary>答えを見る</summary><p>5人の独立した専門家の一致と同じようには扱えない。学習データや偏りを共有していれば、同じ間違いをする可能性がある。別の根拠で確かめる必要がある。</p><span class="source-badge">PDF p. 16, §6.3 をもとにした解釈</span></details></li></ol></section><h2 id="section-11">11. 資料</h2>
 <ul>
 <li>Yuta Tsuchiya and Yukino Baba. 2026. <em>More Isn&#39;t Always Better: Balancing Decision Accuracy and Conformity Pressures in Multi-AI Advice.</em> In Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems (CHI &#39;26), April 13–17, 2026, Barcelona, Spain. ACM. 21ページ。<a href="https://doi.org/10.1145/3772318.3791648">https://doi.org/10.1145/3772318.3791648</a></li>
 <li>関連する図解：<a href="user-aligned-explanations.html">利用者に寄せたAIの説明は判断を動かすか</a>。同じ3種類の課題で、AIの説明の見せ方を扱う。</li>

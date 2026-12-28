@@ -451,10 +451,10 @@ body:has(#dark-mode:checked) { --c1: #4b8fdc; --c2: #d07a45; --cm: #66727d; }
 .jv text.v { fill: var(--ink); font-size: 12px; font-weight: 700; }
 @media (max-width: 700px) { .jv-panels { grid-template-columns: 1fr; gap: 1.2rem; } .jv { padding-inline: .8rem; } }
 </style></head>
-<body data-theme="cobalt"><a class="skip-link" href="#content">本文へ移動</a><input class="source-toggle" id="show-sources" type="checkbox"><input class="theme-toggle" id="dark-mode" type="checkbox"><header class="topbar"><a class="brand" href="#top">PAPER / READING</a><span>図解で読む論文</span><label class="source-toggle-label" for="show-sources">出典の位置を表示</label><label class="theme-toggle-label" for="dark-mode">ダークモード</label><a href="#content">読み始める ↘</a></header><div id="top" class="hero"><div class="hero-inner"><div class="hero-copy"><div class="hero-kicker"><p class="eyebrow">論文の図解 · BRIEF READING</p><p class="eyebrow-time">約20分</p></div><h1>棒グラフの軸の切り詰めは課題によって効果が変わる</h1><p class="hero-sub">棒グラフの軸を0以外から始めると、比率を答える課題では誤りが増えた。一方、条件に合う棒を選ぶ課題では誤りが減った。著者は、切り詰めを一律に禁じず、用途ごとに判断するよう提案する。</p><p class="hero-reader"><strong>想定する読者</strong> · HCIや可視化の研究者で、この論文をまだ読んでいない人。</p><div class="hero-goals"><p>読み終えたらできること</p><ul><li>切り詰めが有利な課題と不利な課題を区別する</li><li>データの範囲が狭いほど影響が大きくなる理由を説明する</li><li>データラベルが悪影響を消すという解釈の弱い点を挙げる</li></ul></div><a class="hero-link" href="#section-1">本文へ進む <span aria-hidden="true">↘</span></a></div><div class="hero-map"><p class="hero-map-title">論文の全体図 <span>01 — 05</span></p><ol><li><span class="hero-map-index">01</span><div><div class="hero-map-heading"><strong>問い</strong><b>7つの課題</b></div><p>切り詰めの害は、比率以外の課題でも起きるのか。</p><span class="source-badge">PDF pp. 3–4, §2.2, §3</span></div></li><li><span class="hero-map-index">02</span><div><div class="hero-map-heading"><strong>方法</strong><b>3つの実験</b></div><p>同じ人に、切り詰めたグラフと切り詰めないグラフの両方を見せて比べた。</p><span class="source-badge">PDF pp. 5–13, §4–6</span></div></li><li><span class="hero-map-index">03</span><div><div class="hero-map-heading"><strong>課題の差</strong><b>d −0.91 と +0.60</b></div><p>絞り込みの誤りは減り、比率の誤りは増えた。</p><span class="source-badge">PDF p. 7, §4.4</span></div></li><li><span class="hero-map-index">04</span><div><div class="hero-map-heading"><strong>範囲の差</strong><b>0.1で差、0.35で差なし</b></div><p>比率の誤りが増えたのは、データの範囲が狭いときだけだった。</p><span class="source-badge">PDF p. 10, §5.4</span></div></li><li><span class="hero-map-index">05</span><div><div class="hero-map-heading"><strong>ラベル</strong><b>d 0.04 と 0.02</b></div><p>ラベルを使った実験では、ラベルのないグラフでも比率の差が消えた。</p><span class="source-badge">PDF pp. 12–13, §6.4</span></div></li></ol><div class="hero-map-outcome"><span aria-hidden="true">↳</span><div><strong>比率が重要なら切り詰めを避け、そうでなければ用途とデータの範囲を見て決める。</strong><span class="source-badge">PDF p. 14, §7.1.4</span></div></div></div></div></div><div class="reading-shell"><nav class="toc" aria-label="目次"><input class="toc-toggle" id="toc-open" type="checkbox"><div class="toc-head"><div class="toc-title">目次</div><label class="toc-toggle-label" for="toc-open">目次を開く（10章）</label></div><div class="toc-links"><a href="#section-1">1. 広く共有された禁止の規則</a><a href="#section-2">2. 棒の長さと値のずれ</a><a href="#section-3">3. 3つの実験</a><a href="#section-4">4. 課題による違い</a><a href="#section-5">5. データの範囲による違い</a><a href="#section-6">6. データラベルの効果</a><a href="#section-7">7. 数字を読むときの注意</a><a href="#section-8">8. グラフを作る人への示唆</a><a href="#section-9">9. 理解の確認</a><a href="#section-10">10. 資料</a></div></nav><main id="content" class="article"><div class="article-inner"><!-- 確認記録
+<body data-theme="cobalt"><a class="skip-link" href="#content">本文へ移動</a><input class="source-toggle" id="show-sources" type="checkbox"><input class="theme-toggle" id="dark-mode" type="checkbox"><header class="topbar"><a class="brand" href="#top">PAPER / READING</a><span>図解で読む論文</span><label class="source-toggle-label" for="show-sources">出典の位置を表示</label><label class="theme-toggle-label" for="dark-mode">ダークモード</label><a href="#content">読み始める ↘</a></header><div id="top" class="hero"><div class="hero-inner"><div class="hero-copy"><div class="hero-kicker"><p class="eyebrow">論文の図解 · BRIEF READING</p><p class="eyebrow-time">約20分</p></div><h1>棒グラフの軸の切り詰めは課題によって効果が変わる</h1><p class="hero-sub">棒グラフの軸を0以外から始めると、比率を答える課題では誤りが増えた。一方、条件に合う棒を選ぶ課題では誤りが減った。著者は、切り詰めを一律に禁じず、用途ごとに判断するよう提案する。</p><p class="hero-reader"><strong>想定する読者</strong> · HCIや可視化の研究者で、この論文をまだ読んでいない人。</p><div class="hero-goals"><p>読み終えたらできること</p><ul><li>切り詰めが有利な課題と不利な課題を区別する</li><li>データの範囲が狭いほど影響が大きくなる理由を説明する</li><li>データラベルが悪影響を消すという解釈の弱い点を挙げる</li></ul></div><a class="hero-link" href="#section-1">本文へ進む <span aria-hidden="true">↘</span></a></div><div class="hero-map"><p class="hero-map-title">論文の全体図 <span>01 — 05</span></p><ol><li><span class="hero-map-index">01</span><div><div class="hero-map-heading"><strong>問い</strong><b>7つの課題</b></div><p>切り詰めの害は、比率以外の課題でも起きるのか。</p><span class="source-badge">PDF pp. 3–4, §2.2, §3</span></div></li><li><span class="hero-map-index">02</span><div><div class="hero-map-heading"><strong>方法</strong><b>3つの実験</b></div><p>同じ人に、切り詰めたグラフと切り詰めないグラフの両方を見せて比べた。</p><span class="source-badge">PDF pp. 5–13, §4–6</span></div></li><li><span class="hero-map-index">03</span><div><div class="hero-map-heading"><strong>課題の差</strong><b>d −0.91 と +0.60</b></div><p>絞り込みの誤りは減り、比率の誤りは増えた。</p><span class="source-badge">PDF p. 7, §4.4</span></div></li><li><span class="hero-map-index">04</span><div><div class="hero-map-heading"><strong>範囲の差</strong><b>0.1で差、0.35で差なし</b></div><p>比率の誤りが増えたのは、データの範囲が狭いときだけだった。</p><span class="source-badge">PDF p. 10, §5.4</span></div></li><li><span class="hero-map-index">05</span><div><div class="hero-map-heading"><strong>ラベル</strong><b>d 0.04 と 0.02</b></div><p>ラベルを使った実験では、ラベルのないグラフでも比率の差が消えた。</p><span class="source-badge">PDF pp. 12–13, §6.4</span></div></li></ol><div class="hero-map-outcome"><span aria-hidden="true">↳</span><div><strong>比率が重要なら切り詰めを避け、そうでなければ用途とデータの範囲を見て決める。</strong><span class="source-badge">PDF p. 14, §7.1.4</span></div></div></div></div></div><div class="reading-shell"><nav class="toc" aria-label="目次"><input class="toc-toggle" id="toc-open" type="checkbox"><div class="toc-head"><div class="toc-title">目次</div><label class="toc-toggle-label" for="toc-open">目次を開く（11章）</label></div><div class="toc-links"><a href="#section-1">1. 広く共有された禁止の規則</a><a href="#section-2">2. 棒の長さと値のずれ</a><a href="#section-3">3. 3つの実験</a><a href="#section-4">4. 課題による違い</a><a href="#section-5">5. データの範囲による違い</a><a href="#section-6">6. データラベルの効果</a><a href="#section-7">7. 数字を読むときの注意</a><a href="#section-8">8. グラフを作る人への示唆</a><a href="#section-9">9. 引用文献で確かめたこと</a><a href="#section-10">10. 理解の確認</a><a href="#section-11">11. 資料</a></div></nav><main id="content" class="article"><div class="article-inner"><!-- 確認記録
 - 論文: Oen G McKinley, Alvitta Ottley, "Taking Truncation to Task: A Task-Based Exploration of Axis Truncation in Bar Charts", CHI '26, 16ページ, DOI 10.1145/3772318.3790617, CC BY 4.0
 - PDF SHA-256: 6aea43eb85df91827059d071647e083f3f21d1d93aef5cb6b7a1eac9bb312f8d
-- 読んだ範囲: 本文§1–8、Fig. 1–8、Table 1–7。補足資料と公開データは読んでいない。
+- 読んだ範囲: 本文§1–8、Fig. 1–8、Table 1–7。補足資料と公開データは入手できず、読んでいない。引用文献は5本を確かめた（全文3本、要旨2本。9章）。
 - 想定読者: HCIまたは可視化の研究者で、この論文を読んでいない人。
 - 本ページでの計算: 切り詰めの式から、棒の長さの比が20%になることを導いた。155/160の分母、Table 7の偏イータ二乗を検算した。
 - 操作できる図: 軸の始点とデータの範囲を動かす例。数値は本ページで作った。
@@ -610,8 +610,56 @@ a.addEventListener(&quot;input&quot;,draw);document.querySelectorAll(&quot;butto
 <p>著者は切り詰めを擁護しているわけではない。最適な切り詰め方は1つに決まらないので、用途ごとに利点と欠点を比べるよう求めている<span class="source-ref">（PDF p. 14, §7.1.4）</span>。</p>
 <figure class="mechanism-contrast"><figcaption><span class="figure-kicker">比較</span><strong>切り詰めを考える前に、読み手がすることを決める</strong><p>3つの実験の結果を、本ページで判断の手がかりに整理した。</p></figcaption><div class="contrast-grid"><section class="contrast-branch b0"><h3>0から始める</h3><p class="contrast-lead">比率を読ませる</p><dl><div><dt>対象</dt><dd>「2倍」「半分」が結論になる場面</dd></div><div><dt>判断のしかた</dt><dd>値の比が重要か</dd></div><div><dt>仕組み</dt><dd>得票数や生存率の比較など。データの範囲が狭いほど、切り詰めの害が大きい。</dd></div><div><dt>意味</dt><dd>範囲が小さいと比率の誤りが増えた</dd></div></dl><span class="source-badge">PDF pp. 7, 10, 14, §4.4, §5.4, §7.2</span></section><section class="contrast-branch b1"><h3>切り詰めを検討する</h3><p class="contrast-lead">条件に合う値を探させる</p><dl><div><dt>対象</dt><dd>基準を超えた月や項目を選ぶ場面</dd></div><div><dt>判断のしかた</dt><dd>細かい差の識別が必要か</dd></div><div><dt>仕組み</dt><dd>軸が0から始まらないことがわかるように示し、値のラベルも付ける。</dd></div><div><dt>意味</dt><dd>絞り込みの誤りが減った</dd></div></dl><span class="source-badge">PDF pp. 7, 10, 13, §4.4, §5.4, §6.6</span></section></div></figure><p>「軸が0から始まらないことを示す」という助言は本ページの補足で、この論文では試していない。論文が引用する先行研究では、切り詰めを目立たせても、差が大きく見える印象は必ずしも弱まらなかった<span class="source-ref">（PDF p. 4, §3）</span>。</p>
 <p>絞り込みでは、切り詰めの有無にかかわらず、ラベルが誤りを減らし、時間も短くした。棒の数が多くなければ、軸をどう描くかを決める前にラベルを付ける価値がある。</p>
-<h2 id="section-9">9. 理解の確認</h2>
-<section class="understanding-check"><p class="figure-kicker">理解の確認</p><h3>結果の読み方を確かめる</h3><ol><li><p class="check-question">実験1で、切り詰めの有無だけを見ると誤りに有意差がなかった。「切り詰めは無害」と言えるか。</p><p class="check-hint">4章の図</p><details><summary>答えを見る</summary><p>言えない。絞り込みでは誤りが減り、比率では増えたので、まとめると打ち消し合った。課題を分けないと影響が見えない。</p><span class="source-badge">PDF p. 7, §4.4</span></details></li><li><p class="check-question">データの範囲が狭いと、比率の誤りが増えやすいのはなぜか。</p><p class="check-hint">2章の計算</p><details><summary>答えを見る</summary><p>値の比は1に近いのに、切り詰めたグラフの棒の長さの比は小さくなるから。長さに頼って答えると、範囲が広いデータより大きくずれる。</p><span class="source-badge">PDF pp. 5, 8, 14, §4.1.3, §5.1.2, §7.1.2</span></details></li><li><p class="check-question">実験3の結果から「ラベルを付ければ比率の誤りを防げる」と結論するには、何が足りないか。</p><p class="check-hint">7章</p><details><summary>答えを見る</summary><p>ラベルなしのグラフだけを見る組が足りない。全員がラベル付きのグラフも見たので、差が消えた理由をラベルだけに絞れない。</p><span class="source-badge">PDF pp. 11–13, §6.3, §6.6</span></details></li></ol></section><h2 id="section-10">10. 資料</h2>
+<h2 id="section-9">9. 引用文献で確かめたこと</h2>
+<p>論文が引用する研究のうち、主張に関わる5本を確かめた。</p>
+<table>
+<thead>
+<tr>
+<th>文献</th>
+<th>読んだ範囲</th>
+<th>わかったこと</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://doi.org/10.1145/3613904.3642102">Long &amp; Kay, 2024</a></td>
+<td>全文</td>
+<td>差の課題では切り詰めの影響がほとんどなかった。比率を比べる課題では、大小関係を逆転させる切り詰めだけが正答率を12.5ポイント下げた</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1145/3313831.3376222">Correll ほか, 2020</a></td>
+<td>全文</td>
+<td>棒グラフでも折れ線でも、切り詰めるほど差が大きいと評価された。破線やぼかしで切り詰めを知らせても、有意には弱まらなかった</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.jarmac.2020.10.002">Yang ほか, 2021</a></td>
+<td>全文</td>
+<td>5つの実験の参加者の83.5%が、切り詰めた棒グラフの差を大きく評価した。事前の説明で影響は小さくなったが、残った</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1145/3290605.3300423">Ritchie ほか, 2019</a></td>
+<td>要旨</td>
+<td>操作の間だけ切り詰めて見せる方法で、誇張が一部の条件で減った</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1145/2702123.2702608">Pandey ほか, 2015</a></td>
+<td>要旨</td>
+<td>誤解を招く4種類の図を作り、どんな質問で読み違えるかを調べた</td>
+</tr>
+</tbody></table>
+<h3>切り詰めの程度の見方</h3>
+<p>7章で挙げたとおり、この論文は1つの式で切り詰めた軸だけを試した。Long と Kay は、切り詰めたあとも「どちらの増加率が大きいか」という関係が棒の長さの上で保たれるかどうかで、切り詰めを2つに分けた。関係が保たれる場合、比率を比べる課題の成績は切り詰めないグラフと同程度だった。</p>
+<p>どこまで切り詰めてよいかを考えるときは、切り取る量に加えて、比べる関係が逆転するかどうかも手がかりになる。ただし、比率の大きさを答える課題では、関係が保たれる切り詰めでも誤りが増える傾向があった。</p>
+<h3>正確に読めても残る印象</h3>
+<p>Correll らの3つ目の実験では、参加者は棒の値を読み取ってから、差の大きさを5段階で評価した。値を答えたあとでも、切り詰めたグラフの差は大きく評価された。</p>
+<p>McKinley と Ottley が測ったのは答えの正確さと速さである。正確に答えられる課題で切り詰めを使う場合も、「差が大きい」という印象は別に生じうる。2つの研究を組み合わせたこの読み方は本ページの解釈である。</p>
+<p>Yang らの実験では、統計学、心理学、経済学の博士課程の学生も、直前に説明を受けた状態で影響を受けた。Yang らは棒グラフの軸を切り詰めないよう勧め、McKinley と Ottley は用途ごとの判断を勧める。前者は差の印象、後者は課題の正確さを根拠にしている。</p>
+<h3>読めなかった資料</h3>
+<ul>
+<li>この論文の実験材料と事前登録は OSF にあるが、自動の読み取りを受け付けていないため確かめていない。</li>
+<li>軸の範囲を扱った Witt (2019) は入手できなかった。</li>
+</ul>
+<h2 id="section-10">10. 理解の確認</h2>
+<section class="understanding-check"><p class="figure-kicker">理解の確認</p><h3>結果の読み方を確かめる</h3><ol><li><p class="check-question">実験1で、切り詰めの有無だけを見ると誤りに有意差がなかった。「切り詰めは無害」と言えるか。</p><p class="check-hint">4章の図</p><details><summary>答えを見る</summary><p>言えない。絞り込みでは誤りが減り、比率では増えたので、まとめると打ち消し合った。課題を分けないと影響が見えない。</p><span class="source-badge">PDF p. 7, §4.4</span></details></li><li><p class="check-question">データの範囲が狭いと、比率の誤りが増えやすいのはなぜか。</p><p class="check-hint">2章の計算</p><details><summary>答えを見る</summary><p>値の比は1に近いのに、切り詰めたグラフの棒の長さの比は小さくなるから。長さに頼って答えると、範囲が広いデータより大きくずれる。</p><span class="source-badge">PDF pp. 5, 8, 14, §4.1.3, §5.1.2, §7.1.2</span></details></li><li><p class="check-question">実験3の結果から「ラベルを付ければ比率の誤りを防げる」と結論するには、何が足りないか。</p><p class="check-hint">7章</p><details><summary>答えを見る</summary><p>ラベルなしのグラフだけを見る組が足りない。全員がラベル付きのグラフも見たので、差が消えた理由をラベルだけに絞れない。</p><span class="source-badge">PDF pp. 11–13, §6.3, §6.6</span></details></li></ol></section><h2 id="section-11">11. 資料</h2>
 <ul>
 <li>Oen G McKinley and Alvitta Ottley. 2026. <em>Taking Truncation to Task: A Task-Based Exploration of Axis Truncation in Bar Charts.</em> In Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems (CHI &#39;26), April 13–17, 2026, Barcelona, Spain. ACM. 16ページ。<a href="https://doi.org/10.1145/3772318.3790617">https://doi.org/10.1145/3772318.3790617</a></li>
 <li>関連する図解：<a href="visualization-style-guides.html">可視化スタイルガイドの合意と矛盾</a>。軸を0から始める助言が、どれだけの組織に共有されているかを扱う。</li>

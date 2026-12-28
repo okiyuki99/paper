@@ -449,11 +449,11 @@ body:has(#dark-mode:checked) { --c1: #4b8fdc; --c2: #d07a45; --cm: #66727d; }
 .jv text.v { fill: var(--ink); font-size: 12px; font-weight: 700; }
 @media (max-width: 700px) { .jv-panels { grid-template-columns: 1fr; gap: 1.2rem; } .jv { padding-inline: .8rem; } }
 </style></head>
-<body data-theme="saffron"><a class="skip-link" href="#content">本文へ移動</a><input class="source-toggle" id="show-sources" type="checkbox"><input class="theme-toggle" id="dark-mode" type="checkbox"><header class="topbar"><a class="brand" href="#top">PAPER / READING</a><span>図解で読む論文</span><label class="source-toggle-label" for="show-sources">出典の位置を表示</label><label class="theme-toggle-label" for="dark-mode">ダークモード</label><a href="#content">読み始める ↘</a></header><div id="top" class="hero"><div class="hero-inner"><div class="hero-copy"><div class="hero-kicker"><p class="eyebrow">論文の図解 · BRIEF READING</p><p class="eyebrow-time">約20分</p></div><h1>脳卒中治療の質を測るダッシュボードで医師が困ること</h1><p class="hero-sub">脳卒中の診療データを集めるシステム RES-Q を使う医師74人は、改善すべき点を探し、同僚を説得する分析に苦労していた。著者は、問題を見つける作業を自動化し、会議での質問にその場で答えられる画面を作るよう提案する。</p><p class="hero-reader"><strong>想定する読者</strong> · HCIや可視化の研究者と、業務用ダッシュボードの設計者で、この論文をまだ読んでいない人。</p><div class="hero-goals"><p>読み終えたらできること</p><ul><li>医師がダッシュボードを使う分析の流れを説明する</li><li>4つの困りごとと、対応する機能を結び付ける</li><li>人数の報告をどこまで一般化できるかを判断する</li></ul></div><a class="hero-link" href="#section-1">本文へ進む <span aria-hidden="true">↘</span></a></div><div class="hero-map"><p class="hero-map-title">論文の全体図 <span>01 — 05</span></p><ol><li><span class="hero-map-index">01</span><div><div class="hero-map-heading"><strong>問い</strong><b>診療の質の監視</b></div><p>集めた診療データを改善に使うとき、医師は何につまずくのか。</p><span class="source-badge">PDF pp. 1–3, §1–2</span></div></li><li><span class="hero-map-index">02</span><div><div class="hero-map-heading"><strong>方法</strong><b>5年、10回、74人</b></div><p>34か国の神経内科医への聞き取りと作業会を重ねた。</p><span class="source-badge">PDF pp. 4–7, §4</span></div></li><li><span class="hero-map-index">03</span><div><div class="hero-map-heading"><strong>流れ</strong><b>確認、探索、発表</b></div><p>医師は心当たりを確かめることから始め、最後は同僚への説明に使っていた。</p><span class="source-badge">PDF pp. 9–10, §6.3</span></div></li><li><span class="hero-map-index">04</span><div><div class="hero-map-heading"><strong>困りごと</strong><b>4つ</b></div><p>探しにくい、繰り返しが多い、質問に答えられない、情報が散らばる。</p><span class="source-badge">PDF pp. 10–12, §6.4</span></div></li><li><span class="hero-map-index">05</span><div><div class="hero-map-heading"><strong>要望</strong><b>54人と59人</b></div><p>注意点を知らせる機能と、分析を保存して再実行する機能を求めた。</p><span class="source-badge">PDF pp. 10–11, §6.4.1–6.4.2</span></div></li></ol><div class="hero-map-outcome"><span aria-hidden="true">↳</span><div><strong>グラフを増やす前に、比較と確認の作業を減らす。</strong><span class="source-badge">PDF pp. 12–13, §7</span></div></div></div></div></div><div class="reading-shell"><nav class="toc" aria-label="目次"><input class="toc-toggle" id="toc-open" type="checkbox"><div class="toc-head"><div class="toc-title">目次</div><label class="toc-toggle-label" for="toc-open">目次を開く（10章）</label></div><div class="toc-links"><a href="#section-1">1. データを集めても改善につながらない</a><a href="#section-2">2. 5年間の調査</a><a href="#section-3">3. 使う人と相手</a><a href="#section-4">4. 分析の流れ</a><a href="#section-5">5. 4つの困りごと</a><a href="#section-6">6. 著者の設計提案</a><a href="#section-7">7. 数字を読むときの注意</a><a href="#section-8">8. ほかのダッシュボードへの応用</a><a href="#section-9">9. 理解の確認</a><a href="#section-10">10. 資料</a></div></nav><main id="content" class="article"><div class="article-inner"><!-- 確認記録
+<body data-theme="saffron"><a class="skip-link" href="#content">本文へ移動</a><input class="source-toggle" id="show-sources" type="checkbox"><input class="theme-toggle" id="dark-mode" type="checkbox"><header class="topbar"><a class="brand" href="#top">PAPER / READING</a><span>図解で読む論文</span><label class="source-toggle-label" for="show-sources">出典の位置を表示</label><label class="theme-toggle-label" for="dark-mode">ダークモード</label><a href="#content">読み始める ↘</a></header><div id="top" class="hero"><div class="hero-inner"><div class="hero-copy"><div class="hero-kicker"><p class="eyebrow">論文の図解 · BRIEF READING</p><p class="eyebrow-time">約20分</p></div><h1>脳卒中治療の質を測るダッシュボードで医師が困ること</h1><p class="hero-sub">脳卒中の診療データを集めるシステム RES-Q を使う医師74人は、改善すべき点を探し、同僚を説得する分析に苦労していた。著者は、問題を見つける作業を自動化し、会議での質問にその場で答えられる画面を作るよう提案する。</p><p class="hero-reader"><strong>想定する読者</strong> · HCIや可視化の研究者と、業務用ダッシュボードの設計者で、この論文をまだ読んでいない人。</p><div class="hero-goals"><p>読み終えたらできること</p><ul><li>医師がダッシュボードを使う分析の流れを説明する</li><li>4つの困りごとと、対応する機能を結び付ける</li><li>人数の報告をどこまで一般化できるかを判断する</li></ul></div><a class="hero-link" href="#section-1">本文へ進む <span aria-hidden="true">↘</span></a></div><div class="hero-map"><p class="hero-map-title">論文の全体図 <span>01 — 05</span></p><ol><li><span class="hero-map-index">01</span><div><div class="hero-map-heading"><strong>問い</strong><b>診療の質の監視</b></div><p>集めた診療データを改善に使うとき、医師は何につまずくのか。</p><span class="source-badge">PDF pp. 1–3, §1–2</span></div></li><li><span class="hero-map-index">02</span><div><div class="hero-map-heading"><strong>方法</strong><b>5年、10回、74人</b></div><p>34か国の神経内科医への聞き取りと作業会を重ねた。</p><span class="source-badge">PDF pp. 4–7, §4</span></div></li><li><span class="hero-map-index">03</span><div><div class="hero-map-heading"><strong>流れ</strong><b>確認、探索、発表</b></div><p>医師は心当たりを確かめることから始め、最後は同僚への説明に使っていた。</p><span class="source-badge">PDF pp. 9–10, §6.3</span></div></li><li><span class="hero-map-index">04</span><div><div class="hero-map-heading"><strong>困りごと</strong><b>4つ</b></div><p>探しにくい、繰り返しが多い、質問に答えられない、情報が散らばる。</p><span class="source-badge">PDF pp. 10–12, §6.4</span></div></li><li><span class="hero-map-index">05</span><div><div class="hero-map-heading"><strong>要望</strong><b>54人と59人</b></div><p>注意点を知らせる機能と、分析を保存して再実行する機能を求めた。</p><span class="source-badge">PDF pp. 10–11, §6.4.1–6.4.2</span></div></li></ol><div class="hero-map-outcome"><span aria-hidden="true">↳</span><div><strong>グラフを増やす前に、比較と確認の作業を減らす。</strong><span class="source-badge">PDF pp. 12–13, §7</span></div></div></div></div></div><div class="reading-shell"><nav class="toc" aria-label="目次"><input class="toc-toggle" id="toc-open" type="checkbox"><div class="toc-head"><div class="toc-title">目次</div><label class="toc-toggle-label" for="toc-open">目次を開く（11章）</label></div><div class="toc-links"><a href="#section-1">1. データを集めても改善につながらない</a><a href="#section-2">2. 5年間の調査</a><a href="#section-3">3. 使う人と相手</a><a href="#section-4">4. 分析の流れ</a><a href="#section-5">5. 4つの困りごと</a><a href="#section-6">6. 著者の設計提案</a><a href="#section-7">7. 数字を読むときの注意</a><a href="#section-8">8. ほかのダッシュボードへの応用</a><a href="#section-9">9. 引用文献で確かめたこと</a><a href="#section-10">10. 理解の確認</a><a href="#section-11">11. 資料</a></div></nav><main id="content" class="article"><div class="article-inner"><!-- 確認記録
 - 論文: Hamzah Ziadeh, Mathias Sand Kristensen, Lina Palaiodimou, Michal A Karlinski, Terry Quinn, Robert Mikulik, Hendrik Knoche, "“Alone and Adrift in Analytics” - Insights from Long-term Involvements with stroke Clinicians when Using Care Quality Monitoring Systems", CHI '26, 17ページ, DOI 10.1145/3772318.3790759
 - 権利: CC BYの表示がないため、原論文の図は転載していない。
 - PDF SHA-256: fde0e2d10497a97fd5963714a364d63cc55f634d32cd9dab256aa248f5900727
-- 読んだ範囲: 本文§1–8、Fig. 1–4、Table 1–4。補足資料は読んでいない。
+- 読んだ範囲: 本文§1–8、Fig. 1–4、Table 1–4。補足資料の案内は本文にない。引用文献は4本を確かめた（全文1本、大部分1本、一部1本、要旨1本。9章）。
 - 想定読者: HCIまたは可視化の研究者で、この論文を読んでいない人。
 - 本ページでの集計: 10回の参加者数の合計、地域別の人数の合計。引用は本ページで訳した。
 - 操作できる図: 使っていない。
@@ -647,8 +647,54 @@ body:has(#dark-mode:checked) { --c1: #4b8fdc; --c2: #d07a45; --cm: #66727d; }
 <li>画面を見た人が次に聞く質問は何か。その答えに何回の操作で届くか。</li>
 <li>利用者が説明のために作り直している図はどれか。作り直す理由は何か。</li>
 </ul>
-<h2 id="section-9">9. 理解の確認</h2>
-<section class="understanding-check"><p class="figure-kicker">理解の確認</p><h3>調査の結果を設計に使う</h3><ol><li><p class="check-question">医師の分析は、何があるかわからないまま探す作業から始まっていたか。</p><p class="check-hint">4章</p><details><summary>答えを見る</summary><p>いいえ。全員が、現場の知識から疑っている問題を確かめることから始めていた。その後に、推移の図から原因を探っていた。</p><span class="source-badge">PDF p. 9, §6.3</span></details></li><li><p class="check-question">54人が自動の知らせを求めた。「医師の73%が必要としている」と書いてよいか。</p><p class="check-hint">7章</p><details><summary>答えを見る</summary><p>避けたほうがよい。10回の調査は内容が違い、全員に同じ質問をした結果ではない。「74人のうち54人が提案した」と書くのが正確である。</p><span class="source-badge">PDF p. 10, §6.4.1</span></details></li><li><p class="check-question">RES-Q の図を発表でそのまま使った人が15人だけだったことは、何を示しているか。</p><p class="check-hint">4章と5章</p><details><summary>答えを見る</summary><p>画面の図は状況をつかむ役には立つが、同僚を説得するには足りない場合が多いと考えられる。推移、比較、目標を1枚にまとめるため、多くの人が図を作り直していた。</p><span class="source-badge">PDF pp. 10, 12, §6.3, §6.4.4</span></details></li></ol></section><h2 id="section-10">10. 資料</h2>
+<h2 id="section-9">9. 引用文献で確かめたこと</h2>
+<p>診療の質を見る仕組みの効果と使われ方について、論文が根拠にした研究を確かめた。</p>
+<table>
+<thead>
+<tr>
+<th>文献</th>
+<th>読んだ範囲</th>
+<th>わかったこと</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://doi.org/10.1136/bmjqs-2018-007784">Weggelaar-Jansen ほか, 2018</a></td>
+<td>全文</td>
+<td>オランダの12病院でダッシュボードの開発を調べた。11病院が信号機の色を使っていたが、長く赤が続くと利用者のやる気を失わせるという声があった</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1186/s13012-021-01088-1">Desveaux ほか, 2021</a></td>
+<td>要旨、方法、結果、考察</td>
+<td>カナダの家庭医14人への聞き取り。意欲はあっても、集計された値から次の行動を決めることが難しかった</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1371/journal.pone.0183667">Hoque ほか, 2017</a></td>
+<td>要旨、考察の一部</td>
+<td>診療の登録システムの効果の総説。多くは良い影響を報告したが、厳密に評価した研究は少なかった</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1145/3025453.3025942">Méndez ほか, 2017</a></td>
+<td>要旨</td>
+<td>図をひな型から作る道具と、部品から組み立てる道具を比べた。作業の進み方や、自分で作った感覚が変わった</td>
+</tr>
+</tbody></table>
+<h3>登録システムの効果</h3>
+<p>論文は診療の質を可視化することで患者の結果が改善してきたと述べ、Hoque らを引いている<span class="source-ref">（PDF p. 1, §1）</span>。この総説が選んだ17件のうち、生存率を扱ったのは4件で、良い影響を示したのは2件だった。多くは導入の前と後を比べた研究で、登録システムの効果を、同時に行われた研修などの活動と分けるのは難しいという。</p>
+<p>改善につながりうることの根拠にはなる。画面で見せることだけで結果がよくなる、とまでは言えない。</p>
+<h3>ほかの分野でも見られるつまずき</h3>
+<p>Desveaux らの家庭医も、自分の成績を同僚と比べたあと、何が原因かを突き止められずにいた。脳卒中の医師と同じように、図を見ることと行動を決めることの間でつまずいている。30人のうち9人は、結果の解釈を同僚などに手伝ってほしいと答えた。</p>
+<p>分析の機能を足すことに加えて、結果を一緒に読む相手や場を用意することも支援になりうる。この点は本ページの解釈である。</p>
+<h3>注意の印の付け方</h3>
+<p>6章の「注意が必要な指標に印を付ける」という提案には、Weggelaar-Jansen らの結果が参考になる。信号機の色を使った病院では、赤が続くと利用者が恥ずかしさを感じ、画面をもとに動かなくなることがあると報告された。中立的な色が勧められたが、実際に使っていたのは1病院だった。</p>
+<p>印を付けるときは悪い値を目立たせることと、改善の途中だと伝えることの両方を考える必要がある。</p>
+<h3>公開版のライセンスと読めなかった資料</h3>
+<ul>
+<li>著者が Zenodo に置いた<a href="https://zenodo.org/records/18300652">公開版</a>の登録情報には、CC BY 4.0 と記載されている。本文のPDFにはその表示がないため、本ページでは図を転載していない。</li>
+<li>論文の本文に補足資料の案内はない。</li>
+<li>診療の結果を医療者に返す方法の理論をまとめた Brown ほか (2019) と、RES-Q を紹介した Mikulik ほか (2017) は入手できなかった。</li>
+</ul>
+<h2 id="section-10">10. 理解の確認</h2>
+<section class="understanding-check"><p class="figure-kicker">理解の確認</p><h3>調査の結果を設計に使う</h3><ol><li><p class="check-question">医師の分析は、何があるかわからないまま探す作業から始まっていたか。</p><p class="check-hint">4章</p><details><summary>答えを見る</summary><p>いいえ。全員が、現場の知識から疑っている問題を確かめることから始めていた。その後に、推移の図から原因を探っていた。</p><span class="source-badge">PDF p. 9, §6.3</span></details></li><li><p class="check-question">54人が自動の知らせを求めた。「医師の73%が必要としている」と書いてよいか。</p><p class="check-hint">7章</p><details><summary>答えを見る</summary><p>避けたほうがよい。10回の調査は内容が違い、全員に同じ質問をした結果ではない。「74人のうち54人が提案した」と書くのが正確である。</p><span class="source-badge">PDF p. 10, §6.4.1</span></details></li><li><p class="check-question">RES-Q の図を発表でそのまま使った人が15人だけだったことは、何を示しているか。</p><p class="check-hint">4章と5章</p><details><summary>答えを見る</summary><p>画面の図は状況をつかむ役には立つが、同僚を説得するには足りない場合が多いと考えられる。推移、比較、目標を1枚にまとめるため、多くの人が図を作り直していた。</p><span class="source-badge">PDF pp. 10, 12, §6.3, §6.4.4</span></details></li></ol></section><h2 id="section-11">11. 資料</h2>
 <ul>
 <li>Hamzah Ziadeh, Mathias Sand Kristensen, Lina Palaiodimou, Michal A Karlinski, Terry Quinn, Robert Mikulik, and Hendrik Knoche. 2026. <em>&quot;Alone and Adrift in Analytics&quot; - Insights from Long-term Involvements with stroke Clinicians when Using Care Quality Monitoring Systems.</em> In Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems (CHI &#39;26), April 13–17, 2026, Barcelona, Spain. ACM. 17ページ。<a href="https://doi.org/10.1145/3772318.3790759">https://doi.org/10.1145/3772318.3790759</a></li>
 </ul>
