@@ -527,7 +527,7 @@ Nari Johnson, Elise Silva, Harrison Leon ほか4名<br>
 
 ## 選び方と確認の範囲
 
-- [FAccT 2025公式プログラム](https://programs.sigchi.org/facct/2025)に登録された論文217本の題名をすべて確認し、題名と要旨で絞り込んだ。網羅的なレビューではない。受賞は[公式サイト](https://facctconference.org/2025/awards.html)で確認した。
+- [FAccT 2025公式プログラム](https://programs.sigchi.org/facct/2025)に登録された論文217本の題名と要旨をすべて読んで選んだ（プログラムに要旨がなかった1本は、公開版の本文で確認した）。関心に近いかどうかは要旨からの判断なので、本文だけに書かれた関連する内容は見落としている可能性がある。受賞は[公式サイト](https://facctconference.org/2025/awards.html)で確認した。
 - 各論文は公開版の要旨、方法と結果の主要部分、考察、限界を中心に確認した。全文の精読ではないため、引用するときは原文に当たること。
 - 公開版は、[公式の採択論文リスト](https://facctconference.org/2025/acceptedpapers.html)からリンクされているPDF。
 - 「関心とのつながり」と「22本を通して見えること」は、このメモでの解釈であり、論文の主張そのものではない。
