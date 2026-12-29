@@ -6,118 +6,128 @@
 <title>論文の図解</title>
 <meta name="description" content="CHI 2026とFAccT 2026の論文を日本語で図解したページの一覧。">
 <style>
-:root { color-scheme: light dark; --ink: #1b2b44; --soft: #4a5b74; --line: #d5dde8; --bg: #fff; --c: #255ea2; --p: #70529a; --f: #2c6b55; --s: #8a5a12; }
-@media (prefers-color-scheme: dark) { :root { --ink: #e8effa; --soft: #b0bfd6; --line: #2c3c55; --bg: #121b28; --c: #7fb3f2; --p: #c3a5ec; --f: #86cdb2; --s: #e6b86a; } }
+:root { color-scheme: light dark; --ink: #1b2b44; --soft: #4a5b74; --line: #d5dde8; --bg: #fff; --c: #255ea2; }
+@media (prefers-color-scheme: dark) { :root { --ink: #e8effa; --soft: #b0bfd6; --line: #2c3c55; --bg: #121b28; --c: #7fb3f2; } }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.85 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic Medium", Meiryo, sans-serif; line-break: strict; }
 main { max-width: 760px; margin: 0 auto; padding: clamp(2.5rem, 8vw, 5.5rem) 1.25rem 4rem; }
 h1 { font-size: clamp(1.8rem, 5vw, 2.5rem); line-height: 1.3; margin: 0 0 .6rem; }
 p { margin: 0; color: var(--soft); }
-ul { list-style: none; margin: 2.5rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+section { margin-top: 3.5rem; }
+ul { list-style: none; margin: 1rem 0 0; padding: 0; border-top: 1px solid var(--line); }
 li { padding: 1.8rem 0; border-bottom: 1px solid var(--line); }
-h2 { font-size: clamp(1.2rem, 3.4vw, 1.5rem); line-height: 1.45; margin: 0 0 .5rem; word-break: auto-phrase; }
-h2 a { color: var(--c); text-underline-offset: .25em; text-decoration-thickness: 1px; }
-.plum h2 a { color: var(--p); }
-.forest h2 a { color: var(--f); }
-.saffron h2 a { color: var(--s); }
-h2 a:hover { text-decoration-thickness: 3px; }
+h2 { font-size: clamp(1.45rem, 4vw, 1.8rem); line-height: 1.4; margin: 0; }
+h2 span { margin-left: .7rem; font-size: .9rem; font-weight: 400; color: var(--soft); }
+h3 { font-size: clamp(1.1rem, 3vw, 1.3rem); line-height: 1.5; margin: 0 0 .5rem; word-break: auto-phrase; }
+h3 a { color: var(--c); text-underline-offset: .25em; text-decoration-thickness: 1px; }
+h3 a:hover { text-decoration-thickness: 3px; }
 a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 .paper { margin-top: .7rem; font-size: .85rem; line-height: 1.65; overflow-wrap: anywhere; }
 footer { margin-top: 2rem; font-size: .85rem; }
-footer a { color: inherit; }
+.tools { margin-top: .6rem; }
+.tools a, footer a { color: var(--c); text-underline-offset: .25em; }
 </style>
 </head>
 <body>
 <main>
 <h1>論文の図解</h1>
 <p>論文の問い、方法、結果、限界を日本語の図解でまとめています。</p>
+<p class="tools">図解は <a href="https://github.com/xiaofengShi/paper-reading-skill">paper-reading-skill</a> を使って作成し、日本語は <a href="https://github.com/nanaism/yomiyasu">yomiyasu</a> スキルで推敲しています。</p>
+<section aria-labelledby="chi2026">
+<h2 id="chi2026">CHI 2026<span>8本</span></h2>
 <ul>
 <li>
-<h2><a href="visualization-style-guides.html">可視化スタイルガイドの合意と矛盾</a></h2>
+<h3><a href="visualization-style-guides.html">可視化スタイルガイドの合意と矛盾</a></h3>
 <p>53組織のガイドを比べ、グラフの描き方の助言がどこで一致し、どこで食い違うかを調べた研究。</p>
 <p class="paper" lang="en">Alvitta Ottley. Consensus and Contradictions: A Cross-Organizational Analysis of Visualization Style Guides. CHI 2026.</p>
 </li>
 <li>
-<h2><a href="bar-chart-truncation.html">棒グラフの軸の切り詰めは課題によって効果が変わる</a></h2>
+<h3><a href="bar-chart-truncation.html">棒グラフの軸の切り詰めは課題によって効果が変わる</a></h3>
 <p>棒グラフの軸を0以外から始めたとき、値を読む、比べる、条件に合う棒を選ぶなど7つの課題で正確さと速さがどう変わるかを、3つの実験で調べた研究。</p>
 <p class="paper" lang="en">Oen G McKinley, Alvitta Ottley. Taking Truncation to Task: A Task-Based Exploration of Axis Truncation in Bar Charts. CHI 2026.</p>
 </li>
-<li class="plum">
-<h2><a href="map-uncertainty-trust.html">地図に不確かさを描くと信頼はどう変わるか</a></h2>
+<li>
+<h3><a href="map-uncertainty-trust.html">地図に不確かさを描くと信頼はどう変わるか</a></h3>
 <p>円をぼかして不確かさを示した地図と示さない地図を161人に見せ、信頼の評価を比べた実験。</p>
 <p class="paper" lang="en">Varun Srivastava, Fan Lei, Alan MacEachren, Ross Maciejewski. The Impact of Uncertainty Visualization on Trust in Thematic Maps. CHI 2026.</p>
 </li>
-<li class="forest">
-<h2><a href="public-facing-visualization.html">一般向けの可視化を作る実務者の判断</a></h2>
+<li>
+<h3><a href="public-facing-visualization.html">一般向けの可視化を作る実務者の判断</a></h3>
 <p>一般の人に向けたグラフを作る21人に、読み手をどう想定し、どう設計し、出来をどう確かめているかを聞いた研究。</p>
 <p class="paper" lang="en">Regina Schuster, Kathleen Gregory, Torsten Möller, Laura Koesten. Practitioners’ Perspectives on Designing Data Visualizations for the General Public. CHI 2026.</p>
 </li>
-<li class="plum">
-<h2><a href="visualization-values.html">データ可視化が前提にしてきた価値</a></h2>
+<li>
+<h3><a href="visualization-values.html">データ可視化が前提にしてきた価値</a></h3>
 <p>可視化の代表的な5冊を読み解き、普遍性、客観性、効率という3つの価値とその前提を論じた論文。</p>
 <p class="paper" lang="en">Shehryar Saharan, Ibrahim Al-Hazwani, Miriah Meyer, Laura Garrison. A Critical Reflection on the Values and Assumptions in Data Visualization. CHI 2026.</p>
 </li>
-<li class="forest">
-<h2><a href="health-data-communication.html">医師は患者に健康データの数値をどう伝えているか</a></h2>
+<li>
+<h3><a href="health-data-communication.html">医師は患者に健康データの数値をどう伝えているか</a></h3>
 <p>医療者19人への聞き取りから、数値を伝える57の技法と、両立しにくい8つの関係を整理した研究。</p>
 <p class="paper" lang="en">Sarah Dunn, Tara Capel, Areti Manataki, Benjamin Bach. Personal Health Data Communication: Techniques, Tensions, and Implications for Design from a Clinician Perspective. CHI 2026.</p>
 </li>
-<li class="saffron">
-<h2><a href="stroke-care-dashboard.html">脳卒中治療の質を測るダッシュボードで医師が困ること</a></h2>
+<li>
+<h3><a href="stroke-care-dashboard.html">脳卒中治療の質を測るダッシュボードで医師が困ること</a></h3>
 <p>診療の質を監視するシステムを使う医師74人を5年にわたって調べ、分析でつまずく点と設計の提案をまとめた研究。</p>
 <p class="paper" lang="en">Hamzah Ziadeh, Mathias Sand Kristensen, Lina Palaiodimou, Michal A Karlinski, Terry Quinn, Robert Mikulik, Hendrik Knoche. “Alone and Adrift in Analytics” - Insights from Long-term Involvements with stroke Clinicians when Using Care Quality Monitoring Systems. CHI 2026.</p>
 </li>
 <li>
-<h2><a href="multi-ai-advice.html">AIの助言者を増やすと判断は良くなるか</a></h2>
+<h3><a href="multi-ai-advice.html">AIの助言者を増やすと判断は良くなるか</a></h3>
 <p>助言するAIの数、意見のそろい方、人間らしい見せ方が、判断の正確さと同調にどう影響するかを調べた2つの実験。</p>
 <p class="paper" lang="en">Yuta Tsuchiya, Yukino Baba. More Isn’t Always Better: Balancing Decision Accuracy and Conformity Pressures in Multi-AI Advice. CHI 2026.</p>
 </li>
-<li class="plum">
-<h2><a href="user-aligned-explanations.html">利用者に寄せたAIの説明は判断を動かすか</a></h2>
+</ul>
+</section>
+<section aria-labelledby="facct2026">
+<h2 id="facct2026">FAccT 2026<span>9本</span></h2>
+<ul>
+<li>
+<h3><a href="user-aligned-explanations.html">利用者に寄せたAIの説明は判断を動かすか</a></h3>
 <p>AIの説明を利用者の判断基準に寄せると、判断と信頼がどう変わるかを167人で調べた実験。</p>
 <p class="paper" lang="en">Mingzhe Yang, Rina Kagawa, Yukino Baba. Do User-Aligned Explanations Steer Human Decisions? Context-Dependent Influence and Ethical Implications. FAccT 2026.</p>
 </li>
-<li class="saffron">
-<h2><a href="prioritization-paradox.html">公共サービスの優先順位付けが生む格差</a></h2>
+<li>
+<h3><a href="prioritization-paradox.html">公共サービスの優先順位付けが生む格差</a></h3>
 <p>住宅などの公共サービスで順位を付けて配ると、区分の中に差別がなくても格差が生まれることを、2つの配り方の数式で比べた研究。</p>
 <p class="paper" lang="en">Erina Seh-Young Moon, Shion Guha. The Paradox of Prioritization in Public Sector Algorithms. FAccT 2026.</p>
 </li>
-<li class="forest">
-<h2><a href="nyc-heat-index.html">暑さの危険度を決める指数の不安定さ</a></h2>
+<li>
+<h3><a href="nyc-heat-index.html">暑さの危険度を決める指数の不安定さ</a></h3>
 <p>ニューヨーク市が使う暑さの指数を作り直し、材料を変えると地区の危険度がどれだけ動くかを調べた研究。</p>
 <p class="paper" lang="en">Jennah Gosciak, Luke Boyce, Angelina Wang, Allison Koenecke. Scrutinizing Index-Based Risk Assessments: A Case Study in NYC Decision-making for Heat Emergency Management. FAccT 2026.</p>
 </li>
 <li>
-<h2><a href="property-tax.html">固定資産税の評価で両立する正確さと公平さ</a></h2>
+<h3><a href="property-tax.html">固定資産税の評価で両立する正確さと公平さ</a></h3>
 <p>住宅の評価に使う情報を増やすと、正確さと公平さがそろって良くなるかを、全米の売買2,600万件で調べた研究。</p>
 <p class="paper" lang="en">Evelyn Smith, Emma Harvey, Christopher Berry, Jacob Goldin, Daniel E. Ho. Tradeoffs are Domain Dependent: Improving Accuracy and Fairness in Property Tax Assessments. FAccT 2026.</p>
 </li>
-<li class="plum">
-<h2><a href="admissions-uncertainty.html">AIスコアの揺れは大学入試の合否を動かすか</a></h2>
+<li>
+<h3><a href="admissions-uncertainty.html">AIスコアの揺れは大学入試の合否を動かすか</a></h3>
 <p>2つのAIモデルのスコアのどちらかを無作為に見せ、合否が変わるかを19,545人の志願者で調べた大学入試の実験。</p>
 <p class="paper" lang="en">Hansol Lee, AJ Alvero, René F. Kizilcec, Thorsten Joachims. Does Algorithmic Uncertainty Sway Human Experts? Evidence from a Field Experiment in Selective College Admissions. FAccT 2026.</p>
 </li>
 <li>
-<h2><a href="uncertainty-granularity.html">AIの不確かさは細かく見せるほど良いのか</a></h2>
+<h3><a href="uncertainty-granularity.html">AIの不確かさは細かく見せるほど良いのか</a></h3>
 <p>AIの不確かさを回答全体、主張、単語のどれかの単位で示し、同意と確認の行動がどう変わるかを192人で調べた実験。</p>
 <p class="paper" lang="en">Mauricio Villavicencio, Sitong Pan, Qianwen Wang. Not All Uncertainty Is Equal: How Uncertainty Granularity Shapes Human Verification in LLM-Assisted Decision Making. FAccT 2026.</p>
 </li>
-<li class="forest">
-<h2><a href="fact-checking-evidence.html">根拠と説明を見せるAIファクトチェック</a></h2>
+<li>
+<h3><a href="fact-checking-evidence.html">根拠と説明を見せるAIファクトチェック</a></h3>
 <p>AIの真偽の判定に説明と根拠の文書を付け、人が何を使って判断するかを208人で調べた実験。</p>
 <p class="paper" lang="en">Greta Warren, Jingyi Sun, Irina Shklovski, Isabelle Augenstein. Show me the evidence: Evaluating the role of evidence and natural language explanations in AI-supported fact-checking. FAccT 2026.</p>
 </li>
-<li class="plum">
-<h2><a href="vulnerabilizing-data.html">子どもを守るデータ分析が弱さを作るとき</a></h2>
+<li>
+<h3><a href="vulnerabilizing-data.html">子どもを守るデータ分析が弱さを作るとき</a></h3>
 <p>動画に映る子どもをAIで数える計画を途中で止め、守るための分析が弱さを作る過程を整理した研究。</p>
 <p class="paper" lang="en">Delfina S. Martinez Pandiani, Ella Streefkerk, Laurens Naudts, Paula Helm. From Vulnerable Data Subjects to Vulnerabilizing Data Practices: Navigating the Protection Paradox in AI-Based Analyses of Platformized Lives. FAccT 2026.</p>
 </li>
-<li class="saffron">
-<h2><a href="dataset-documentation.html">データセットの文書と作り手の振り返り</a></h2>
+<li>
+<h3><a href="dataset-documentation.html">データセットの文書と作り手の振り返り</a></h3>
 <p>データセットの説明書が作り手の振り返りを促しているかを、3つの書式と36件の文書で調べた研究。</p>
 <p class="paper" lang="en">Eshta Bhardwaj, Ciara Zogheib, Christoph Becker. Evaluating Structured Documentation as a Tool for Reflexivity in Dataset Development. FAccT 2026.</p>
 </li>
 </ul>
+</section>
 <footer><p><a href="https://github.com/okiyuki99/paper">GitHubのリポジトリ</a>に、CHI 2026とFAccT 2026の論文メモもあります。</p></footer>
 </main>
 </body>
