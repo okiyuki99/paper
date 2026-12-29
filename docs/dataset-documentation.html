@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' data: blob:; style-src 'unsafe-inline' data:; img-src data: blob:; font-src data:; media-src data: blob:; frame-src about: data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="paper-reading-mode" content="brief"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="データセットの文書と作り手の振り返り：論文の問い、方法、主な根拠、限界を図でたどる解説。"><title>データセットの文書と作り手の振り返り · 論文の図解</title><style>:root {
+  color-scheme: light;
+  --ink: #18313b;
+  --ink-soft: #455b60;
+  --subtle: #607276;
+  --teal: #16685f;
+  --teal-dark: #123e40;
+  --teal-pale: #eaf3ef;
+  --orange: #c16736;
+  --orange-pale: #fff2e9;
+  --line: #dce6e2;
+  --paper: #fffefa;
+  --surface: #fff;
+  --page: #f3f7f5;
+  --hero: #14353a;
+  --hero-ink: #f7fcf8;
+  --hero-muted: #d0e5df;
+  --hero-kicker: #90d5bd;
+  --hero-line: #8bb7a688;
+  --hero-secondary: #efae7c;
+  --hero-button-hover: #cbeadd;
+}
+body[data-theme="cobalt"] {
+  --ink: #1b2b44;
+  --ink-soft: #3f536f;
+  --subtle: #62748b;
+  --teal: #255ea2;
+  --teal-dark: #194879;
+  --teal-pale: #e8f0fa;
+  --orange: #b85a34;
+  --orange-pale: #fff0e7;
+  --line: #dce4ee;
+  --paper: #fff;
+  --page: #f2f5fa;
+  --hero: #142d54;
+  --hero-ink: #f6f9ff;
+  --hero-muted: #d3e1f6;
+  --hero-kicker: #a7cdf5;
+  --hero-line: #adc9ed88;
+  --hero-secondary: #ffbd90;
+  --hero-button-hover: #d8e8ff;
+}
+body[data-theme="plum"] {
+  --ink: #322942;
+  --ink-soft: #554b65;
+  --subtle: #746780;
+  --teal: #70529a;
+  --teal-dark: #4e3571;
+  --teal-pale: #f1eaf6;
+  --orange: #ad5066;
+  --orange-pale: #fcebf0;
+  --line: #e5dce9;
+  --paper: #fffefd;
+  --page: #f8f5fa;
+  --hero: #3e2d50;
+  --hero-ink: #fbf7ff;
+  --hero-muted: #e6d8ef;
+  --hero-kicker: #d9bbeb;
+  --hero-line: #d7bde788;
+  --hero-secondary: #ffb2bc;
+  --hero-button-hover: #f0dcf6;
+}
+body[data-theme="saffron"] {
+  --ink: #322b28;
+  --ink-soft: #5b4c46;
+  --subtle: #74645c;
+  --teal: #926020;
+  --teal-dark: #643f1f;
+  --teal-pale: #f9f1e2;
+  --orange: #a64e4c;
+  --orange-pale: #f9ebea;
+  --line: #e8ded0;
+  --paper: #fffdfa;
+  --page: #f8f4ed;
+  --hero: #523c31;
+  --hero-ink: #fffbf1;
+  --hero-muted: #eadccd;
+  --hero-kicker: #f2cf92;
+  --hero-line: #eed8ae77;
+  --hero-secondary: #f2aaa1;
+  --hero-button-hover: #fff0cc;
+}
+body:has(#dark-mode:checked) {
+  color-scheme: dark;
+  --ink: #e8f1f3;
+  --ink-soft: #b9cbd0;
+  --subtle: #8ea4aa;
+  --teal: #4ec4b2;
+  --teal-dark: #7de0d0;
+  --teal-pale: #173533;
+  --orange: #f0a06e;
+  --orange-pale: #33221a;
+  --line: #283a41;
+  --paper: #131c20;
+  --surface: #182328;
+  --page: #0e1518;
+}
+body[data-theme="cobalt"]:has(#dark-mode:checked) {
+  --ink: #e8effa;
+  --ink-soft: #b8c7de;
+  --subtle: #8ca0bd;
+  --teal: #6ba8ef;
+  --teal-dark: #97c4f7;
+  --teal-pale: #192b44;
+  --orange: #f2a272;
+  --orange-pale: #33231b;
+  --line: #273852;
+  --paper: #121b28;
+  --surface: #172334;
+  --page: #0d141e;
+}
+body[data-theme="plum"]:has(#dark-mode:checked) {
+  --ink: #f1eaf8;
+  --ink-soft: #c7bcd4;
+  --subtle: #9c8fae;
+  --teal: #b997e6;
+  --teal-dark: #d2baf2;
+  --teal-pale: #281f38;
+  --orange: #ee90a6;
+  --orange-pale: #362029;
+  --line: #372d47;
+  --paper: #1a1522;
+  --surface: #221c2d;
+  --page: #130f19;
+}
+body[data-theme="saffron"]:has(#dark-mode:checked) {
+  --ink: #f5eee6;
+  --ink-soft: #cbbeb2;
+  --subtle: #a39385;
+  --teal: #e2ad5f;
+  --teal-dark: #f2c987;
+  --teal-pale: #322719;
+  --orange: #e68a87;
+  --orange-pale: #362121;
+  --line: #3f362e;
+  --paper: #1e1915;
+  --surface: #26201b;
+  --page: #15120f;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 78px; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.72 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+a { color: var(--teal); text-underline-offset: 4px; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: var(--surface); z-index: 10; }
+.topbar { height: 56px; padding: 0 clamp(1rem, 4vw, 4rem); display: flex; align-items: center; gap: 1rem; background: var(--surface); border-bottom: 1px solid var(--line); }
+.topbar .brand { font-size: .8rem; font-weight: 900; letter-spacing: .16em; text-decoration: none; color: var(--ink); white-space: nowrap; }
+.topbar span { color: var(--subtle); font-size: .82rem; margin-right: auto; }
+.topbar > a:last-child { font-size: .82rem; font-weight: 700; text-decoration: none; }
+.source-toggle, .theme-toggle, .toc-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.source-toggle-label, .theme-toggle-label { cursor: pointer; color: var(--ink-soft); font-size: .78rem; font-weight: 700; white-space: nowrap; border: 1px solid var(--line); padding: .3rem .65rem; border-radius: 3px; }
+.source-toggle-label::before { content: '□'; margin-right: .4em; }
+.theme-toggle-label::before { content: '◐'; margin-right: .35em; }
+#show-sources:checked ~ .topbar .source-toggle-label, #dark-mode:checked ~ .topbar .theme-toggle-label { color: var(--teal); background: var(--teal-pale); border-color: color-mix(in srgb, var(--teal) 35%, var(--surface)); }
+#show-sources:checked ~ .topbar .source-toggle-label::before { content: '☑'; }
+#dark-mode:checked ~ .topbar .theme-toggle-label::before { content: '☀'; }
+#show-sources:focus-visible ~ .topbar .source-toggle-label, #dark-mode:focus-visible ~ .topbar .theme-toggle-label { outline: 3px solid var(--orange); outline-offset: 3px; }
+.topbar .gallery-link { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 800; text-decoration: none; color: var(--teal-dark); border: 1px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .3rem .68rem; border-radius: 3px; white-space: nowrap; }
+.topbar .gallery-link:hover { background: var(--teal); border-color: var(--teal); color: var(--surface); }
+.topbar .gallery-link:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.page-footer a { text-decoration: none; font-weight: 700; }
+#show-sources:not(:checked) ~ * .source-ref, #show-sources:not(:checked) ~ * .source-badge { display: none; }
+.source-ref { color: var(--subtle); font-size: .82em; }
+.source-ref, .source-badge, .article a { overflow-wrap: anywhere; }
+.understanding-check { margin: 2rem 0; padding: 1.2rem 1.4rem; border: 1px solid var(--line); border-top: 3px solid var(--teal); border-radius: 6px; background: var(--paper); }
+.understanding-check > h3 { margin: .3rem 0 1rem; }
+.understanding-check ol { padding-left: 1.25rem; }
+.understanding-check li + li { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.check-question { font-weight: 750; color: var(--ink); }
+.check-hint { color: var(--subtle); font-size: .88rem; }
+.understanding-check summary { cursor: pointer; color: var(--teal); padding: .5rem 0; font-weight: 700; }
+.understanding-check summary:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.understanding-check details[open] { padding-bottom: .5rem; }
+.hero { background: var(--hero); color: var(--hero-ink); overflow: hidden; }
+.hero-inner { max-width: 1440px; min-height: 440px; margin: 0 auto; padding: clamp(3rem, 6vw, 6rem) clamp(1.5rem, 5vw, 5rem); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(340px, .9fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.eyebrow { color: var(--hero-kicker); font-size: .73rem; font-weight: 800; letter-spacing: .18em; margin: 0 0 1.2rem; }
+.hero-kicker { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.1rem; margin: 0 0 1.2rem; }
+.hero-kicker .eyebrow { margin: 0; }
+.eyebrow-time { color: var(--hero-muted); font-size: .73rem; font-weight: 700; letter-spacing: .08em; margin: 0; font-variant-numeric: tabular-nums; }
+.hero h1 { font-size: clamp(2.5rem, 4.5vw, 4.7rem); line-height: 1.12; letter-spacing: -.045em; max-width: 17ch; margin: 0 0 1.3rem; }
+.hero-sub { font-size: clamp(1rem, 1.4vw, 1.2rem); color: var(--hero-muted); margin: 0 0 2rem; max-width: 40ch; }
+.hero-reader { color: var(--hero-muted); font-size: .82rem; max-width: 48ch; margin: 0 0 .8rem; }
+.hero-reader strong { color: var(--hero-ink); }
+.hero-goals { margin: 0 0 1.6rem; color: var(--hero-muted); font-size: .88rem; }
+.hero-goals p { color: var(--hero-kicker); font-size: .76rem; font-weight: 750; margin: 0 0 .3rem; }
+.hero-goals ul { padding-left: 1.2rem; margin: 0; }
+.hero-goals li { padding: .12rem 0; }
+.hero-link { display: inline-flex; align-items: center; gap: 1.7rem; padding: .7rem 1.15rem; background: var(--hero-ink); color: var(--hero); text-decoration: none; font-weight: 800; font-size: .9rem; border-radius: 4px; }
+.hero-link:hover { background: var(--hero-button-hover); }
+.hero-map { border-top: 1px solid var(--hero-line); border-bottom: 1px solid var(--hero-line); }
+.hero-map-title { display: flex; justify-content: space-between; margin: 0; padding: .7rem 0; color: var(--hero-kicker); font-size: .75rem; font-weight: 800; letter-spacing: .09em; }
+.hero-map-title span { font-family: ui-monospace, monospace; }
+.hero-map ol { list-style: none; margin: 0; padding: 0; }
+.hero-map li { display: grid; grid-template-columns: 2.1rem minmax(0, 1fr); gap: .8rem; padding: .8rem 0; border-top: 1px solid var(--hero-line); }
+.hero-map-index { color: var(--hero-secondary); font: 800 .82rem ui-monospace, monospace; padding-top: .13rem; }
+.hero-map strong { font-size: 1.04rem; }
+.hero-map-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .1rem .5rem; }
+.hero-map-heading b { color: var(--hero-secondary); font-size: .78rem; font-variant-numeric: tabular-nums; }
+.hero-map li p { margin: .1rem 0 .35rem; color: var(--hero-muted); font-size: .85rem; line-height: 1.45; }
+.hero-map .source-badge { color: var(--hero-kicker); background: #ffffff12; border-color: var(--hero-line); font-size: .66rem; }
+.hero-map-outcome { display: grid; grid-template-columns: 2.1rem minmax(0, 1fr); gap: .8rem; padding: .8rem 0 1rem; border-top: 1px solid var(--hero-line); }
+.hero-map-outcome > span { color: var(--hero-secondary); font: 800 1.2rem/1.2 ui-monospace, monospace; }
+.hero-map-outcome strong { display: block; font-size: .92rem; line-height: 1.4; }
+.hero-map-outcome .source-badge { margin-top: .35rem; }
+.reading-shell { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: start; gap: 0; }
+.toc { position: sticky; top: 0; padding: 2rem 1.5rem 2rem clamp(1.5rem, 3vw, 3rem); max-height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: .22rem; }
+.toc-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.toc-title { color: var(--orange); font-size: .72rem; letter-spacing: .18em; font-weight: 900; margin-bottom: .6rem; }
+.toc-toggle-label { display: none; cursor: pointer; color: var(--teal); font-size: .76rem; font-weight: 750; border: 1px solid var(--line); background: var(--surface); padding: .22rem .55rem; border-radius: 3px; white-space: nowrap; }
+.toc-toggle:focus-visible + .toc-head .toc-toggle-label { outline: 3px solid var(--orange); outline-offset: 2px; }
+.toc-links { display: flex; flex-direction: column; gap: .22rem; }
+.toc a { display: block; padding: .48rem .55rem; color: var(--ink-soft); font-size: .82rem; line-height: 1.35; text-decoration: none; border-left: 2px solid transparent; }
+.toc a:hover, .toc a:focus-visible { color: var(--teal); background: color-mix(in srgb, var(--teal) 9%, var(--surface)); border-left-color: var(--teal); }
+.article { min-width: 0; background: var(--paper); border-left: 1px solid var(--line); }
+.article-inner { max-width: 1040px; margin: 0 auto; padding: 2.3rem clamp(1.5rem, 5vw, 5.5rem) 6rem; overflow-wrap: break-word; }
+.article h2 { scroll-margin-top: 1rem; margin: 4rem 0 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: clamp(1.65rem, 2.6vw, 2.45rem); line-height: 1.24; letter-spacing: -.035em; }
+.article h2:first-of-type { margin-top: 2.2rem; }
+.article h3 { margin: 2.7rem 0 .8rem; font-size: 1.2rem; line-height: 1.35; }
+.article p { margin: 0 0 1.1rem; color: var(--ink-soft); }
+.article p strong { color: var(--ink); }
+.article > .article-inner > blockquote { border-left: 3px solid var(--teal); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); margin: 0 0 2.5rem; padding: 1rem 1.25rem; border-radius: 0 6px 6px 0; }
+.article blockquote p { margin: 0; color: var(--ink-soft); font-size: .9rem; }
+.article ol, .article ul { margin: 0 0 1.5rem; padding-left: 1.4rem; }
+.article li { margin: .35rem 0; }
+.article code { background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .1em .28em; border-radius: 3px; color: var(--ink); overflow-wrap: anywhere; }
+.article pre { max-width: 100%; overflow-x: auto; padding: .9rem 1.1rem; border-radius: 6px; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border: 1px solid var(--line); }
+.article pre code { background: none; padding: 0; }
+.article a:not(.hero-link) { font-weight: 650; }
+.article table { border-collapse: collapse; display: block; overflow-x: auto; contain: paint; max-width: 100%; margin: 1.4rem 0 2rem; font-size: .9rem; }
+.article th, .article td { border-bottom: 1px solid var(--line); padding: .65rem .9rem; text-align: left; min-width: 7rem; }
+.article th { background: color-mix(in srgb, var(--teal) 7%, var(--surface)); color: var(--ink); }
+.principle-grid { margin: 2.2rem 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; border: 1px solid var(--line); background: var(--line); }
+.principle { min-width: 0; overflow-wrap: anywhere; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); padding: 1.25rem 1.4rem; }
+.principle-number { color: var(--orange); font: 800 .8rem ui-monospace, monospace; }
+.principle h3 { margin: .55rem 0 .4rem; font-size: 1.1rem; }
+.principle p { font-size: .9rem; margin-bottom: .7rem; }
+.reading-path, .mechanism-contrast { margin: 2rem 0 2.3rem; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); box-shadow: 0 10px 25px #18362e0b; overflow: hidden; }
+.reading-path > figcaption, .mechanism-contrast > figcaption { display: block; padding: 1.15rem 1.3rem; background: color-mix(in srgb, var(--teal) 6%, var(--surface)); border-bottom: 1px solid var(--line); }
+.reading-path > figcaption strong, .mechanism-contrast > figcaption strong { display: block; font-size: 1.15rem; line-height: 1.35; }
+.reading-path > figcaption p, .mechanism-contrast > figcaption p { margin: .3rem 0 0; font-size: .84rem; }
+.reading-path ol { list-style: none; padding: .1rem 1.3rem 1rem !important; margin: 0 !important; max-width: none !important; }
+.reading-path li { display: grid; grid-template-columns: 2.4rem minmax(0,1fr); gap: .85rem; margin: 0 !important; padding: 1rem 0; position: relative; }
+.reading-path li:not(:last-child) { border-bottom: 1px solid var(--line); }
+.path-index { width: 2.25rem; height: 2.25rem; border: 2px solid color-mix(in srgb, var(--teal) 55%, var(--surface)); border-radius: 50%; display: grid; place-items: center; color: var(--teal); background: var(--surface); font: 800 .8rem ui-monospace, monospace; z-index: 1; }
+.reading-path li:not(:last-child)::before { content: ''; position: absolute; left: 1.07rem; top: 3.25rem; bottom: -1rem; width: 2px; background: color-mix(in srgb, var(--teal) 55%, var(--surface)); }
+.path-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .7rem; }
+.path-title h3 { margin: .05rem 0 .35rem; font-size: 1.03rem; }
+.path-title span { color: var(--orange); font-size: .74rem; font-weight: 800; }
+.path-content > p { margin: 0 0 .55rem; font-size: .91rem; }
+.path-content dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem; margin: .6rem 0; }
+.path-content dl > div { padding: .55rem .7rem; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); border-left: 2px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); }
+.path-content dt, .contrast-branch dt { color: var(--teal); font-size: .7rem; font-weight: 850; }
+.path-content dd, .contrast-branch dd { margin: .15rem 0 0; color: var(--ink-soft); font-size: .79rem; line-height: 1.5; }
+.contrast-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.contrast-branch { padding: 1.2rem 1.3rem; }
+.contrast-branch + .contrast-branch { border-left: 1px solid var(--line); }
+.contrast-branch h3 { margin: 0 0 .35rem; font-size: 1.15rem; color: var(--teal-dark); }
+.contrast-branch.b1 h3 { color: var(--orange); }
+.contrast-lead { margin: 0 0 .8rem !important; font-size: .88rem; }
+.contrast-branch dl { margin: 0 0 .8rem; }
+.contrast-branch dl > div { padding: .55rem 0; border-top: 1px solid var(--line); }
+.archify-disclosure { margin: 1.2rem 0 2rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 4%, var(--surface)); }
+.archify-disclosure > summary { padding: .75rem 1rem; cursor: pointer; color: var(--teal); font-size: .85rem; font-weight: 800; }
+.archify-disclosure > summary span { margin-left: .7rem; color: var(--subtle); font-size: .76rem; font-weight: 500; }
+.archify-disclosure .archify-figure { margin: 0; border: 0; box-shadow: none; border-radius: 0; }
+.source-note { margin: .8rem 0 1.4rem; border-left: 2px solid var(--line); padding: .25rem 0 .25rem .85rem; color: var(--subtle); }
+.source-note > summary { cursor: pointer; font-size: .8rem; font-weight: 700; }
+.source-note > p { margin: .5rem 0 0; font-size: .8rem; }
+.reading-detail { margin: 1.3rem 0 1.8rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
+.reading-detail > summary { cursor: pointer; padding: .8rem 0; font-weight: 750; color: var(--teal); }
+.reading-detail[open] { padding-bottom: .8rem; }
+.reading-detail > :last-child { margin-bottom: .3rem; }
+.experiment-atlas { margin: 1.7rem 0 2.3rem; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
+.experiment-atlas figcaption { padding: 1.1rem 1.2rem; border-bottom: 1px solid var(--line); }
+.experiment-atlas figcaption strong { display: block; font-size: 1.1rem; }
+.experiment-head, .experiment-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.25fr); gap: 1.1rem; }
+.experiment-head { padding: .5rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 6%, var(--surface)); font-size: .72rem; font-weight: 800; }
+.experiment-row { align-items: start; padding: .95rem 1.2rem; border-top: 1px solid var(--line); }
+.experiment-row:first-child { border-top: 0; }
+.experiment-row p { margin: 0 !important; font-size: .82rem; line-height: 1.5; }
+.experiment-question { display: flex; gap: .6rem; align-items: baseline; line-height: 1.4; }
+.experiment-question span { color: var(--orange); font: 800 .7rem ui-monospace, monospace; }
+.experiment-question strong { font-size: .88rem; }
+.experiment-row .source-badge { margin-top: .45rem; }
+.source-badge, .renderer-badge { display: inline-block; color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .25rem .48rem; border-radius: 3px; font-size: .72rem; line-height: 1.4; font-weight: 700; white-space: normal; }
+.figure-head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; padding: 1.1rem 1.2rem; border-bottom: 1px solid var(--line); }
+.figure-kicker { display: block; color: var(--orange); font-size: .68rem; letter-spacing: .16em; font-weight: 900; margin-bottom: .25rem; }
+.figure-head h3 { margin: 0; font-size: 1.15rem; }
+.figure-head p { margin: .25rem 0 0; font-size: .8rem; }
+.archify-figure, .data-figure, .paper-figure { max-width: 100%; margin: 2rem 0 2.4rem; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
+.archify-figure iframe { display: block; width: 100%; height: 610px; border: 0; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
+.archify-figure figcaption, .paper-figure figcaption { padding: .7rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 2%, var(--surface)); border-top: 1px solid var(--line); font-size: .83rem; line-height: 1.5; }
+.figure-hint { display: none; }
+.figure-viewport { overflow-x: auto; }
+.figure-viewport:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; }
+.paper-figure img { display: block; width: 100%; height: auto; padding: .6rem; background: #fff; }
+.display-math { overflow-x: auto; padding: 1rem 1.2rem; margin: 1.5rem 0; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border-left: 3px solid var(--teal); font-size: 1.17rem; }
+.inline-math { display: inline-block; vertical-align: -.08em; white-space: nowrap; color: var(--ink); line-height: 1; }
+.inline-math .katex { font-size: 1em; }
+.display-math .katex-display { margin: 0; }
+.segments { height: 48px; display: flex; margin: 1.4rem 1.2rem 1.1rem; border-radius: 3px; overflow: hidden; }
+.segment { display: block; }
+.s0 { background: var(--teal); }.s1 { background: var(--orange); }.s2 { background: color-mix(in srgb, var(--teal) 45%, var(--paper)); }.s3 { background: var(--teal-dark); }.s4 { background: color-mix(in srgb, var(--orange) 52%, var(--paper)); }.s5 { background: var(--subtle); }.s6 { background: color-mix(in srgb, var(--teal-dark) 55%, var(--orange)); }.s7 { background: color-mix(in srgb, var(--subtle) 45%, var(--paper)); }
+.segment-legend { display: grid; grid-template-columns: repeat(3,1fr); gap: .6rem; padding: 0 1.2rem 1.3rem; }
+.segment-legend > div { display: flex; align-items: baseline; gap: .35rem; font-size: .8rem; line-height: 1.4; }
+.segment-legend strong { margin-left: auto; color: var(--ink); }
+.swatch { flex: 0 0 9px; width: 9px; height: 9px; border-radius: 50%; }
+.paired-chart { padding: 1rem 1.5rem .5rem; }
+.pair-row { padding: .8rem 0 1.2rem; border-bottom: 1px solid var(--line); }
+.pair-row:last-child { border-bottom: 0; }
+.pair-label { font-weight: 750; font-size: .89rem; margin-bottom: .32rem; }
+.pair-track { position: relative; height: 26px; margin: 0 .42rem; }
+.pair-track::before { content: ''; position: absolute; inset: 11px 0 auto; height: 3px; background: color-mix(in srgb, var(--teal) 20%, var(--surface)); border-radius: 3px; }
+.pair-connector { position: absolute; top: 9px; height: 7px; background: color-mix(in srgb, var(--teal) 50%, var(--surface)); border-radius: 4px; }
+.pair-point { position: absolute; top: 5px; width: 16px; height: 16px; transform: translateX(-50%); border-radius: 50%; border: 3px solid var(--teal); background: var(--surface); }
+.pair-point.after { z-index: 1; background: var(--teal); box-shadow: 0 0 0 2px var(--surface); }
+.pair-values { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1rem; color: var(--ink-soft); font-size: .8rem; }
+.pair-values span { white-space: nowrap; }
+.pair-values strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.pair-symbol { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--teal); margin-right: .3rem; }
+.pair-symbol.after { background: var(--teal); }
+.pair-delta { margin-left: auto; color: var(--teal); font-weight: 850; font-variant-numeric: tabular-nums; }
+.pair-axis { display: flex; justify-content: space-between; color: var(--subtle); font: 600 .67rem ui-monospace, monospace; margin: 0 .42rem; }
+.chart-table { border-top: 1px solid var(--line); padding: .6rem 1.2rem; font-size: .79rem; }
+.chart-table summary { cursor: pointer; color: var(--teal); font-weight: 700; }
+.chart-table table { margin: .6rem 0 !important; }
+.data-note { padding: .7rem 1.2rem; color: var(--ink-soft); background: color-mix(in srgb, var(--teal) 2%, var(--surface)); border-top: 1px solid var(--line); font-size: .82rem; line-height: 1.5; }
+.experiment-conclusion { margin-top: .45rem !important; padding: .45rem .65rem; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border-left: 2px solid var(--teal); }
+.experiment-conclusion > span { display: block; color: var(--teal); font-size: .68rem; font-weight: 850; margin-bottom: .12rem; }
+.bars-chart { padding: 1rem 1.5rem .5rem; }
+.bar-row { padding: .55rem 0 .75rem; border-bottom: 1px solid var(--line); }
+.bar-row:last-of-type { border-bottom: 0; }
+.bar-label { font-weight: 750; font-size: .85rem; margin-bottom: .3rem; }
+.bar-track { height: 18px; margin: 0 .25rem .28rem; background: color-mix(in srgb, var(--teal) 12%, var(--surface)); border-radius: 3px; overflow: hidden; }
+.bar-fill { display: block; height: 100%; background: var(--teal); border-radius: 3px; }
+.bar-values { color: var(--ink); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.bar-axis { display: flex; justify-content: space-between; color: var(--subtle); font: 600 .67rem ui-monospace, monospace; margin: .2rem .25rem 0; }
+.page-footer { display: flex; justify-content: space-between; padding: 1.5rem clamp(1rem, 4vw, 4rem); color: var(--subtle); background: color-mix(in srgb, var(--teal) 9%, var(--surface)); border-top: 1px solid var(--line); font-size: .8rem; }
+@media (max-width: 1000px) {
+  .reading-shell { display: block; }
+  .toc { position: sticky; top: 0; z-index: 3; width: 100%; max-height: none; padding: .45rem .8rem; overflow: visible; gap: .35rem; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); border-bottom: 1px solid var(--line); }
+  .toc-head { width: 100%; }
+  .toc-title { flex: 0 0 auto; margin: 0; }
+  .toc-toggle-label { display: inline-flex; align-items: center; gap: .3rem; }
+  .toc-toggle-label::after { content: '▾'; }
+  .toc-toggle:checked + .toc-head .toc-toggle-label { background: var(--teal-pale); border-color: color-mix(in srgb, var(--teal) 35%, var(--surface)); }
+  .toc-toggle:checked + .toc-head .toc-toggle-label::after { content: '▴'; }
+  .toc-links { flex-direction: row; align-items: center; overflow-x: auto; overflow-y: hidden; white-space: nowrap; gap: .15rem; }
+  .toc-toggle:checked ~ .toc-links { flex-direction: column; align-items: stretch; white-space: normal; overflow-x: hidden; overflow-y: auto; max-height: 55vh; padding-top: .25rem; border-top: 1px solid var(--line); }
+  .toc a { flex: 0 0 auto; padding: .42rem .65rem; border-left: 0; border-bottom: 2px solid transparent; }
+  .toc-toggle:checked ~ .toc-links a { border-bottom: 0; border-left: 2px solid transparent; padding: .48rem .55rem; }
+  .toc a:hover, .toc a:focus-visible { border-bottom-color: var(--teal); border-left: 0; }
+  .toc-toggle:checked ~ .toc-links a:hover, .toc-toggle:checked ~ .toc-links a:focus-visible { border-left: 2px solid var(--teal); border-bottom-color: transparent; }
+  .article { border-left: 0; }
+}
+@media (max-width: 700px) {
+  .topbar { height: auto; min-height: 56px; flex-wrap: wrap; gap: .4rem .6rem; padding-block: .5rem; }
+  .topbar > span { display: none; }
+  .topbar .brand { margin-right: auto; }
+  .topbar > a:last-child { display: none; }
+  .hero-inner { min-height: 0; display: block; padding: 2.4rem 1.3rem; }
+  .hero-map { margin-top: 2.3rem; }
+  .article-inner { padding: 1.3rem 1.05rem 4rem; }
+  .article h2 { margin-top: 3.1rem; font-size: 1.65rem; }
+  .principle-grid { grid-template-columns: 1fr; }
+  .path-content dl, .contrast-grid { grid-template-columns: 1fr; }
+  .contrast-branch + .contrast-branch { border-left: 0; border-top: 1px solid var(--line); }
+  .archify-disclosure > summary span { display: block; margin: .15rem 0 0 1.25rem; }
+  .experiment-head { display: none; }
+  .experiment-row { display: block; }
+  .experiment-row > p { margin: .4rem 0 !important; }
+  .figure-head { display: block; }
+  .figure-head .source-badge, .figure-head .renderer-badge { margin-top: .6rem; }
+  .archify-figure iframe { height: 480px; }
+  .segment-legend { grid-template-columns: 1fr; }
+  .figure-hint { display: block; padding: .45rem .65rem; color: var(--subtle); font-size: .72rem; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
+  .paper-figure img { width: auto; min-width: 100%; max-width: 900px; padding: .2rem; }
+  /* Three- and four-column tables fit a phone: short columns give way to long names; wider tables keep scrolling. */
+  .article table:has(td:nth-child(3)):not(:has(td:nth-child(5))) th, .article table:has(td:nth-child(3)):not(:has(td:nth-child(5))) td { min-width: 4.4rem; padding: .55rem .6rem; }
+  .pair-delta { margin-left: 0; width: 100%; }
+  .inline-math { max-width: 100%; overflow-x: auto; vertical-align: bottom; padding-block: .18em; margin-block: -.18em; }
+}
+@media print {
+  @page { margin: 14mm; }
+  body, body:has(#dark-mode:checked), body[data-theme]:has(#dark-mode:checked) { color-scheme: light; --ink: #18313b; --ink-soft: #455b60; --subtle: #607276; --line: #dce6e2; --paper: #fff; --surface: #fff; --page: #fff; background: #fff; font-size: 11pt; }
+  .topbar, .toc, .hero-link, .page-footer { display: none; }
+  .hero { color: var(--ink); background: #fff; }
+  .hero-inner { display: block; min-height: 0; padding: .4rem 0; }
+  .hero h1 { max-width: none; font-size: 22pt; }
+  .hero-sub, .eyebrow, .eyebrow-time, .hero-reader, .hero-reader strong, .hero-goals, .hero-goals p { color: var(--ink-soft); }
+  .hero-map { color: var(--ink); border-color: var(--line); }
+  .hero-map li { border-color: var(--line); }
+  .hero-map li p, .hero-map-title { color: var(--ink-soft); }
+  .hero-map-heading b { color: var(--orange); }
+  .hero-map .source-badge { color: var(--teal); border-color: var(--line); }
+  .reading-shell { display: block; }
+  .article-inner { max-width: none; padding: 0; }
+  .article table { display: table; width: 100%; table-layout: auto; overflow: visible; contain: none; font-size: 8pt; }
+  .article th, .article td { min-width: 0; padding: .3rem .25rem; }
+  .article tr { break-inside: avoid; }
+  .figure-viewport { overflow: visible; }
+  .paper-figure img { width: 100%; max-width: 100%; }
+  .display-math { font-size: 1rem; padding: .6rem; }
+  .archify-figure, .paper-figure, .data-figure { break-inside: avoid; box-shadow: none; }
+  .archify-figure iframe { height: 320px; }
+  .article h2 { break-after: avoid; }
+}
+
+/* Visible experiments keep the task and static lesson outside the sandbox. */
+.learning-lab { margin: 2rem 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.learning-lab figcaption, .lab-takeaway { padding: 1rem 1.2rem; }
+.learning-lab figcaption h3 { margin: .35rem 0 .75rem; }
+.learning-lab figcaption p { margin: .45rem 0; }
+.learning-lab iframe { display: block; width: 100%; border: 0; border-block: 1px solid var(--line); background: #f5f8fb; }
+.lab-takeaway { background: color-mix(in srgb, var(--teal) 5%, var(--surface)); font-size: .95rem; }
+.lab-takeaway .source-badge { display: none; }
+#show-sources:checked ~ .reading-shell .lab-takeaway .source-badge { display: inline-block; }
+@media print { .learning-lab iframe { display: none; } .learning-lab { break-inside: avoid; } }
+
+/* 日本語版の調整 */
+body { --c1: #255ea2; --c2: #b85a34; --cm: #aab4bd; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic Medium", "Meiryo", sans-serif; line-height: 1.85; line-break: strict; }
+body:has(#dark-mode:checked) { --c1: #4b8fdc; --c2: #d07a45; --cm: #66727d; }
+.hero h1 { font-size: clamp(1.9rem, 3.3vw, 3.1rem); line-height: 1.32; letter-spacing: 0; max-width: 15em; word-break: auto-phrase; }
+.article h2, .article h3, .figure-head h3 { letter-spacing: 0; word-break: auto-phrase; }
+.article h2 { font-size: clamp(1.45rem, 2.2vw, 1.95rem); }
+.eyebrow, .toc-title, .figure-kicker { letter-spacing: .06em; }
+.jv { padding: 1rem 1.2rem .9rem; }
+.jv-legend { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .8rem; color: var(--ink-soft); margin-bottom: .7rem; }
+.jv-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: .4rem; vertical-align: -1px; }
+.jv-row { margin: .75rem 0 1rem; }
+.jv-name { font-size: .88rem; font-weight: 700; color: var(--ink); margin-bottom: .3rem; }
+.jv-name small { font-weight: 400; color: var(--subtle); margin-left: .5rem; }
+.jv-bar { display: flex; gap: 2px; height: 26px; }
+.jv-bar span { border-radius: 3px; min-width: 2px; }
+.jv-nums { display: flex; gap: 2px; font-size: .78rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.jv-div { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; align-items: center; }
+.jv-div > div { display: flex; align-items: center; gap: .5rem; font-size: .84rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+.jv-div > div:first-child { flex-direction: row-reverse; }
+.jv-div b { display: block; height: 22px; border-radius: 4px; }
+.jv-ends { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; font-size: .76rem; color: var(--subtle); line-height: 1.5; margin-top: .2rem; }
+.jv-ends span:first-child { text-align: right; }
+.jv-panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+.jv-panels h4 { margin: 0 0 .1rem; font-size: .92rem; color: var(--ink); }
+.jv-panels p { margin: 0 0 .3rem; font-size: .76rem; color: var(--subtle); }
+.jv-panels svg { width: 100%; height: auto; display: block; }
+.jv text { fill: var(--subtle); font-size: 12px; font-family: inherit; }
+.jv text.v { fill: var(--ink); font-size: 12px; font-weight: 700; }
+@media (max-width: 700px) { .jv-panels { grid-template-columns: 1fr; gap: 1.2rem; } .jv { padding-inline: .8rem; } }
+</style></head>
+<body data-theme="saffron"><a class="skip-link" href="#content">本文へ移動</a><input class="source-toggle" id="show-sources" type="checkbox"><input class="theme-toggle" id="dark-mode" type="checkbox"><header class="topbar"><a class="brand" href="#top">PAPER / READING</a><span>図解で読む論文</span><label class="source-toggle-label" for="show-sources">出典の位置を表示</label><label class="theme-toggle-label" for="dark-mode">ダークモード</label><a href="#content">読み始める ↘</a></header><div id="top" class="hero"><div class="hero-inner"><div class="hero-copy"><div class="hero-kicker"><p class="eyebrow">論文の図解 · BRIEF READING</p><p class="eyebrow-time">約20分</p></div><h1>データセットの文書と作り手の振り返り</h1><p class="hero-sub">データセットの説明書は、作り手の振り返りを促す目的で作られた。著者は書式と36件の文書を調べ、書かれているのは主に作業の情報で、判断の背景や影響への反省は少ないと報告する。書き方の質問を広げる案も示したが、効果はまだ試していない。</p><p class="hero-reader"><strong>想定する読者</strong> · 機械学習のデータセットを作る人、論文の査読や公開に関わる人で、この論文をまだ読んでいない人。</p><div class="hero-goals"><p>読み終えたらできること</p><ul><li>透明性、説明責任、振り返りの違いを説明する</li><li>語の数え上げと、文書を読んだ結果を分けて受け取る</li><li>自分のデータセットの文書に足せる問いを挙げる</li></ul></div><a class="hero-link" href="#section-1">本文へ進む <span aria-hidden="true">↘</span></a></div><div class="hero-map"><p class="hero-map-title">論文の全体図 <span>01 — 05</span></p><ol><li><span class="hero-map-index">01</span><div><div class="hero-map-heading"><strong>問題</strong><b>文書は振り返りを促すか</b></div><p>datasheet などの書式は、作り手に注意深く考えさせることを目的に掲げる。</p><span class="source-badge">PDF pp. 3–4, §2</span></div></li><li><span class="hero-map-index">02</span><div><div class="hero-map-heading"><strong>方法</strong><b>理論、書式、実際の文書</b></div><p>30件の文献から6つの主題を取り出し、3つの書式と36件の文書を調べた。</p><span class="source-badge">PDF pp. 4–6, §3</span></div></li><li><span class="hero-map-index">03</span><div><div class="hero-map-heading"><strong>書式の結果</strong><b>影響まで問う質問が少ない</b></div><p>立場や決定を列挙させるが、その先を考えさせる問いが足りない。</p><span class="source-badge">PDF pp. 7–9, §4.2</span></div></li><li><span class="hero-map-index">04</span><div><div class="hero-map-heading"><strong>文書の結果</strong><b>短い答えが多い</b></div><p>審査をした機関名や「該当なし」だけの回答が目立った。</p><span class="source-badge">PDF pp. 9–10, §4.3</span></div></li><li><span class="hero-map-index">05</span><div><div class="hero-map-heading"><strong>提案</strong><b>22の質問を広げる</b></div><p>目的、資金、抽出、倫理審査などの質問に、背景と影響の問いを足した。</p><span class="source-badge">PDF pp. 12–14, 39–53, §5.3, 付録E</span></div></li></ol><div class="hero-map-outcome"><span aria-hidden="true">↳</span><div><strong>データセットの文書を書くときは、何をしたかに加えて、誰が決めたか、誰が抜けているか、なぜ許されると考えたかを書く。書く時間や訓練も用意する。</strong><span class="source-badge">PDF pp. 10–14, §5</span></div></div></div></div></div><div class="reading-shell"><nav class="toc" aria-label="目次"><input class="toc-toggle" id="toc-open" type="checkbox"><div class="toc-head"><div class="toc-title">目次</div><label class="toc-toggle-label" for="toc-open">目次を開く（11章）</label></div><div class="toc-links"><a href="#section-1">1. 説明書を書けば振り返るのか</a><a href="#section-2">2. 3つの段階の調べ方</a><a href="#section-3">3. 振り返りの6つの主題</a><a href="#section-4">4. 書式の結果</a><a href="#section-5">5. 完成した文書の結果</a><a href="#section-6">6. 数字を読むときの注意</a><a href="#section-7">7. 答えが短くなる理由</a><a href="#section-8">8. データセットの作り手への示唆</a><a href="#section-9">9. 引用文献で確かめたこと</a><a href="#section-10">10. 理解の確認</a><a href="#section-11">11. 資料</a></div></nav><main id="content" class="article"><div class="article-inner"><!-- 確認記録
+- 論文: Eshta Bhardwaj, Ciara Zogheib, Christoph Becker, "Evaluating Structured Documentation as a Tool for Reflexivity in Dataset Development", FAccT '26, 53ページ, DOI 10.1145/3805689.3812411, CC BY-NC-ND 4.0
+- PDF SHA-256: 6c0d96afb85663a6e59365566c54ad31367b23dcb9eee10a09f163c4cf7f08a8
+- 読んだ範囲: 本文§1–6、巻末の著者の振り返り、付録A–E。引用文献は11本を確かめた（一部6本、要旨5本。9章）。
+- 想定読者: 機械学習のデータセットを作る人、論文の査読や公開に関わる人で、この論文を読んでいない人。
+- 本ページでの計算: Table 9 の35文書の語の多様さの最小値と最大値（値が0の1件を除いて .37〜.63）。
+- 操作できる図: 文書をまとめる数と、語の多様さの関係。式は本ページの仮定で、論文のデータから求めていない。
+- 改変禁止の条件があるため、原論文の図と表は転載していない。
+- 深さの自己評価(Brief、各2以上): 全体像3、設計理由3、仕組み3、根拠の解釈3、単独で読めるか3。
+
+見出しにした根拠の確認
+1. 完成した36件の文書。datasheet 35件、data statement 1件。付録B, PDF pp. 27–29。
+2. 語の多様さは全体で 0.16。§4.3.1, PDF p. 9。
+3. 22問（44%）を広げる提案。§5.3, PDF p. 12。
+-->
+
+<p><span class="source-ref">Eshta Bhardwaj, Ciara Zogheib, Christoph Becker, Evaluating Structured Documentation as a Tool for Reflexivity in Dataset Development, FAccT &#39;26, <a href="https://doi.org/10.1145/3805689.3812411">https://doi.org/10.1145/3805689.3812411</a></span></p>
+<h2 id="section-1">1. 説明書を書けば振り返るのか</h2>
+<p>機械学習では学習や評価に使うデータの集まりをデータセットと呼ぶ。何を集め、誰が分類し、何を捨てるかは、人の判断で決まる。その判断はモデルの働きと、使われる人の生活に影響する。</p>
+<p>そこで、データセットに説明書を付ける取り組みが広がった。代表的な書式が3つある。</p>
+<table>
+<thead>
+<tr>
+<th>書式</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>datasheet</td>
+<td>目的、中身、集め方、使い方、配布、保守についての質問に答える</td>
+</tr>
+<tr>
+<td>data statement</td>
+<td>主に言語のデータについて、話し手や分類した人の背景を書く</td>
+</tr>
+<tr>
+<td>dataset nutrition label</td>
+<td>食品の成分表示のように、使う人に向けて要点と注意を示す</td>
+</tr>
+</tbody></table>
+<p>datasheet を提案した論文は、作り手にとっての第一の目的を、作業の過程を注意深く考えることだと書いている。著者は、この目的が書式と実際の文書の両方で果たされているかを調べた<span class="source-ref">（PDF pp. 3–4, §2）</span>。</p>
+<h3>振り返りと透明性</h3>
+<p>この論文が扱う reflexivity は、日本語では「再帰性」や「省察」と訳される。本ページでは「振り返り」と書く。自分の立場や前提が、研究の問い、方法、結果をどう形づくるかを考え続け、必要なら行動を変えることを指す。</p>
+<p>透明性は何をしたかを他の人に見えるようにすることである。両者は重なるが、同じではない。「作業者に時給を払った」と書けば透明になる。その額が公正か、作業者は断れたか、結果の利益を誰が得るかまで考えるのが振り返りである。この例は論文の議論をもとに本ページで作った。</p>
+<h2 id="section-2">2. 3つの段階の調べ方</h2>
+<figure class="reading-path"><figcaption><span class="figure-kicker">手順</span><strong>理論から実際の文書へ進む</strong><p>前の段階で決めた主題を、次の段階で使う。</p></figcaption><ol><li><span class="path-index">01</span><div class="path-content"><div class="path-title"><h3>理論を整理する</h3><span>文献 30件</span></div><p>FAccT の論文で reflexiv- という語を探し、そこから引用をたどって文献を集めた。読みながら主題を付けた。</p><dl><div><dt>こうする理由</dt><dd>振り返りには1つの決まった定義がないため。</dd></div><div><dt>代償と仮定</dt><dd>すべての文献を集める方法ではなく、選び方に著者の判断が入る。</dd></div><div><dt>次の段階に渡すもの</dt><dd>6つの主題</dd></div></dl><span class="source-badge">PDF pp. 4–6, §3.1, §4.1</span></div></li><li><span class="path-index">02</span><div class="path-content"><div class="path-title"><h3>書式を読む</h3><span>3つの書式</span></div><p>質問と、書式を提案した論文に、6つの主題が表れているかを2人で調べた。</p><dl><div><dt>こうする理由</dt><dd>書式が求めていなければ、文書に書かれないのは当然だから。</dd></div><div><dt>代償と仮定</dt><dd>学会でよく使われる3つに限られる。</dd></div><div><dt>次の段階に渡すもの</dt><dd>書式が促していること</dd></div></dl><span class="source-badge">PDF pp. 5, 7–9, §3.2, §4.2</span></div></li><li><span class="path-index">03</span><div class="path-content"><div class="path-title"><h3>文書を調べる</h3><span>完成した文書 36件</span></div><p>語を数え、話題の分布を計算し、そのうえで文書を詳しく読んだ。</p><dl><div><dt>こうする理由</dt><dd>数え上げだけでは、語の使われ方がわからないため。</dd></div><div><dt>代償と仮定</dt><dd>論文の本文は調べていない。</dd></div><div><dt>この段階で残るもの</dt><dd>実際に書かれていること</dd></div></dl><span class="source-badge">PDF pp. 5–6, 9–10, §3.3, §4.3</span></div></li></ol></figure><p>36件は機械学習の国際会議 NeurIPS のデータセット部門で、2021年から2023年に発表されたものである。35件が datasheet、1件が data statement だった。dataset nutrition label の完成例は入っていない<span class="source-ref">（PDF pp. 27–29, 付録B）</span>。</p>
+<p>著者は主題を付けるとき、2人の一致率を計算していない。話し合って食い違いを解消する方法を選んだ。解釈を重視する質的研究ではこの方法も認められている。</p>
+<h2 id="section-3">3. 振り返りの6つの主題</h2>
+<p>著者が文献から取り出した主題は、互いに重なる<span class="source-ref">（PDF pp. 6–7, §4.1, Table 1）</span>。右の列は本ページで作った言い換えである。</p>
+<table>
+<thead>
+<tr>
+<th>主題</th>
+<th>データセットの作り手への問いにすると</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>周縁化と力関係</td>
+<td>誰が決め、誰が決められる側にいるか</td>
+</tr>
+<tr>
+<td>歴史の文脈</td>
+<td>この集団は、過去のデータ収集で害を受けてきたか</td>
+</tr>
+<tr>
+<td>学問の文脈</td>
+<td>自分の分野の慣習は、何を問題とみなし、何を見落とすか</td>
+</tr>
+<tr>
+<td>中立性への疑い</td>
+<td>「中立な方法」と呼んでいる選択に、誰の見方が入っているか</td>
+</tr>
+<tr>
+<td>個人の立場から関係へ</td>
+<td>自分の属性を書くことに加えて、相手との関係をどう変えたか</td>
+</tr>
+<tr>
+<td>透明性の先の説明責任</td>
+<td>害を見つけたあと、誰が何をするか</td>
+</tr>
+</tbody></table>
+<p>最後の主題がこの論文の中心になる。著者は偏りや害を見つけて書くことを透明性、その結果を引き受けることを説明責任と区別した。</p>
+<h3>自己紹介だけでは足りない理由</h3>
+<p>研究者が性別、国籍、専門などを書く positionality statement（立場の表明）は、振り返りの方法としてよく使われる。しかし、属性を並べるだけでは、研究の進め方は変わらないという批判がある。立場の弱い研究者が書くことで不利になる場合もある。</p>
+<p>著者も立場の表明を必須にすることは勧めていない<span class="source-ref">（PDF pp. 7, 11–12, §4.1, §5.2）</span>。</p>
+<h2 id="section-4">4. 書式の結果</h2>
+<p>3つの書式はどれも、透明性を目的に含んでいる。決定や手順を書き残す助けになる点を、著者は認めている。</p>
+<p>一方、6つの主題のうち、意味のある形で最も欠けていたのは「透明性の先の説明責任」だった。書式は偏りや立場を列挙するよう求める。しかし、それが誰にどんな影響を与え、何を変えるべきかまでは尋ねない<span class="source-ref">（PDF pp. 7–8, §4.2）</span>。</p>
+<p>主題がまったく表れないわけではない。dataset nutrition label は、データが中立だという前提を批判し、対象の集団が関わったかを尋ねる。data statement は言語データの歴史の文脈に注意を向ける。著者が問題にしたのは、触れた主題を深く考えさせる問いがなく、振り返りの深さが書く人の意欲に任されることである。</p>
+<h2 id="section-5">5. 完成した文書の結果</h2>
+<h3>数えてわかること</h3>
+<figure class="data-figure"><div class="figure-head"><div><span class="figure-kicker">本ページで描いた図 · 原論文 Table 6 の数値</span><h3>振り返りを表す語は、36件の文書にほとんど出てこない</h3><p>36件の文書全体での出現回数。26語のうち主なものを示した。</p></div><span class="source-badge">PDF p. 33, Table 6</span></div><div class="jv"><div class="jv-legend"><span><i style="background:var(--c1)"></i>出現した語</span><span>0回の語は棒がない</span></div><div class="jv-row"><div class="jv-name">reflexivity / reflexive / reflection<small>振り返り</small></div><div role="img" aria-label="回数：0回" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c1);width:0.0%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">0回</span></div></div><div class="jv-row"><div class="jv-name">positionality<small>立場の自覚</small></div><div role="img" aria-label="回数：0回" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c1);width:0.0%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">0回</span></div></div><div class="jv-row"><div class="jv-name">neutrality / objectivity<small>中立性、客観性</small></div><div role="img" aria-label="回数：0回" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c1);width:0.0%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">0回</span></div></div><div class="jv-row"><div class="jv-name">accountability<small>説明責任</small></div><div role="img" aria-label="回数：1回" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c1);width:2.3%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">1回</span></div></div><div class="jv-row"><div class="jv-name">transparency<small>透明性</small></div><div role="img" aria-label="回数：1回" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c1);width:2.3%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">1回</span></div></div><div class="jv-row"><div class="jv-name">power<small>力関係</small></div><div role="img" aria-label="回数：3回" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c1);width:7.0%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">3回</span></div></div><div class="jv-row"><div class="jv-name">historical<small>歴史的な</small></div><div role="img" aria-label="回数：5回" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c1);width:11.6%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">5回</span></div></div><div class="jv-row"><div class="jv-name">bias<small>偏り</small></div><div role="img" aria-label="回数：13回" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c1);width:30.2%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">13回</span></div></div><div class="jv-row"><div class="jv-name">social<small>社会的な</small></div><div role="img" aria-label="回数：34回" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c1);width:79.1%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">34回</span></div></div><div class="jv-row"><div class="jv-name">domain<small>分野</small></div><div role="img" aria-label="回数：43回" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c1);width:100.0%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">43回</span></div></div></div><details class="chart-table"><summary>図の数値を表で見る</summary><table><thead><tr><th>語</th><th>回数</th></tr></thead><tbody><tr><th>reflexivity</th><td>0</td></tr><tr><th>reflexive</th><td>0</td></tr><tr><th>reflection</th><td>0</td></tr><tr><th>positionality</th><td>0</td></tr><tr><th>neutrality</th><td>0</td></tr><tr><th>objectivity</th><td>0</td></tr><tr><th>accountability</th><td>1</td></tr><tr><th>transparency</th><td>1</td></tr><tr><th>power</th><td>3</td></tr><tr><th>historical</th><td>5</td></tr><tr><th>identity</th><td>5</td></tr><tr><th>institution</th><td>7</td></tr><tr><th>bias</th><td>13</td></tr><tr><th>social</th><td>34</td></tr><tr><th>domain</th><td>43</td></tr></tbody></table></details><figcaption class="data-note">ある語が出てこないことは、その内容を考えていないことの直接の証拠にはならない。</figcaption></figure>
+
+<p>答えには「yes」が多く、「no」や「該当なし」だけの回答もあった。主題のモデルで話題を分けようとしても、文書どうしの違いはうまく表れなかった<span class="source-ref">（PDF p. 9, §4.3.1）</span>。</p>
+<p>「偏り（bias）」や「社会的な（social）」は出てくる。ただし、「分野（domain）」や「社会的な」は、技術の説明でも使う語である。回数だけでは振り返りに使われたかどうかはわからない。</p>
+<h3>読んでわかること</h3>
+<p>著者は数え上げのあとで文書を詳しく読んだ<span class="source-ref">（PDF pp. 9–10, §4.3.2）</span>。</p>
+<table>
+<thead>
+<tr>
+<th>質問の内容</th>
+<th>よくある答え</th>
+<th>足りないと著者が見た点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>倫理審査を受けたか</td>
+<td>審査をした機関の名前</td>
+<td>審査で何を検討し、何が残ったか</td>
+</tr>
+<tr>
+<td>使うべきでない用途はあるか</td>
+<td>「ない」「該当なし」</td>
+<td>なぜそう考えたか</td>
+</tr>
+<tr>
+<td>作業者にいくら払ったか</td>
+<td>金額</td>
+<td>公正な額か、どんな力関係があるか</td>
+</tr>
+</tbody></table>
+<p>例外もあった。乳房の画像を集めたある文書は、偏りが避けられない理由を、対象の集団、時期、地域、機器、判定した医師の地域、抽出の方法に分けて説明した。別の文書はデータを選別する方法を「中立」と呼んだ。前者を著者は振り返りに近い例とし、後者を、方法に見方が入ることを見落とした例とした。</p>
+<p>個人や集団の立場を表明した文書は1件もなかった。</p>
+<h2 id="section-6">6. 数字を読むときの注意</h2>
+<h3>語がないことの意味</h3>
+<p>「reflexivity」が0回だったことは、作り手が振り返らなかったことを直接には示さない。技術の文書では同じ内容を別の言葉で書くことが多い。例えば、先の乳房画像の文書は専門用語を使わずに偏りの理由を説明していた。</p>
+<p>著者も数え上げだけでは結論を出さず、文書を読んで補っている。主張を支える力が強いのは、読んだ結果のほうである。</p>
+<h3>語の多様さ 0.16</h3>
+<p>著者は、異なる語の数をすべての語の数で割った値が0.16だったことから、文書の間と質問の間で、使われる言葉の変化が非常に少ないと解釈した。この値の読み方には注意が必要である。</p>
+<figure class="learning-lab"><figcaption><span class="figure-kicker">動かして確かめる</span><h3>文書を増やして、語の多様さの変化を見る</h3><p><strong>操作 · </strong>まとめる文書の数を1件から36件へ増やす。</p><p><strong>見るところ · </strong>1文書の値を変えずに、全体の値だけがどう動くか。</p></figcaption><iframe title="文書を増やして、語の多様さの変化を見る" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;head&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src 'none'; script-src 'unsafe-inline' data: blob:; style-src 'unsafe-inline' data:; img-src data: blob:; font-src data:; media-src data: blob:; frame-src about: data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;文書を集めると「語の多様さ」は下がる&lt;/title&gt;&lt;style&gt;
+:root{--ink:#1b2b44;--soft:#4a5b74;--line:#d5dde8;--c1:#255ea2;--c2:#b85a34}
+*{box-sizing:border-box}body{margin:0;padding:14px 16px;font:14px/1.7 -apple-system,&quot;Hiragino Sans&quot;,&quot;Noto Sans JP&quot;,&quot;Noto Sans CJK JP&quot;,&quot;Yu Gothic Medium&quot;,Meiryo,sans-serif;color:var(--ink);background:#fff}
+.ctl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}label,.t{font-weight:700}input[type=range]{flex:1 1 160px;min-width:0;accent-color:var(--c1);height:28px}button{font:inherit;padding:4px 12px;border:1px solid var(--soft);background:#fff;border-radius:4px;cursor:pointer;color:var(--ink)}button[aria-pressed=true]{background:var(--c1);color:#fff;border-color:var(--c1)}button:focus-visible,input:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
+.v{font-variant-numeric:tabular-nums;font-weight:700}table{border-collapse:collapse;width:100%;max-width:520px;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:right;font-weight:400}th:first-child{text-align:left}thead th{color:var(--soft);font-size:12px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.8em;gap:8px;align-items:center;margin:4px 0;max-width:520px}.bar i{display:block;height:16px;background:var(--c1);border-radius:0 3px 3px 0;min-width:1px}.bar i.o{background:var(--c2)}.bar b{text-align:right;font-variant-numeric:tabular-nums}
+#say{margin:8px 0 0;min-height:3.4em}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div class=&quot;ctl&quot;&gt;&lt;label for=&quot;n&quot;&gt;まとめる文書の数&lt;/label&gt;&lt;input id=&quot;n&quot; type=&quot;range&quot; min=&quot;1&quot; max=&quot;36&quot; value=&quot;1&quot;&gt;&lt;span class=&quot;v&quot; id=&quot;nv&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;ctl&quot;&gt;&lt;span class=&quot;t&quot;&gt;1文書の長さ&lt;/span&gt;&lt;button type=&quot;button&quot; data-v=&quot;500&quot; aria-pressed=&quot;false&quot;&gt;500語&lt;/button&gt;&lt;button type=&quot;button&quot; data-v=&quot;1000&quot; aria-pressed=&quot;true&quot;&gt;1,000語&lt;/button&gt;&lt;button type=&quot;button&quot; data-v=&quot;2000&quot; aria-pressed=&quot;false&quot;&gt;2,000語&lt;/button&gt;&lt;/div&gt;
+&lt;div class=&quot;bar&quot;&gt;&lt;span&gt;1文書だけの値&lt;/span&gt;&lt;span&gt;&lt;i id=&quot;b1&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;b id=&quot;t1&quot;&gt;&lt;/b&gt;&lt;/div&gt;
+&lt;div class=&quot;bar&quot;&gt;&lt;span&gt;まとめた値&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;o&quot; id=&quot;b2&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;b id=&quot;t2&quot;&gt;&lt;/b&gt;&lt;/div&gt;
+&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;th&gt;全体の語数&lt;/th&gt;&lt;td id=&quot;w&quot;&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;異なる語の数&lt;/th&gt;&lt;td id=&quot;k&quot;&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
+&lt;p id=&quot;say&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;&lt;noscript&gt;スクリプトが動かない環境では、本文の説明と図で同じ内容を確かめられます。&lt;/noscript&gt;
+&lt;script&gt;
+var $=function(i){return document.getElementById(i)};
+function press(sel,fn){var bs=document.querySelectorAll(sel);bs.forEach(function(x){x.addEventListener(&quot;click&quot;,function(){bs.forEach(function(y){y.setAttribute(&quot;aria-pressed&quot;,y===x)});fn(x.dataset.v)})})}
+
+/* 説明用の仮定: 異なる語の数 = 4 × 語数^0.7。論文のデータから求めた式ではない */
+var L=1000;
+function V(n){return 4*Math.pow(n,.7)}
+function draw(){var n=+$(&quot;n&quot;).value,a=V(L)/L,w=n*L,b=V(w)/w;$(&quot;nv&quot;).textContent=n+&quot;件&quot;;$(&quot;b1&quot;).style.width=a*100+&quot;%&quot;;$(&quot;b2&quot;).style.width=b*100+&quot;%&quot;;$(&quot;t1&quot;).textContent=a.toFixed(2);$(&quot;t2&quot;).textContent=b.toFixed(2);$(&quot;w&quot;).textContent=w.toLocaleString()+&quot;語&quot;;$(&quot;k&quot;).textContent=&quot;約&quot;+Math.round(V(w)).toLocaleString()+&quot;語&quot;;
+$(&quot;say&quot;).textContent=n==1?&quot;文書が1件なら、2つの値は同じになる。&quot;:&quot;書き方の豊かさを変えなくても、&quot;+n+&quot;件をまとめると値は&quot;+a.toFixed(2)+&quot;から&quot;+b.toFixed(2)+&quot;に下がる。同じ語が繰り返し使われるためである。&quot;}
+press(&quot;button&quot;,function(v){L=+v;draw()});$(&quot;n&quot;).addEventListener(&quot;input&quot;,draw);draw();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+" sandbox="allow-scripts" loading="lazy" style="height:430px"></iframe><div class="lab-takeaway"><strong>わかること · </strong>この指標は文章が長いほど下がる。36件をまとめた値が低いだけでは、内容が似ているとは言えない。<span class="source-badge">語数と語彙の関係を仮定した説明用の計算。論文の値は PDF pp. 9, 34–35, §4.3.1, Table 9</span></div></figure><p>論文の付録には文書ごとの値も載っている。値が0の1件を除くと、0.37から0.63の範囲にある。まとめたときに0.16へ下がるのは、文書が長くなり、同じ語が繰り返されることでも説明できる。</p>
+<p>言葉の変化が少ないと言うには、同じ長さのほかの文書と比べる必要がある。論文にはその比較がない。この点は本ページでの検討である。</p>
+<h3>論文の中で合わない記述</h3>
+<p>結論には影響しないが、原文を読む人のために記す。</p>
+<ul>
+<li>文書ごとの値の表には35件しかなく、36件のうち data statement の1件が見当たらない。1件の値は0.000で、計算に使う文章を取り出せなかった可能性がある<span class="source-ref">（PDF pp. 34–35, Table 9）</span>。</li>
+<li>倫理審査についての質問は9ページでは6番、10ページでは26番と書かれている。提案の表では26番である。</li>
+</ul>
+<h3>結論の範囲</h3>
+<ul>
+<li>対象は1つの学会の36件である。企業の内部文書や、ほかの分野の文書は調べていない。</li>
+<li>調べたのは付録などの説明書で、論文の本文や補足資料に振り返りが書かれていた可能性がある。著者もこの限界を認めている。</li>
+<li>書かれた文書から、作る過程で考えたことは直接にはわからない。作り手への聞き取りはしていない。</li>
+<li>広げた質問を人に使ってもらう実験はしていない。答えが深くなるか、データセットが変わるかは未確認である。<span class="source-ref">（PDF p. 14, §5.4 と本ページの補足）</span></li>
+</ul>
+<h2 id="section-7">7. 答えが短くなる理由</h2>
+<p>著者は作り手の意欲だけの問題とは見ていない<span class="source-ref">（PDF pp. 10–11, §5.1）</span>。</p>
+<ol>
+<li>自分の前提や立場を問うことには、不快さが伴う。</li>
+<li>技術の教育では判断の過程を見えないようにまとめることが多く、振り返りの訓練が少ない。</li>
+<li>詳しい文書を書く時間や人手が用意されていない。</li>
+<li>作り手には文書の作成を自動化したいという希望がある。自動化すると、考える機会そのものがなくなる。</li>
+</ol>
+<p>望ましい規範はあるのに実行されないという状態を、著者は社会倫理の研究の言葉で “ought-is” 問題と呼ぶ。解決には質問を直すことに加えて、組織の支援が必要になる。</p>
+<p>FAccT 自身の決まりも検討の対象になった。立場の表明は任意で、論文が採択されたあと、末尾に加える。著者によれば、この手順では、査読者が方法と一緒に著者の振り返りを検討する機会がない。属性を明かさない書き方なら、匿名の査読の段階でも含められると提案している<span class="source-ref">（PDF pp. 11–12, §5.2）</span>。</p>
+<h2 id="section-8">8. データセットの作り手への示唆</h2>
+<p>著者は、「その他のコメント」を尋ねる7問を除いた50問のうち、22問（44%）が振り返りの主題に関係すると判断し、それぞれを広げる問いを示した<span class="source-ref">（PDF pp. 12–13, 39–53, §5.3, 付録E）</span>。次の図は提案の一部を本ページで要約したものである。</p>
+<figure class="mechanism-contrast"><figcaption><span class="figure-kicker">比較</span><strong>事実の質問に、背景と影響の質問を足す</strong><p>元の質問に答えることは前提として、その次に考える内容を示す。</p></figcaption><div class="contrast-grid"><section class="contrast-branch b0"><h3>元の質問</h3><p class="contrast-lead">何をしたかを書く</p><dl><div><dt>対象</dt><dd>透明性</dd></div><div><dt>判断のしかた</dt><dd>他の人が作業を追えるか</dd></div><div><dt>仕組み</dt><dd>目的は何か。誰が作り、誰が資金を出したか。標本はどう選んだか。倫理審査を受けたか。</dd></div><div><dt>意味</dt><dd>使う人が、データの中身と条件を確かめられる</dd></div></dl><span class="source-badge">PDF pp. 12–13, Table 2</span></section><section class="contrast-branch b1"><h3>著者が足した問い</h3><p class="contrast-lead">なぜそう決め、誰に影響するかを書く</p><dl><div><dt>対象</dt><dd>振り返りと説明責任</dd></div><div><dt>判断のしかた</dt><dd>答えを書くことで、作業を見直す点が見つかるか</dd></div><div><dt>仕組み</dt><dd>影響を受ける人がその課題を挙げたのか。作る側にどんな上下関係があるか。関係するのに含まれない人は誰か。審査で扱われない懸念は何か。</dd></div><div><dt>意味</dt><dd>判断の前提を言葉にし、変える余地を残す</dd></div></dl><span class="source-badge">PDF pp. 12–13, Table 2。要約は本ページ</span></section></div></figure><p>文書を最後にまとめて書くと、すでに終わった決定を説明するだけになりやすい。計画の段階で問いに答え、集め方や分類を変えられる時期に見直すほうが、著者の言う振り返りに近い。いつ書くと効果があるかは、この論文では調べていない。</p>
+<p>著者は関係者の力関係を図にする power map や、データを人の体になぞらえて扱う考え方なども紹介している。著者自身の振り返りも6つの主題に沿って巻末に載せた。書き方の実例として読める<span class="source-ref">（PDF pp. 13–16）</span>。</p>
+<h2 id="section-9">9. 引用文献で確かめたこと</h2>
+<p>論文の文献一覧は154件で、本文を63件、要旨を63件入手した。主張に関わる11件を確かめた。「一部」は、要旨と、関係する節を検索して読んだことを指す。</p>
+<table>
+<thead>
+<tr>
+<th>文献</th>
+<th>読んだ範囲</th>
+<th>わかったこと</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://arxiv.org/abs/1803.09010">Gebru ほか, 2021</a></td>
+<td>一部</td>
+<td>datasheet の提案。作り手の注意深い振り返りを第一の目的とし、作成を自動化しないよう求めている</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2206.02923">Heger ほか, 2022</a></td>
+<td>一部</td>
+<td>実務者14人の調査。文書作成をふだんの作業の道具に組み込み、一部を自動化したいという希望があった</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2405.02703">Bhardwaj ほか, 2024（FAccT）</a></td>
+<td>一部</td>
+<td>データの保存と管理の考え方で、機械学習のデータの扱いを評価する方法を作った</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2410.22473">Bhardwaj ほか, 2024（NeurIPS）</a></td>
+<td>一部</td>
+<td>同じ学会の60件のデータセットを評価し、倫理の項目を満たすものが少ないと報告した</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2203.07031">Cambo &amp; Gergle, 2022</a></td>
+<td>一部</td>
+<td>モデルにも、作り手や分類した人の立場が表れると論じた</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2201.03954">Chmielinski ほか, 2022</a></td>
+<td>一部</td>
+<td>dataset nutrition label の第2版。用途と害の注意を結び付けて示す</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1145/3479582">Boyd, 2021</a></td>
+<td>要旨</td>
+<td>23人の技術者の実験。datasheet を受け取った人は、倫理の問題により早く、より多く触れた</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1145/3442188.3445880">Miceli ほか, 2021</a></td>
+<td>要旨</td>
+<td>30件の聞き取りから、画像データの文書作成を妨げる要因を調べ、振り返りを前提条件とした</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1145/3715275.3732079">Schroeder ほか, 2025</a></td>
+<td>要旨</td>
+<td>FAccT の論文にある立場の表明を調べ、属性を書いても研究への影響を論じない例があると報告した</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1080/0951839032000060635">Pillow, 2003</a></td>
+<td>要旨</td>
+<td>自分を認識するだけの「心地よい」振り返りから離れるよう主張した</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1145/3594737">McMillan-Major ほか, 2024</a></td>
+<td>要旨</td>
+<td>data statement を、実際に使う人たちの経験をもとに改めた</td>
+</tr>
+</tbody></table>
+<h3>使う側への効果</h3>
+<p>この論文だけを読むと、datasheet は役に立たないという印象を持つかもしれない。Boyd の実験は別の面を示している。問題のあるデータを渡された技術者のうち、datasheet も受け取った人は、受け取らなかった人より倫理の問題に早く、頻繁に触れた。</p>
+<p>2つの結果は矛盾しない。Boyd が調べたのは文書を使う人で、この論文が調べたのは文書を書いた人である。書く人の振り返りを深める力が弱くても、使う人が問題に気づく助けになる可能性はある。Boyd の論文は要旨だけを確認した。</p>
+<h3>自動化という希望</h3>
+<p>Heger らの調査に参加した実務者は、文書作成の負担を減らすため、作業の道具への組み込みや自動化を望んでいた。datasheet の提案者は考える機会を守るために自動化を避けるよう求めている。集計のような事実は機械に任せ、目的や影響は人が書くという分け方が考えられる。これは本ページの補足で、効果を調べた結果ではない。</p>
+<h3>読めなかった資料</h3>
+<ul>
+<li>Boyd、Miceli ら、Schroeder らの論文は公開された本文を確認できず、要旨だけを読んだ。</li>
+<li>28件は本文も要旨も入手できなかった。ブルデューなどの振り返りの理論を扱う書籍が含まれる。</li>
+<li>著者が公開しているコードとデータ（github.com/zogheibc/structuredreflexivity）は実行していない。</li>
+</ul>
+<h2 id="section-10">10. 理解の確認</h2>
+<section class="understanding-check"><p class="figure-kicker">理解の確認</p><h3>主張の読み方を確かめる</h3><ol><li><p class="check-question">文書に「倫理審査を受けた」と機関名だけを書いた。著者の区別では、何が満たされ、何が足りないか。</p><p class="check-hint">1章と5章</p><details><summary>答えを見る</summary><p>手続きの一部を見えるようにしたという点で、透明性に役立つ。審査で何を検討し、どんな懸念が残り、どう対応したかがないため、振り返りと説明責任は足りない。</p><span class="source-badge">PDF pp. 7–10, §4.1–4.3</span></details></li><li><p class="check-question">36件をまとめた語の多様さが0.16と低いことから、文書の内容が似ていると言えるか。</p><p class="check-hint">6章の操作できる図</p><details><summary>答えを見る</summary><p>この値だけでは言えない。文章が長いほど同じ語が繰り返され、値は下がる。文書ごとの値は、0の1件を除くと0.37から0.63である。同じ長さのほかの文書との比較が要る。</p><span class="source-badge">PDF pp. 9, 34–35, §4.3.1, Table 9</span></details></li><li><p class="check-question">著者が広げた22の質問を使えば、作り手は深く振り返るようになるか。</p><p class="check-hint">6章の結論の範囲</p><details><summary>答えを見る</summary><p>まだわからない。質問は文献と分析をもとに提案されたもので、人に使ってもらう実験はしていない。著者は、訓練や組織の支援も必要だと述べている。</p><span class="source-badge">PDF pp. 10–14, §5</span></details></li></ol></section><h2 id="section-11">11. 資料</h2>
+<ul>
+<li>Eshta Bhardwaj, Ciara Zogheib, and Christoph Becker. 2026. <em>Evaluating Structured Documentation as a Tool for Reflexivity in Dataset Development.</em> In The 2026 ACM Conference on Fairness, Accountability, and Transparency (FAccT &#39;26), June 25–28, 2026, Montreal, QC, Canada. ACM. 53ページ。<a href="https://doi.org/10.1145/3805689.3812411">https://doi.org/10.1145/3805689.3812411</a></li>
+<li>関連する図解：<a href="vulnerabilizing-data.html">子どもを守るデータ分析が弱さを作るとき</a>。分析の段階ごとに立ち止まる手順を提案した論文を扱う。</li>
+</ul>
+<p>原論文は CC BY-NC-ND 4.0 で公開されている。改変を認めない条件なので、原論文の図と表は転載せず、数値をもとに本ページで図を描いた。</p>
+</div></main></div><footer class="page-footer"><span><a href="https://github.com/xiaofengShi/paper-reading-skill">Paper Reading Skill</a> · 1ファイルで読める版</span><a href="#top">先頭に戻る ↑</a></footer></body></html>
