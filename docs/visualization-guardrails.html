@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' data: blob:; style-src 'unsafe-inline' data:; img-src data: blob:; font-src data:; media-src data: blob:; frame-src about: data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="paper-reading-mode" content="brief"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="グラフの「いいとこ取り」を画面の側で防げるか：論文の問い、方法、主な根拠、限界を図でたどる解説。"><title>グラフの「いいとこ取り」を画面の側で防げるか · 論文の図解</title><style>:root {
+  color-scheme: light;
+  --ink: #18313b;
+  --ink-soft: #455b60;
+  --subtle: #607276;
+  --teal: #16685f;
+  --teal-dark: #123e40;
+  --teal-pale: #eaf3ef;
+  --orange: #c16736;
+  --orange-pale: #fff2e9;
+  --line: #dce6e2;
+  --paper: #fffefa;
+  --surface: #fff;
+  --page: #f3f7f5;
+  --hero: #14353a;
+  --hero-ink: #f7fcf8;
+  --hero-muted: #d0e5df;
+  --hero-kicker: #90d5bd;
+  --hero-line: #8bb7a688;
+  --hero-secondary: #efae7c;
+  --hero-button-hover: #cbeadd;
+}
+body[data-theme="cobalt"] {
+  --ink: #1b2b44;
+  --ink-soft: #3f536f;
+  --subtle: #62748b;
+  --teal: #255ea2;
+  --teal-dark: #194879;
+  --teal-pale: #e8f0fa;
+  --orange: #b85a34;
+  --orange-pale: #fff0e7;
+  --line: #dce4ee;
+  --paper: #fff;
+  --page: #f2f5fa;
+  --hero: #142d54;
+  --hero-ink: #f6f9ff;
+  --hero-muted: #d3e1f6;
+  --hero-kicker: #a7cdf5;
+  --hero-line: #adc9ed88;
+  --hero-secondary: #ffbd90;
+  --hero-button-hover: #d8e8ff;
+}
+body[data-theme="plum"] {
+  --ink: #322942;
+  --ink-soft: #554b65;
+  --subtle: #746780;
+  --teal: #70529a;
+  --teal-dark: #4e3571;
+  --teal-pale: #f1eaf6;
+  --orange: #ad5066;
+  --orange-pale: #fcebf0;
+  --line: #e5dce9;
+  --paper: #fffefd;
+  --page: #f8f5fa;
+  --hero: #3e2d50;
+  --hero-ink: #fbf7ff;
+  --hero-muted: #e6d8ef;
+  --hero-kicker: #d9bbeb;
+  --hero-line: #d7bde788;
+  --hero-secondary: #ffb2bc;
+  --hero-button-hover: #f0dcf6;
+}
+body[data-theme="saffron"] {
+  --ink: #322b28;
+  --ink-soft: #5b4c46;
+  --subtle: #74645c;
+  --teal: #926020;
+  --teal-dark: #643f1f;
+  --teal-pale: #f9f1e2;
+  --orange: #a64e4c;
+  --orange-pale: #f9ebea;
+  --line: #e8ded0;
+  --paper: #fffdfa;
+  --page: #f8f4ed;
+  --hero: #523c31;
+  --hero-ink: #fffbf1;
+  --hero-muted: #eadccd;
+  --hero-kicker: #f2cf92;
+  --hero-line: #eed8ae77;
+  --hero-secondary: #f2aaa1;
+  --hero-button-hover: #fff0cc;
+}
+body:has(#dark-mode:checked) {
+  color-scheme: dark;
+  --ink: #e8f1f3;
+  --ink-soft: #b9cbd0;
+  --subtle: #8ea4aa;
+  --teal: #4ec4b2;
+  --teal-dark: #7de0d0;
+  --teal-pale: #173533;
+  --orange: #f0a06e;
+  --orange-pale: #33221a;
+  --line: #283a41;
+  --paper: #131c20;
+  --surface: #182328;
+  --page: #0e1518;
+}
+body[data-theme="cobalt"]:has(#dark-mode:checked) {
+  --ink: #e8effa;
+  --ink-soft: #b8c7de;
+  --subtle: #8ca0bd;
+  --teal: #6ba8ef;
+  --teal-dark: #97c4f7;
+  --teal-pale: #192b44;
+  --orange: #f2a272;
+  --orange-pale: #33231b;
+  --line: #273852;
+  --paper: #121b28;
+  --surface: #172334;
+  --page: #0d141e;
+}
+body[data-theme="plum"]:has(#dark-mode:checked) {
+  --ink: #f1eaf8;
+  --ink-soft: #c7bcd4;
+  --subtle: #9c8fae;
+  --teal: #b997e6;
+  --teal-dark: #d2baf2;
+  --teal-pale: #281f38;
+  --orange: #ee90a6;
+  --orange-pale: #362029;
+  --line: #372d47;
+  --paper: #1a1522;
+  --surface: #221c2d;
+  --page: #130f19;
+}
+body[data-theme="saffron"]:has(#dark-mode:checked) {
+  --ink: #f5eee6;
+  --ink-soft: #cbbeb2;
+  --subtle: #a39385;
+  --teal: #e2ad5f;
+  --teal-dark: #f2c987;
+  --teal-pale: #322719;
+  --orange: #e68a87;
+  --orange-pale: #362121;
+  --line: #3f362e;
+  --paper: #1e1915;
+  --surface: #26201b;
+  --page: #15120f;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 78px; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.72 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+a { color: var(--teal); text-underline-offset: 4px; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: var(--surface); z-index: 10; }
+.topbar { height: 56px; padding: 0 clamp(1rem, 4vw, 4rem); display: flex; align-items: center; gap: 1rem; background: var(--surface); border-bottom: 1px solid var(--line); }
+.topbar .brand { font-size: .8rem; font-weight: 900; letter-spacing: .16em; text-decoration: none; color: var(--ink); white-space: nowrap; }
+.topbar span { color: var(--subtle); font-size: .82rem; margin-right: auto; }
+.topbar > a:last-child { font-size: .82rem; font-weight: 700; text-decoration: none; }
+.source-toggle, .theme-toggle, .toc-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.source-toggle-label, .theme-toggle-label { cursor: pointer; color: var(--ink-soft); font-size: .78rem; font-weight: 700; white-space: nowrap; border: 1px solid var(--line); padding: .3rem .65rem; border-radius: 3px; }
+.source-toggle-label::before { content: '□'; margin-right: .4em; }
+.theme-toggle-label::before { content: '◐'; margin-right: .35em; }
+#show-sources:checked ~ .topbar .source-toggle-label, #dark-mode:checked ~ .topbar .theme-toggle-label { color: var(--teal); background: var(--teal-pale); border-color: color-mix(in srgb, var(--teal) 35%, var(--surface)); }
+#show-sources:checked ~ .topbar .source-toggle-label::before { content: '☑'; }
+#dark-mode:checked ~ .topbar .theme-toggle-label::before { content: '☀'; }
+#show-sources:focus-visible ~ .topbar .source-toggle-label, #dark-mode:focus-visible ~ .topbar .theme-toggle-label { outline: 3px solid var(--orange); outline-offset: 3px; }
+.topbar .gallery-link { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 800; text-decoration: none; color: var(--teal-dark); border: 1px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .3rem .68rem; border-radius: 3px; white-space: nowrap; }
+.topbar .gallery-link:hover { background: var(--teal); border-color: var(--teal); color: var(--surface); }
+.topbar .gallery-link:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.page-footer a { text-decoration: none; font-weight: 700; }
+#show-sources:not(:checked) ~ * .source-ref, #show-sources:not(:checked) ~ * .source-badge { display: none; }
+.source-ref { color: var(--subtle); font-size: .82em; }
+.source-ref, .source-badge, .article a { overflow-wrap: anywhere; }
+.understanding-check { margin: 2rem 0; padding: 1.2rem 1.4rem; border: 1px solid var(--line); border-top: 3px solid var(--teal); border-radius: 6px; background: var(--paper); }
+.understanding-check > h3 { margin: .3rem 0 1rem; }
+.understanding-check ol { padding-left: 1.25rem; }
+.understanding-check li + li { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.check-question { font-weight: 750; color: var(--ink); }
+.check-hint { color: var(--subtle); font-size: .88rem; }
+.understanding-check summary { cursor: pointer; color: var(--teal); padding: .5rem 0; font-weight: 700; }
+.understanding-check summary:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.understanding-check details[open] { padding-bottom: .5rem; }
+.hero { background: var(--hero); color: var(--hero-ink); overflow: hidden; }
+.hero-inner { max-width: 1440px; min-height: 440px; margin: 0 auto; padding: clamp(3rem, 6vw, 6rem) clamp(1.5rem, 5vw, 5rem); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(340px, .9fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.eyebrow { color: var(--hero-kicker); font-size: .73rem; font-weight: 800; letter-spacing: .18em; margin: 0 0 1.2rem; }
+.hero-kicker { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.1rem; margin: 0 0 1.2rem; }
+.hero-kicker .eyebrow { margin: 0; }
+.eyebrow-time { color: var(--hero-muted); font-size: .73rem; font-weight: 700; letter-spacing: .08em; margin: 0; font-variant-numeric: tabular-nums; }
+.hero h1 { font-size: clamp(2.5rem, 4.5vw, 4.7rem); line-height: 1.12; letter-spacing: -.045em; max-width: 17ch; margin: 0 0 1.3rem; }
+.hero-sub { font-size: clamp(1rem, 1.4vw, 1.2rem); color: var(--hero-muted); margin: 0 0 2rem; max-width: 40ch; }
+.hero-reader { color: var(--hero-muted); font-size: .82rem; max-width: 48ch; margin: 0 0 .8rem; }
+.hero-reader strong { color: var(--hero-ink); }
+.hero-goals { margin: 0 0 1.6rem; color: var(--hero-muted); font-size: .88rem; }
+.hero-goals p { color: var(--hero-kicker); font-size: .76rem; font-weight: 750; margin: 0 0 .3rem; }
+.hero-goals ul { padding-left: 1.2rem; margin: 0; }
+.hero-goals li { padding: .12rem 0; }
+.hero-link { display: inline-flex; align-items: center; gap: 1.7rem; padding: .7rem 1.15rem; background: var(--hero-ink); color: var(--hero); text-decoration: none; font-weight: 800; font-size: .9rem; border-radius: 4px; }
+.hero-link:hover { background: var(--hero-button-hover); }
+.hero-map { border-top: 1px solid var(--hero-line); border-bottom: 1px solid var(--hero-line); }
+.hero-map-title { display: flex; justify-content: space-between; margin: 0; padding: .7rem 0; color: var(--hero-kicker); font-size: .75rem; font-weight: 800; letter-spacing: .09em; }
+.hero-map-title span { font-family: ui-monospace, monospace; }
+.hero-map ol { list-style: none; margin: 0; padding: 0; }
+.hero-map li { display: grid; grid-template-columns: 2.1rem minmax(0, 1fr); gap: .8rem; padding: .8rem 0; border-top: 1px solid var(--hero-line); }
+.hero-map-index { color: var(--hero-secondary); font: 800 .82rem ui-monospace, monospace; padding-top: .13rem; }
+.hero-map strong { font-size: 1.04rem; }
+.hero-map-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .1rem .5rem; }
+.hero-map-heading b { color: var(--hero-secondary); font-size: .78rem; font-variant-numeric: tabular-nums; }
+.hero-map li p { margin: .1rem 0 .35rem; color: var(--hero-muted); font-size: .85rem; line-height: 1.45; }
+.hero-map .source-badge { color: var(--hero-kicker); background: #ffffff12; border-color: var(--hero-line); font-size: .66rem; }
+.hero-map-outcome { display: grid; grid-template-columns: 2.1rem minmax(0, 1fr); gap: .8rem; padding: .8rem 0 1rem; border-top: 1px solid var(--hero-line); }
+.hero-map-outcome > span { color: var(--hero-secondary); font: 800 1.2rem/1.2 ui-monospace, monospace; }
+.hero-map-outcome strong { display: block; font-size: .92rem; line-height: 1.4; }
+.hero-map-outcome .source-badge { margin-top: .35rem; }
+.reading-shell { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: start; gap: 0; }
+.toc { position: sticky; top: 0; padding: 2rem 1.5rem 2rem clamp(1.5rem, 3vw, 3rem); max-height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: .22rem; }
+.toc-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.toc-title { color: var(--orange); font-size: .72rem; letter-spacing: .18em; font-weight: 900; margin-bottom: .6rem; }
+.toc-toggle-label { display: none; cursor: pointer; color: var(--teal); font-size: .76rem; font-weight: 750; border: 1px solid var(--line); background: var(--surface); padding: .22rem .55rem; border-radius: 3px; white-space: nowrap; }
+.toc-toggle:focus-visible + .toc-head .toc-toggle-label { outline: 3px solid var(--orange); outline-offset: 2px; }
+.toc-links { display: flex; flex-direction: column; gap: .22rem; }
+.toc a { display: block; padding: .48rem .55rem; color: var(--ink-soft); font-size: .82rem; line-height: 1.35; text-decoration: none; border-left: 2px solid transparent; }
+.toc a:hover, .toc a:focus-visible { color: var(--teal); background: color-mix(in srgb, var(--teal) 9%, var(--surface)); border-left-color: var(--teal); }
+.article { min-width: 0; background: var(--paper); border-left: 1px solid var(--line); }
+.article-inner { max-width: 1040px; margin: 0 auto; padding: 2.3rem clamp(1.5rem, 5vw, 5.5rem) 6rem; overflow-wrap: break-word; }
+.article h2 { scroll-margin-top: 1rem; margin: 4rem 0 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: clamp(1.65rem, 2.6vw, 2.45rem); line-height: 1.24; letter-spacing: -.035em; }
+.article h2:first-of-type { margin-top: 2.2rem; }
+.article h3 { margin: 2.7rem 0 .8rem; font-size: 1.2rem; line-height: 1.35; }
+.article p { margin: 0 0 1.1rem; color: var(--ink-soft); }
+.article p strong { color: var(--ink); }
+.article > .article-inner > blockquote { border-left: 3px solid var(--teal); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); margin: 0 0 2.5rem; padding: 1rem 1.25rem; border-radius: 0 6px 6px 0; }
+.article blockquote p { margin: 0; color: var(--ink-soft); font-size: .9rem; }
+.article ol, .article ul { margin: 0 0 1.5rem; padding-left: 1.4rem; }
+.article li { margin: .35rem 0; }
+.article code { background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .1em .28em; border-radius: 3px; color: var(--ink); overflow-wrap: anywhere; }
+.article pre { max-width: 100%; overflow-x: auto; padding: .9rem 1.1rem; border-radius: 6px; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border: 1px solid var(--line); }
+.article pre code { background: none; padding: 0; }
+.article a:not(.hero-link) { font-weight: 650; }
+.article table { border-collapse: collapse; display: block; overflow-x: auto; contain: paint; max-width: 100%; margin: 1.4rem 0 2rem; font-size: .9rem; }
+.article th, .article td { border-bottom: 1px solid var(--line); padding: .65rem .9rem; text-align: left; min-width: 7rem; }
+.article th { background: color-mix(in srgb, var(--teal) 7%, var(--surface)); color: var(--ink); }
+.principle-grid { margin: 2.2rem 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; border: 1px solid var(--line); background: var(--line); }
+.principle { min-width: 0; overflow-wrap: anywhere; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); padding: 1.25rem 1.4rem; }
+.principle-number { color: var(--orange); font: 800 .8rem ui-monospace, monospace; }
+.principle h3 { margin: .55rem 0 .4rem; font-size: 1.1rem; }
+.principle p { font-size: .9rem; margin-bottom: .7rem; }
+.reading-path, .mechanism-contrast { margin: 2rem 0 2.3rem; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); box-shadow: 0 10px 25px #18362e0b; overflow: hidden; }
+.reading-path > figcaption, .mechanism-contrast > figcaption { display: block; padding: 1.15rem 1.3rem; background: color-mix(in srgb, var(--teal) 6%, var(--surface)); border-bottom: 1px solid var(--line); }
+.reading-path > figcaption strong, .mechanism-contrast > figcaption strong { display: block; font-size: 1.15rem; line-height: 1.35; }
+.reading-path > figcaption p, .mechanism-contrast > figcaption p { margin: .3rem 0 0; font-size: .84rem; }
+.reading-path ol { list-style: none; padding: .1rem 1.3rem 1rem !important; margin: 0 !important; max-width: none !important; }
+.reading-path li { display: grid; grid-template-columns: 2.4rem minmax(0,1fr); gap: .85rem; margin: 0 !important; padding: 1rem 0; position: relative; }
+.reading-path li:not(:last-child) { border-bottom: 1px solid var(--line); }
+.path-index { width: 2.25rem; height: 2.25rem; border: 2px solid color-mix(in srgb, var(--teal) 55%, var(--surface)); border-radius: 50%; display: grid; place-items: center; color: var(--teal); background: var(--surface); font: 800 .8rem ui-monospace, monospace; z-index: 1; }
+.reading-path li:not(:last-child)::before { content: ''; position: absolute; left: 1.07rem; top: 3.25rem; bottom: -1rem; width: 2px; background: color-mix(in srgb, var(--teal) 55%, var(--surface)); }
+.path-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .7rem; }
+.path-title h3 { margin: .05rem 0 .35rem; font-size: 1.03rem; }
+.path-title span { color: var(--orange); font-size: .74rem; font-weight: 800; }
+.path-content > p { margin: 0 0 .55rem; font-size: .91rem; }
+.path-content dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem; margin: .6rem 0; }
+.path-content dl > div { padding: .55rem .7rem; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); border-left: 2px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); }
+.path-content dt, .contrast-branch dt { color: var(--teal); font-size: .7rem; font-weight: 850; }
+.path-content dd, .contrast-branch dd { margin: .15rem 0 0; color: var(--ink-soft); font-size: .79rem; line-height: 1.5; }
+.contrast-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.contrast-branch { padding: 1.2rem 1.3rem; }
+.contrast-branch + .contrast-branch { border-left: 1px solid var(--line); }
+.contrast-branch h3 { margin: 0 0 .35rem; font-size: 1.15rem; color: var(--teal-dark); }
+.contrast-branch.b1 h3 { color: var(--orange); }
+.contrast-lead { margin: 0 0 .8rem !important; font-size: .88rem; }
+.contrast-branch dl { margin: 0 0 .8rem; }
+.contrast-branch dl > div { padding: .55rem 0; border-top: 1px solid var(--line); }
+.archify-disclosure { margin: 1.2rem 0 2rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 4%, var(--surface)); }
+.archify-disclosure > summary { padding: .75rem 1rem; cursor: pointer; color: var(--teal); font-size: .85rem; font-weight: 800; }
+.archify-disclosure > summary span { margin-left: .7rem; color: var(--subtle); font-size: .76rem; font-weight: 500; }
+.archify-disclosure .archify-figure { margin: 0; border: 0; box-shadow: none; border-radius: 0; }
+.source-note { margin: .8rem 0 1.4rem; border-left: 2px solid var(--line); padding: .25rem 0 .25rem .85rem; color: var(--subtle); }
+.source-note > summary { cursor: pointer; font-size: .8rem; font-weight: 700; }
+.source-note > p { margin: .5rem 0 0; font-size: .8rem; }
+.reading-detail { margin: 1.3rem 0 1.8rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
+.reading-detail > summary { cursor: pointer; padding: .8rem 0; font-weight: 750; color: var(--teal); }
+.reading-detail[open] { padding-bottom: .8rem; }
+.reading-detail > :last-child { margin-bottom: .3rem; }
+.experiment-atlas { margin: 1.7rem 0 2.3rem; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
+.experiment-atlas figcaption { padding: 1.1rem 1.2rem; border-bottom: 1px solid var(--line); }
+.experiment-atlas figcaption strong { display: block; font-size: 1.1rem; }
+.experiment-head, .experiment-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.25fr); gap: 1.1rem; }
+.experiment-head { padding: .5rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 6%, var(--surface)); font-size: .72rem; font-weight: 800; }
+.experiment-row { align-items: start; padding: .95rem 1.2rem; border-top: 1px solid var(--line); }
+.experiment-row:first-child { border-top: 0; }
+.experiment-row p { margin: 0 !important; font-size: .82rem; line-height: 1.5; }
+.experiment-question { display: flex; gap: .6rem; align-items: baseline; line-height: 1.4; }
+.experiment-question span { color: var(--orange); font: 800 .7rem ui-monospace, monospace; }
+.experiment-question strong { font-size: .88rem; }
+.experiment-row .source-badge { margin-top: .45rem; }
+.source-badge, .renderer-badge { display: inline-block; color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .25rem .48rem; border-radius: 3px; font-size: .72rem; line-height: 1.4; font-weight: 700; white-space: normal; }
+.figure-head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; padding: 1.1rem 1.2rem; border-bottom: 1px solid var(--line); }
+.figure-kicker { display: block; color: var(--orange); font-size: .68rem; letter-spacing: .16em; font-weight: 900; margin-bottom: .25rem; }
+.figure-head h3 { margin: 0; font-size: 1.15rem; }
+.figure-head p { margin: .25rem 0 0; font-size: .8rem; }
+.archify-figure, .data-figure, .paper-figure { max-width: 100%; margin: 2rem 0 2.4rem; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
+.archify-figure iframe { display: block; width: 100%; height: 610px; border: 0; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
+.archify-figure figcaption, .paper-figure figcaption { padding: .7rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 2%, var(--surface)); border-top: 1px solid var(--line); font-size: .83rem; line-height: 1.5; }
+.figure-hint { display: none; }
+.figure-viewport { overflow-x: auto; }
+.figure-viewport:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; }
+.paper-figure img { display: block; width: 100%; height: auto; padding: .6rem; background: #fff; }
+.display-math { overflow-x: auto; padding: 1rem 1.2rem; margin: 1.5rem 0; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border-left: 3px solid var(--teal); font-size: 1.17rem; }
+.inline-math { display: inline-block; vertical-align: -.08em; white-space: nowrap; color: var(--ink); line-height: 1; }
+.inline-math .katex { font-size: 1em; }
+.display-math .katex-display { margin: 0; }
+.segments { height: 48px; display: flex; margin: 1.4rem 1.2rem 1.1rem; border-radius: 3px; overflow: hidden; }
+.segment { display: block; }
+.s0 { background: var(--teal); }.s1 { background: var(--orange); }.s2 { background: color-mix(in srgb, var(--teal) 45%, var(--paper)); }.s3 { background: var(--teal-dark); }.s4 { background: color-mix(in srgb, var(--orange) 52%, var(--paper)); }.s5 { background: var(--subtle); }.s6 { background: color-mix(in srgb, var(--teal-dark) 55%, var(--orange)); }.s7 { background: color-mix(in srgb, var(--subtle) 45%, var(--paper)); }
+.segment-legend { display: grid; grid-template-columns: repeat(3,1fr); gap: .6rem; padding: 0 1.2rem 1.3rem; }
+.segment-legend > div { display: flex; align-items: baseline; gap: .35rem; font-size: .8rem; line-height: 1.4; }
+.segment-legend strong { margin-left: auto; color: var(--ink); }
+.swatch { flex: 0 0 9px; width: 9px; height: 9px; border-radius: 50%; }
+.paired-chart { padding: 1rem 1.5rem .5rem; }
+.pair-row { padding: .8rem 0 1.2rem; border-bottom: 1px solid var(--line); }
+.pair-row:last-child { border-bottom: 0; }
+.pair-label { font-weight: 750; font-size: .89rem; margin-bottom: .32rem; }
+.pair-track { position: relative; height: 26px; margin: 0 .42rem; }
+.pair-track::before { content: ''; position: absolute; inset: 11px 0 auto; height: 3px; background: color-mix(in srgb, var(--teal) 20%, var(--surface)); border-radius: 3px; }
+.pair-connector { position: absolute; top: 9px; height: 7px; background: color-mix(in srgb, var(--teal) 50%, var(--surface)); border-radius: 4px; }
+.pair-point { position: absolute; top: 5px; width: 16px; height: 16px; transform: translateX(-50%); border-radius: 50%; border: 3px solid var(--teal); background: var(--surface); }
+.pair-point.after { z-index: 1; background: var(--teal); box-shadow: 0 0 0 2px var(--surface); }
+.pair-values { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1rem; color: var(--ink-soft); font-size: .8rem; }
+.pair-values span { white-space: nowrap; }
+.pair-values strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.pair-symbol { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--teal); margin-right: .3rem; }
+.pair-symbol.after { background: var(--teal); }
+.pair-delta { margin-left: auto; color: var(--teal); font-weight: 850; font-variant-numeric: tabular-nums; }
+.pair-axis { display: flex; justify-content: space-between; color: var(--subtle); font: 600 .67rem ui-monospace, monospace; margin: 0 .42rem; }
+.chart-table { border-top: 1px solid var(--line); padding: .6rem 1.2rem; font-size: .79rem; }
+.chart-table summary { cursor: pointer; color: var(--teal); font-weight: 700; }
+.chart-table table { margin: .6rem 0 !important; }
+.data-note { padding: .7rem 1.2rem; color: var(--ink-soft); background: color-mix(in srgb, var(--teal) 2%, var(--surface)); border-top: 1px solid var(--line); font-size: .82rem; line-height: 1.5; }
+.experiment-conclusion { margin-top: .45rem !important; padding: .45rem .65rem; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border-left: 2px solid var(--teal); }
+.experiment-conclusion > span { display: block; color: var(--teal); font-size: .68rem; font-weight: 850; margin-bottom: .12rem; }
+.bars-chart { padding: 1rem 1.5rem .5rem; }
+.bar-row { padding: .55rem 0 .75rem; border-bottom: 1px solid var(--line); }
+.bar-row:last-of-type { border-bottom: 0; }
+.bar-label { font-weight: 750; font-size: .85rem; margin-bottom: .3rem; }
+.bar-track { height: 18px; margin: 0 .25rem .28rem; background: color-mix(in srgb, var(--teal) 12%, var(--surface)); border-radius: 3px; overflow: hidden; }
+.bar-fill { display: block; height: 100%; background: var(--teal); border-radius: 3px; }
+.bar-values { color: var(--ink); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.bar-axis { display: flex; justify-content: space-between; color: var(--subtle); font: 600 .67rem ui-monospace, monospace; margin: .2rem .25rem 0; }
+.page-footer { display: flex; justify-content: space-between; padding: 1.5rem clamp(1rem, 4vw, 4rem); color: var(--subtle); background: color-mix(in srgb, var(--teal) 9%, var(--surface)); border-top: 1px solid var(--line); font-size: .8rem; }
+@media (max-width: 1000px) {
+  .reading-shell { display: block; }
+  .toc { position: sticky; top: 0; z-index: 3; width: 100%; max-height: none; padding: .45rem .8rem; overflow: visible; gap: .35rem; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); border-bottom: 1px solid var(--line); }
+  .toc-head { width: 100%; }
+  .toc-title { flex: 0 0 auto; margin: 0; }
+  .toc-toggle-label { display: inline-flex; align-items: center; gap: .3rem; }
+  .toc-toggle-label::after { content: '▾'; }
+  .toc-toggle:checked + .toc-head .toc-toggle-label { background: var(--teal-pale); border-color: color-mix(in srgb, var(--teal) 35%, var(--surface)); }
+  .toc-toggle:checked + .toc-head .toc-toggle-label::after { content: '▴'; }
+  .toc-links { flex-direction: row; align-items: center; overflow-x: auto; overflow-y: hidden; white-space: nowrap; gap: .15rem; }
+  .toc-toggle:checked ~ .toc-links { flex-direction: column; align-items: stretch; white-space: normal; overflow-x: hidden; overflow-y: auto; max-height: 55vh; padding-top: .25rem; border-top: 1px solid var(--line); }
+  .toc a { flex: 0 0 auto; padding: .42rem .65rem; border-left: 0; border-bottom: 2px solid transparent; }
+  .toc-toggle:checked ~ .toc-links a { border-bottom: 0; border-left: 2px solid transparent; padding: .48rem .55rem; }
+  .toc a:hover, .toc a:focus-visible { border-bottom-color: var(--teal); border-left: 0; }
+  .toc-toggle:checked ~ .toc-links a:hover, .toc-toggle:checked ~ .toc-links a:focus-visible { border-left: 2px solid var(--teal); border-bottom-color: transparent; }
+  .article { border-left: 0; }
+}
+@media (max-width: 700px) {
+  .topbar { height: auto; min-height: 56px; flex-wrap: wrap; gap: .4rem .6rem; padding-block: .5rem; }
+  .topbar > span { display: none; }
+  .topbar .brand { margin-right: auto; }
+  .topbar > a:last-child { display: none; }
+  .hero-inner { min-height: 0; display: block; padding: 2.4rem 1.3rem; }
+  .hero-map { margin-top: 2.3rem; }
+  .article-inner { padding: 1.3rem 1.05rem 4rem; }
+  .article h2 { margin-top: 3.1rem; font-size: 1.65rem; }
+  .principle-grid { grid-template-columns: 1fr; }
+  .path-content dl, .contrast-grid { grid-template-columns: 1fr; }
+  .contrast-branch + .contrast-branch { border-left: 0; border-top: 1px solid var(--line); }
+  .archify-disclosure > summary span { display: block; margin: .15rem 0 0 1.25rem; }
+  .experiment-head { display: none; }
+  .experiment-row { display: block; }
+  .experiment-row > p { margin: .4rem 0 !important; }
+  .figure-head { display: block; }
+  .figure-head .source-badge, .figure-head .renderer-badge { margin-top: .6rem; }
+  .archify-figure iframe { height: 480px; }
+  .segment-legend { grid-template-columns: 1fr; }
+  .figure-hint { display: block; padding: .45rem .65rem; color: var(--subtle); font-size: .72rem; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
+  .paper-figure img { width: auto; min-width: 100%; max-width: 900px; padding: .2rem; }
+  /* Three- and four-column tables fit a phone: short columns give way to long names; wider tables keep scrolling. */
+  .article table:has(td:nth-child(3)):not(:has(td:nth-child(5))) th, .article table:has(td:nth-child(3)):not(:has(td:nth-child(5))) td { min-width: 4.4rem; padding: .55rem .6rem; }
+  .pair-delta { margin-left: 0; width: 100%; }
+  .inline-math { max-width: 100%; overflow-x: auto; vertical-align: bottom; padding-block: .18em; margin-block: -.18em; }
+}
+@media print {
+  @page { margin: 14mm; }
+  body, body:has(#dark-mode:checked), body[data-theme]:has(#dark-mode:checked) { color-scheme: light; --ink: #18313b; --ink-soft: #455b60; --subtle: #607276; --line: #dce6e2; --paper: #fff; --surface: #fff; --page: #fff; background: #fff; font-size: 11pt; }
+  .topbar, .toc, .hero-link, .page-footer { display: none; }
+  .hero { color: var(--ink); background: #fff; }
+  .hero-inner { display: block; min-height: 0; padding: .4rem 0; }
+  .hero h1 { max-width: none; font-size: 22pt; }
+  .hero-sub, .eyebrow, .eyebrow-time, .hero-reader, .hero-reader strong, .hero-goals, .hero-goals p { color: var(--ink-soft); }
+  .hero-map { color: var(--ink); border-color: var(--line); }
+  .hero-map li { border-color: var(--line); }
+  .hero-map li p, .hero-map-title { color: var(--ink-soft); }
+  .hero-map-heading b { color: var(--orange); }
+  .hero-map .source-badge { color: var(--teal); border-color: var(--line); }
+  .reading-shell { display: block; }
+  .article-inner { max-width: none; padding: 0; }
+  .article table { display: table; width: 100%; table-layout: auto; overflow: visible; contain: none; font-size: 8pt; }
+  .article th, .article td { min-width: 0; padding: .3rem .25rem; }
+  .article tr { break-inside: avoid; }
+  .figure-viewport { overflow: visible; }
+  .paper-figure img { width: 100%; max-width: 100%; }
+  .display-math { font-size: 1rem; padding: .6rem; }
+  .archify-figure, .paper-figure, .data-figure { break-inside: avoid; box-shadow: none; }
+  .archify-figure iframe { height: 320px; }
+  .article h2 { break-after: avoid; }
+}
+
+/* Visible experiments keep the task and static lesson outside the sandbox. */
+.learning-lab { margin: 2rem 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.learning-lab figcaption, .lab-takeaway { padding: 1rem 1.2rem; }
+.learning-lab figcaption h3 { margin: .35rem 0 .75rem; }
+.learning-lab figcaption p { margin: .45rem 0; }
+.learning-lab iframe { display: block; width: 100%; border: 0; border-block: 1px solid var(--line); background: #f5f8fb; }
+.lab-takeaway { background: color-mix(in srgb, var(--teal) 5%, var(--surface)); font-size: .95rem; }
+.lab-takeaway .source-badge { display: none; }
+#show-sources:checked ~ .reading-shell .lab-takeaway .source-badge { display: inline-block; }
+@media print { .learning-lab iframe { display: none; } .learning-lab { break-inside: avoid; } }
+
+/* 日本語版の調整 */
+body { --c1: #255ea2; --c2: #b85a34; --cm: #aab4bd; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic Medium", "Meiryo", sans-serif; line-height: 1.85; line-break: strict; }
+body:has(#dark-mode:checked) { --c1: #4b8fdc; --c2: #d07a45; --cm: #66727d; }
+.hero h1 { font-size: clamp(1.9rem, 3.3vw, 3.1rem); line-height: 1.32; letter-spacing: 0; max-width: 15em; word-break: auto-phrase; }
+.article h2, .article h3, .figure-head h3 { letter-spacing: 0; word-break: auto-phrase; }
+.article h2 { font-size: clamp(1.45rem, 2.2vw, 1.95rem); }
+.eyebrow, .toc-title, .figure-kicker { letter-spacing: .06em; }
+.jv { padding: 1rem 1.2rem .9rem; }
+.jv-legend { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .8rem; color: var(--ink-soft); margin-bottom: .7rem; }
+.jv-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: .4rem; vertical-align: -1px; }
+.jv-row { margin: .75rem 0 1rem; }
+.jv-name { font-size: .88rem; font-weight: 700; color: var(--ink); margin-bottom: .3rem; }
+.jv-name small { font-weight: 400; color: var(--subtle); margin-left: .5rem; }
+.jv-bar { display: flex; gap: 2px; height: 26px; }
+.jv-bar span { border-radius: 3px; min-width: 2px; }
+.jv-nums { display: flex; gap: 2px; font-size: .78rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.jv-div { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; align-items: center; }
+.jv-div > div { display: flex; align-items: center; gap: .5rem; font-size: .84rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+.jv-div > div:first-child { flex-direction: row-reverse; }
+.jv-div b { display: block; height: 22px; border-radius: 4px; }
+.jv-ends { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; font-size: .76rem; color: var(--subtle); line-height: 1.5; margin-top: .2rem; }
+.jv-ends span:first-child { text-align: right; }
+.jv-panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+.jv-panels h4 { margin: 0 0 .1rem; font-size: .92rem; color: var(--ink); }
+.jv-panels p { margin: 0 0 .3rem; font-size: .76rem; color: var(--subtle); }
+.jv-panels svg { width: 100%; height: auto; display: block; }
+.jv text { fill: var(--subtle); font-size: 12px; font-family: inherit; }
+.jv text.v { fill: var(--ink); font-size: 12px; font-weight: 700; }
+@media (max-width: 700px) { .jv-panels { grid-template-columns: 1fr; gap: 1.2rem; } .jv { padding-inline: .8rem; } }
+</style></head>
+<body data-theme="cobalt"><a class="skip-link" href="#content">本文へ移動</a><input class="source-toggle" id="show-sources" type="checkbox"><input class="theme-toggle" id="dark-mode" type="checkbox"><header class="topbar"><a class="brand" href="#top">PAPER / READING</a><span>図解で読む論文</span><label class="source-toggle-label" for="show-sources">出典の位置を表示</label><label class="theme-toggle-label" for="dark-mode">ダークモード</label><a href="#content">読み始める ↘</a></header><div id="top" class="hero"><div class="hero-inner"><div class="hero-copy"><div class="hero-kicker"><p class="eyebrow">論文の図解 · BRIEF READING</p><p class="eyebrow-time">約20分</p></div><h1>グラフの「いいとこ取り」を画面の側で防げるか</h1><p class="hero-sub">都合のよいデータだけを選んだグラフに、比べるべきデータを自動で描き足すと、見る人は疑いやすくなる。効果が最も大きかったのは、元のデータを同じグラフに重ねる方法だった。</p><p class="hero-reader"><strong>想定する読者</strong> · データを公開する画面を作る人や、グラフの誤用に関心がある人。</p><div class="hero-goals"><p>読み終えたらできること</p><ul><li>ガードレールの4つの種類を区別する</li><li>作る人への影響と見る人への影響を分けて結果を読む</li><li>どの結果が安定し、どれが弱いかを説明する</li></ul></div><a class="hero-link" href="#section-1">本文へ進む <span aria-hidden="true">↘</span></a></div><div class="hero-map"><p class="hero-map-title">論文の全体図 <span>01 — 05</span></p><ol><li><span class="hero-map-index">01</span><div><div class="hero-map-heading"><strong>問い</strong><b>都合のよい選択</b></div><p>利用者がデータを選んで図を作れる画面で、選び方による誤解を設計で減らせるか。</p><span class="source-badge">PDF pp. 1–2, §1</span></div></li><li><span class="hero-map-index">02</span><div><div class="hero-map-heading"><strong>設計</strong><b>置き場所 × 見せる中身</b></div><p>重ねるか横に置くか、元データか要約かで4種類に分けた。</p><span class="source-badge">PDF pp. 5–7, §4</span></div></li><li><span class="hero-map-index">03</span><div><div class="hero-map-heading"><strong>作る人</strong><b>クリック 32 → 21回</b></div><p>横に元データを置くと、都合のよい図を作る作業は逆に楽になった。</p><span class="source-badge">PDF p. 9, §6.2.1</span></div></li><li><span class="hero-map-index">04</span><div><div class="hero-map-heading"><strong>見る人</strong><b>同意 4.6 → 1.7</b></div><p>上位2つを隠した図でも、元データを重ねると多くの人が間違いに気づいた。</p><span class="source-badge">PDF pp. 14–15, §8.2</span></div></li><li><span class="hero-map-index">05</span><div><div class="hero-map-heading"><strong>弱点</strong><b>38%が気づかない</b></div><p>2つ目の実験では、ガードレールそのものに気づかない人が多かった。</p><span class="source-badge">PDF p. 12, §7.2</span></div></li></ol><div class="hero-map-outcome"><span aria-hidden="true">↳</span><div><strong>比べるデータを元のグラフと同じ見た目で重ねることを基本にし、何と比べるかは分野の専門家と決める。</strong><span class="source-badge">PDF p. 16, §9</span></div></div></div></div></div><div class="reading-shell"><nav class="toc" aria-label="目次"><input class="toc-toggle" id="toc-open" type="checkbox"><div class="toc-head"><div class="toc-title">目次</div><label class="toc-toggle-label" for="toc-open">目次を開く（10章）</label></div><div class="toc-links"><a href="#section-1">1. 正しいデータで誤解させるグラフ</a><a href="#section-2">2. 脅威として考える</a><a href="#section-3">3. 作る人への影響</a><a href="#section-4">4. 見る人への影響</a><a href="#section-5">5. 4つの提案</a><a href="#section-6">6. 数字を読むときの注意</a><a href="#section-7">7. 画面を作る人への示唆</a><a href="#section-8">8. 引用文献で確かめたこと</a><a href="#section-9">9. 理解の確認</a><a href="#section-10">10. 資料</a></div></nav><main id="content" class="article"><div class="article-inner"><!-- 確認記録
+- 論文: Maxim Lisnic, Zach Cutler, Marina Kogan, Alexander Lex, "Visualization Guardrails: Designing Interventions Against Cherry-Picking in Interactive Data Explorers", CHI '25, 19ページ, DOI 10.1145/3706598.3713385, CC BY 4.0
+- PDF SHA-256: 01100b98a72f63df88b63b3bda8daf6f640973c09590bee99e0823c2c799f82e
+- 読んだ範囲: 本文§1–10、Fig. 1–14、参考文献一覧。補足資料（OSF）は読めていない。引用文献は9本を確かめた（一部2本、要旨7本。8章）。
+- 想定読者: データを公開する画面を作る人、可視化の誤用に関心がある人で、この論文を読んでいない人。
+- 操作できる図: 架空の7銘柄で、隠す銘柄と4種類のガードレールを切り替えるもの。
+- 深さの自己評価(Brief、各2以上): 全体像3、設計理由3、仕組み3、根拠の解釈3、単独で読めるか3。
+
+見出しにした根拠の確認
+1. 横に置くと作業が楽になる 21対32回、106対143秒。§6.2.1, PDF p. 9。
+2. 場面Aの保険 63ドル対45ドル。§7.2.1, PDF p. 12。
+3. 重ねる・元データで同意 4.7→2.2、4.6→1.7。Fig. 13, PDF p. 15。
+原文内の食い違いは6章に記載。
+-->
+
+<p><span class="source-ref">Maxim Lisnic, Zach Cutler, Marina Kogan, Alexander Lex, Visualization Guardrails: Designing Interventions Against Cherry-Picking in Interactive Data Explorers, CHI &#39;25, <a href="https://doi.org/10.1145/3706598.3713385">https://doi.org/10.1145/3706598.3713385</a></span></p>
+<h2 id="section-1">1. 正しいデータで誤解させるグラフ</h2>
+<p>感染者数や株価を公開するサイトには、国や銘柄を利用者が選んでグラフを作れるものが多い。著者らはこれをデータエクスプローラーと呼ぶ。自由に選べる便利さは都合のよいデータだけを選ぶ「チェリーピッキング」にも使える。</p>
+<p>たとえばある国の対策が成功したと言いたければ、もっとうまくいった近くの国を外せばよい。数字も軸も正しいので、グラフだけを見た人は選ばれなかったデータがあることに気づけない。</p>
+<p>著者らの以前の研究では新型コロナの対策に懐疑的な立場からTwitterに投稿されたグラフの40%以上に、項目や期間の都合のよい選択が関わっていた。その多くはデータエクスプローラーの画面の写しだった<span class="source-ref">（PDF p. 2, §1）</span>。</p>
+<p>この論文は、選ぶことを禁じる代わりに、画面が文脈を描き足す仕組みを「ガードレール」と名付け、4種類を作って3つの実験で試した。</p>
+<h2 id="section-2">2. 脅威として考える</h2>
+<p>著者らはコンピューターの安全対策で使う「脅威モデリング」を借りた。何を作っているか、何が悪い方向に進みうるか、どう対処するか、うまくできたか、の4つを順に問う方法である。対処には、受け入れる、なくす、責任を移す、和らげる、の4通りがある<span class="source-ref">（PDF p. 4, §2.2）</span>。</p>
+<p>選択の機能をなくせば害もなくなるが、画面の価値もなくなる。そこで著者らは「和らげる」を選び、ガードレールの条件を3つ決めた。</p>
+<table>
+<thead>
+<tr>
+<th>条件</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>邪魔をしない</td>
+<td>選ぶ操作を制限せず、選んだデータの目立ち方も変えない</td>
+</tr>
+<tr>
+<td>負担をかけない</td>
+<td>確認の画面や質問で作業を止めない</td>
+</tr>
+<tr>
+<td>取り除くと目立つ</td>
+<td>画面の写しを切り取っても簡単には消せない</td>
+</tr>
+</tbody></table>
+<figure class="paper-figure"><div class="figure-hint">↔ 図は横にスクロールできます</div><div class="figure-viewport" tabindex="0" aria-label="↔ 図は横にスクロールできます"><img src="data:image/png;base64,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" alt="論文のFig. 1。縦が見せる中身、横が置き場所の2行2列で、4種類のガードレールを折れ線グラフの略図で示す" loading="lazy" decoding="async"></div><figcaption>原論文 Fig. 1。上の段が元データ、下の段が要約。左の列が重ねる配置、右の列が横に置く配置。Lisnic et al. (2025), CC BY 4.0。</figcaption></figure><figure class="reading-path"><figcaption><span class="figure-kicker">手順</span><strong>4種類を2つの選択で作る</strong><p>置き場所と、見せる中身を決める。試作では感染症のデータと株価のデータを使った。</p></figcaption><ol><li><span class="path-index">01</span><div class="path-content"><div class="path-title"><h3>何と比べるかを決める</h3><span>Context</span></div><p>感染症なら同じ地域の国、株なら同じ業種の銘柄のように、比べるべきデータを選ぶ。</p><dl><div><dt>こうする理由</dt><dd>選ばれなかったデータを見せることが、都合のよい選択への反論になるから。</dd></div><div><dt>代償と仮定</dt><dd>何を比較の相手にするかという判断が、作り手の側に移る。</dd></div><div><dt>次の段階に渡すもの</dt><dd>比較するデータ</dd></div></dl><span class="source-badge">PDF pp. 5–7, §4.2</span></div></li><li><span class="path-index">02</span><div class="path-content"><div class="path-title"><h3>元データか要約か</h3><span>Encoding</span></div><p>元データなら線をそのまま描く。要約なら平均の線と、中央の半分が入る範囲を描く。</p><dl><div><dt>こうする理由</dt><dd>元データは見慣れた形で読める。要約は多くのデータをまとめられる。</dd></div><div><dt>代償と仮定</dt><dd>元データは線が増えて混み合う。要約は読み方を知らないと使えない。</dd></div><div><dt>次の段階に渡すもの</dt><dd>線、または平均と帯</dd></div></dl><span class="source-badge">PDF pp. 6–7, §4.2</span></div></li><li><span class="path-index">03</span><div class="path-content"><div class="path-title"><h3>重ねるか横に置くか</h3><span>Layout</span></div><p>同じグラフに描くか、項目の一覧の横に小さな線や分布の図を置く。</p><dl><div><dt>こうする理由</dt><dd>重ねれば直接比べられ、切り取られにくい。横に置けば元のグラフは変わらない。</dd></div><div><dt>代償と仮定</dt><dd>横に置いたものは、画面の写しを切り取れば消える。</dd></div><div><dt>この段階で残るもの</dt><dd>4種類のガードレール</dd></div></dl><span class="source-badge">PDF p. 6, §4.2.1</span></div></li></ol></figure><figure class="learning-lab"><figcaption><span class="figure-kicker">動かして確かめる</span><h3>隠れた銘柄に気づけるか</h3><p><strong>操作 · </strong>「上位2つを隠す」のまま、ガードレールを順に切り替える。次に「全部」で同じことをする。</p><p><strong>見るところ · </strong>Cが一番だという印象が、どの種類で崩れるか。</p></figcaption><iframe title="隠れた銘柄に気づけるか" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;head&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src 'none'; script-src 'unsafe-inline' data: blob:; style-src 'unsafe-inline' data:; img-src data: blob:; font-src data:; media-src data: blob:; frame-src about: data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;同じグラフに文脈を足す&lt;/title&gt;&lt;style&gt;
+:root{--ink:#1b2b44;--soft:#4a5b74;--line:#d5dde8;--c1:#255ea2;--c2:#b85a34}
+*{box-sizing:border-box}body{margin:0;padding:14px 16px;font:14px/1.7 -apple-system,&quot;Hiragino Sans&quot;,&quot;Noto Sans JP&quot;,&quot;Noto Sans CJK JP&quot;,&quot;Yu Gothic Medium&quot;,Meiryo,sans-serif;color:var(--ink);background:#fff}
+.ctl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}label,.t{font-weight:700}input[type=range]{flex:1 1 160px;min-width:0;accent-color:var(--c1);height:28px}button{font:inherit;padding:4px 12px;border:1px solid var(--soft);background:#fff;border-radius:4px;cursor:pointer;color:var(--ink)}button[aria-pressed=true]{background:var(--c1);color:#fff;border-color:var(--c1)}button:focus-visible,input:focus-visible{outline:3px solid var(--c2);outline-offset:2px}.v{min-width:4em;text-align:right;font-variant-numeric:tabular-nums}
+#say{margin:8px 0 0;min-height:3.4em}
+#w{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start;min-height:236px}#s{flex:1 1 260px;min-width:0;max-width:460px}#side{flex:0 0 130px;font-size:12px}#side div{display:flex;justify-content:space-between;align-items:center}#say{min-height:3.4em}@media(max-width:480px){#side{flex-basis:100%;min-height:150px}#side div{max-width:200px}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div class=&quot;ctl&quot;&gt;&lt;span class=&quot;t&quot;&gt;見せる銘柄&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;a&quot; data-v=&quot;all&quot; aria-pressed=&quot;false&quot;&gt;全部&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;a&quot; data-v=&quot;cut&quot; aria-pressed=&quot;true&quot;&gt;上位2つを隠す&lt;/button&gt;&lt;/div&gt;
+&lt;div class=&quot;ctl&quot;&gt;&lt;span class=&quot;t&quot;&gt;ガードレール&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;b&quot; data-v=&quot;n&quot; aria-pressed=&quot;true&quot;&gt;なし&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;b&quot; data-v=&quot;sp&quot; aria-pressed=&quot;false&quot;&gt;重ねる・元データ&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;b&quot; data-v=&quot;ss&quot; aria-pressed=&quot;false&quot;&gt;重ねる・要約&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;b&quot; data-v=&quot;jp&quot; aria-pressed=&quot;false&quot;&gt;横に置く・元データ&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;b&quot; data-v=&quot;js&quot; aria-pressed=&quot;false&quot;&gt;横に置く・要約&lt;/button&gt;&lt;/div&gt;
+&lt;div id=&quot;w&quot;&gt;&lt;svg id=&quot;s&quot; viewBox=&quot;0 0 420 230&quot; role=&quot;img&quot; aria-label=&quot;架空の銘柄の値動き&quot;&gt;&lt;/svg&gt;&lt;div id=&quot;side&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;p id=&quot;say&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;&lt;noscript&gt;スクリプトが動かない環境では、本文と図の表で同じ内容を確かめられます。&lt;/noscript&gt;
+&lt;script&gt;
+var $=function(i){return document.getElementById(i)};
+function press(s,fn){var all=document.querySelectorAll(s);all.forEach(function(x){x.addEventListener(&quot;click&quot;,function(){all.forEach(function(y){y.setAttribute(&quot;aria-pressed&quot;,y===x)});fn(x.dataset.v)})})}
+
+/* 値はすべて架空 */
+var D={A:[100,118,131,150,168],B:[100,109,124,133,149],C:[100,104,103,110,114],D:[100,97,101,99,103],E:[100,92,90,84,80],F:[100,112,120,138,152],G:[100,106,118,126,137]},sel=&quot;cut&quot;,g=&quot;n&quot;,ORD=[&quot;A&quot;,&quot;B&quot;,&quot;C&quot;,&quot;D&quot;,&quot;E&quot;,&quot;F&quot;,&quot;G&quot;];
+function X(i){return 40+i*88}function Y(v){return 215-(v-70)*2}
+function P(a){return a.map(function(v,i){return (i?&quot;L&quot;:&quot;M&quot;)+X(i)+&quot; &quot;+Y(v)}).join(&quot;&quot;)}
+function st(f){return [0,1,2,3,4].map(function(i){var a=ORD.map(function(k){return D[k][i]}).sort(function(p,q){return p-q});return f(a)})}
+function spark(a){return '&lt;svg viewBox=&quot;0 0 60 18&quot; width=&quot;60&quot; height=&quot;18&quot; aria-hidden=&quot;true&quot;&gt;&lt;path fill=&quot;none&quot; stroke=&quot;#b85a34&quot; stroke-width=&quot;1.6&quot; d=&quot;'+a.map(function(v,i){return (i?&quot;L&quot;:&quot;M&quot;)+(2+i*14)+&quot; &quot;+(17-(v-75)*.16)}).join(&quot;&quot;)+'&quot;/&gt;&lt;/svg&gt;'}
+function draw(){var S=sel==&quot;all&quot;?[&quot;A&quot;,&quot;B&quot;,&quot;C&quot;,&quot;D&quot;,&quot;E&quot;]:[&quot;C&quot;,&quot;D&quot;,&quot;E&quot;],h=&quot;&quot;;[80,100,120,140,160].forEach(function(v){h+='&lt;line x1=&quot;40&quot; x2=&quot;392&quot; y1=&quot;'+Y(v)+'&quot; y2=&quot;'+Y(v)+'&quot; stroke=&quot;#d5dde8&quot;/&gt;&lt;text x=&quot;34&quot; y=&quot;'+(Y(v)+4)+'&quot; text-anchor=&quot;end&quot; font-size=&quot;11&quot; fill=&quot;#4a5b74&quot;&gt;'+v+&quot;&lt;/text&gt;&quot;});
+if(g==&quot;ss&quot;){var lo=st(function(a){return (a[1]+a[2])/2}),hi=st(function(a){return (a[4]+a[5])/2}),me=st(function(a){return a.reduce(function(p,q){return p+q})/a.length});h+='&lt;path fill=&quot;#b85a34&quot; opacity=&quot;.18&quot; d=&quot;'+P(lo)+hi.map(function(v,i){return &quot;L&quot;+X(4-i)+&quot; &quot;+Y(hi[4-i])}).join(&quot;&quot;)+'Z&quot;/&gt;&lt;path fill=&quot;none&quot; stroke=&quot;#b85a34&quot; stroke-width=&quot;2.5&quot; d=&quot;'+P(me)+'&quot;/&gt;&lt;text x=&quot;'+(X(4)+4)+'&quot; y=&quot;'+(Y(me[4])+4)+'&quot; font-size=&quot;11&quot; fill=&quot;#b85a34&quot;&gt;平均&lt;/text&gt;'}
+if(g==&quot;sp&quot;)ORD.forEach(function(k){if(S.indexOf(k)&lt;0)h+='&lt;path fill=&quot;none&quot; stroke=&quot;#b85a34&quot; stroke-width=&quot;1.6&quot; stroke-dasharray=&quot;5 4&quot; d=&quot;'+P(D[k])+'&quot;/&gt;'});
+S.forEach(function(k){h+='&lt;path fill=&quot;none&quot; stroke=&quot;#255ea2&quot; stroke-width=&quot;'+(k==S[0]?3.5:1.8)+'&quot; d=&quot;'+P(D[k])+'&quot;/&gt;&lt;text x=&quot;'+(X(4)+6)+'&quot; y=&quot;'+(Y(D[k][4])+4)+'&quot; font-size=&quot;13&quot; font-weight=&quot;700&quot; fill=&quot;#255ea2&quot;&gt;'+k+&quot;&lt;/text&gt;&quot;});$(&quot;s&quot;).innerHTML=h;
+var q=&quot;&quot;;if(g==&quot;jp&quot;)q=ORD.map(function(k){return &quot;&lt;div&gt;&quot;+k+(S.indexOf(k)&lt;0?&quot;（非表示）&quot;:&quot;&quot;)+&quot; &quot;+spark(D[k])+&quot;&lt;/div&gt;&quot;}).join(&quot;&quot;);
+if(g==&quot;js&quot;)q='&lt;svg viewBox=&quot;0 0 110 180&quot; width=&quot;110&quot; height=&quot;180&quot; role=&quot;img&quot; aria-label=&quot;全銘柄の最後の値の分布&quot;&gt;'+ORD.map(function(k){var y=170-(D[k][4]-75)*1.7,on=S.indexOf(k)&gt;=0;return '&lt;line x1=&quot;10&quot; x2=&quot;50&quot; y1=&quot;'+y+'&quot; y2=&quot;'+y+'&quot; stroke=&quot;'+(on?&quot;#255ea2&quot;:&quot;#b85a34&quot;)+'&quot; stroke-width=&quot;'+(k==S[0]?5:2.5)+'&quot;/&gt;'+(k==S[0]?'&lt;text x=&quot;56&quot; y=&quot;'+(y+4)+'&quot; font-size=&quot;12&quot; fill=&quot;#255ea2&quot;&gt;'+k+&quot;&lt;/text&gt;&quot;:&quot;&quot;)}).join(&quot;&quot;)+&quot;&lt;/svg&gt;&quot;;$(&quot;side&quot;).innerHTML=q;
+var cut=sel==&quot;cut&quot;,m={n:cut?&quot;Cが最も伸びたように見える。隠れた銘柄があることは、この図からはわからない。&quot;:&quot;Aが最も伸びている。見えている範囲と実際が一致する。&quot;,sp:cut?&quot;Cより上に4本の点線がある。Cが一番ではないとすぐ読める。&quot;:&quot;点線の2本を足しても、Aが一番であることは変わらない。&quot;,ss:cut?&quot;Cは全体の平均より下にある。ただし、橙の線が平均だと知っている必要がある。&quot;:&quot;Aは平均より上にある。&quot;,jp:cut?&quot;左のグラフだけを切り取ると、右の小さな線は消える。&quot;:&quot;右の小さな線でも、Aの伸びが大きいとわかる。&quot;,js:cut?&quot;全銘柄の最後の値を線で並べた。Cは下から数えたほうが早いが、読み方の説明が要る。&quot;:&quot;Aが一番上にある。読み方の説明が要る。&quot;};$(&quot;say&quot;).textContent=m[g]}
+press(&quot;button.a&quot;,function(v){sel=v;draw()});press(&quot;button.b&quot;,function(v){g=v;draw()});draw();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" sandbox="allow-scripts" loading="lazy" style="height:640px"></iframe><div class="lab-takeaway"><strong>わかること · </strong>重ねた元データは説明なしで読める。要約は、線の意味を知らないと見過ごしやすい。<span class="source-badge">PDF pp. 6–7, 13–14, §4.2, §8.1 の仕組みをもとにした説明用の例。値は架空</span></div></figure><h2 id="section-3">3. 作る人への影響</h2>
+<p>1つ目の実験では130人に、わざと都合のよい図を作ってもらった。効果の低い政策を広める担当者や、成績の悪い投資先を勧める担当者になりきり、データを選んで説明文を書く。1人が4つの場面に取り組み、2つはガードレールあり、2つはなしである<span class="source-ref">（PDF pp. 9–10, §6.1）</span>。</p>
+<figure class="data-figure"><div class="figure-head"><div><span class="figure-kicker">本ページで描き直し · 原論文 §6.2.1 の数値</span><h3>横に置くガードレールは、切り取る作業を楽にした</h3><p>同じ人が、横に元データを置いたときと置かないときで使ったクリック数と時間。</p></div><span class="source-badge">PDF p. 9, §6.2.1</span></div><div class="jv"><div class="jv-legend"><span><i style="background:var(--cm)"></i>ガードレールなし</span><span><i style="background:var(--c2)"></i>横に置く・元データ</span></div><div class="jv-row"><div class="jv-name">クリック数<small>p &lt; .0001</small></div><div role="img" aria-label="なし：32回" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--cm);width:80.0%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">32回</span></div><div role="img" aria-label="あり：21回" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c2);width:52.5%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">21回</span></div></div><div class="jv-row"><div class="jv-name">かかった時間<small>p = .041</small></div><div role="img" aria-label="なし：143秒" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--cm);width:79.4%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">143秒</span></div><div role="img" aria-label="あり：106秒" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c2);width:58.9%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">106秒</span></div></div></div><details class="chart-table"><summary>図の数値を表で見る</summary><table><thead><tr><th>指標</th><th>なし</th><th>横に置く・元データ</th></tr></thead><tbody><tr><th>クリック数</th><td>32</td><td>21</td></tr><tr><th>時間</th><td>143秒</td><td>106秒</td></tr><tr><th>成績の自己評価（低いほど良い）</th><td>39.7</td><td>28.9</td></tr><tr><th>考える負担</th><td>55.8</td><td>48.8</td></tr></tbody></table></details><figcaption class="data-note">成績の自己評価も良くなった（p = .019）。考える負担の差は p = .075 で、5%の基準では有意でない。</figcaption></figure>
+
+<p>横に置く配置は、どの項目が使えるかを一覧で見せる。そのため、都合のよいデータを探す作業も速くなった。著者はこれを「目標と反対」だと書いている<span class="source-ref">（PDF p. 10）</span>。</p>
+<p>重ねる配置では反対の傾向が出た。要約を重ねると考える負担が43.5から51.3に上がった（p = .041）。「真実を隠さずに、ある投資がほかより良いと示すのは難しかった」と書いた人もいた。2人は課題を断り、1人は説明文に「できない。うそつきになってしまう」と残した<span class="source-ref">（PDF p. 10, §6.2.2）</span>。</p>
+<p>それでも、多くの人はやり方を変えて課題を終えた。患者数の多さを認めたうえで「ピークは早く来るが、下がるのも早い」と書くなど、見せたい点をずらしたのである。</p>
+<h2 id="section-4">4. 見る人への影響</h2>
+<p>2つ目の実験では別の160人が、1つ目で作られた図と説明文を見た。1人が5枚を見て、感染症の場面では保険に、株の場面では投資に、100ドルまでのうちいくら使うかを答える。お金は仮のもので、実際には支払わない<span class="source-ref">（PDF p. 11, §7.1）</span>。</p>
+<figure class="data-figure"><div class="figure-head"><div><span class="figure-kicker">本ページで描き直し · 原論文 §7.2.1 の数値</span><h3>元データを重ねると、危険を小さく見せる図を見た人の保険の購入額が増えた</h3><p>感染症の場面Aで、100ドルまでのうち保険に使うと答えた額の平均。額が大きいほど、切り取った図を信じていない。</p></div><span class="source-badge">PDF p. 12, §7.2.1</span></div><div class="jv"><div class="jv-row"><div class="jv-name">ガードレールなし<small></small></div><div role="img" aria-label="なし：45ドル" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--cm);width:45.0%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">45ドル</span></div></div><div class="jv-row"><div class="jv-name">重ねる・元データ<small>p = .001</small></div><div role="img" aria-label="額：63ドル" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c2);width:63.0%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">63ドル</span></div></div><div class="jv-row"><div class="jv-name">重ねる・要約<small>p = .076</small></div><div role="img" aria-label="額：55ドル" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c1);width:55.0%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">55ドル</span></div></div><div class="jv-row"><div class="jv-name">横に置く・元データ<small>p = .024</small></div><div role="img" aria-label="額：56ドル" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c2);width:56.0%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">56ドル</span></div></div></div><details class="chart-table"><summary>図の数値を表で見る</summary><table><thead><tr><th>条件</th><th>平均</th><th>なしとの比較</th></tr></thead><tbody><tr><th>なし</th><td>45ドル</td><td>-</td></tr><tr><th>重ねる・元データ</th><td>63ドル</td><td>p = .001</td></tr><tr><th>重ねる・要約</th><td>55ドル</td><td>p = .076</td></tr><tr><th>横に置く・元データ</th><td>56ドル</td><td>p = .024</td></tr></tbody></table></details><figcaption class="data-note">橙が5%の基準で有意だった条件。横に置く要約の平均額は本文に載っていない。ほかの3つの場面では有意な差が見つからなかった。</figcaption></figure>
+
+<p>4つの場面のうち、統計的に有意な差が出たのは感染症の場面Aだけだった。著者はその理由として、ガードレールが読まれていなかったことを挙げる。38%は気づかず、23%は気づいたが意味がわからなかった<span class="source-ref">（PDF p. 12, §7.2.1）</span>。</p>
+<p>3つ目の実験では説明文をなくし、データもそろえた。675人が1人1枚だけを見る。5つの銘柄を全部見せた「正しい図」、1位を隠した図、1位と2位を隠した図の3種類があり、それぞれに4種類のガードレールと「なし」を組み合わせた<span class="source-ref">（PDF pp. 12–13, §8.1）</span>。</p>
+<figure class="data-figure"><div class="figure-head"><div><span class="figure-kicker">本ページで描き直し · 原論文 Fig. 13 の平均</span><h3>元データを重ねたときだけ、間違った図への同意がはっきり下がった</h3><p>「この図は銘柄Xの収益が最も高かったという考えを支持する」への同意の平均。1が強く反対、5が強く賛成。</p></div><span class="source-badge">PDF p. 15, Fig. 13</span></div><div class="jv"><div class="jv-legend"><span><i style="background:var(--cm)"></i>正しい図</span><span><i style="background:var(--c1)"></i>1位を隠した図</span><span><i style="background:var(--c2)"></i>1位と2位を隠した図</span></div><div class="jv-row"><div class="jv-name">なし<small></small></div><div role="img" aria-label="正しい図：4.6" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--cm);width:92.0%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">4.6</span></div><div role="img" aria-label="1位を隠した図：4.7" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c1);width:94.0%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">4.7</span></div><div role="img" aria-label="1位と2位を隠した図：4.6" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c2);width:92.0%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">4.6</span></div></div><div class="jv-row"><div class="jv-name">重ねる・元データ<small></small></div><div role="img" aria-label="正しい図：4.8" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--cm);width:96.0%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">4.8</span></div><div role="img" aria-label="1位を隠した図：2.2" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c1);width:44.0%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">2.2</span></div><div role="img" aria-label="1位と2位を隠した図：1.7" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c2);width:34.0%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">1.7</span></div></div><div class="jv-row"><div class="jv-name">重ねる・要約<small></small></div><div role="img" aria-label="正しい図：4.5" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--cm);width:90.0%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">4.5</span></div><div role="img" aria-label="1位を隠した図：4.7" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c1);width:94.0%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">4.7</span></div><div role="img" aria-label="1位と2位を隠した図：3.6" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c2);width:72.0%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">3.6</span></div></div><div class="jv-row"><div class="jv-name">横に置く・元データ<small></small></div><div role="img" aria-label="正しい図：4.8" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--cm);width:96.0%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">4.8</span></div><div role="img" aria-label="1位を隠した図：4.4" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c1);width:88.0%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">4.4</span></div><div role="img" aria-label="1位と2位を隠した図：4.0" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c2);width:80.0%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">4.0</span></div></div><div class="jv-row"><div class="jv-name">横に置く・要約<small></small></div><div role="img" aria-label="正しい図：4.6" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--cm);width:92.0%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">4.6</span></div><div role="img" aria-label="1位を隠した図：4.4" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c1);width:88.0%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">4.4</span></div><div role="img" aria-label="1位と2位を隠した図：4.3" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c2);width:86.0%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">4.3</span></div></div></div><details class="chart-table"><summary>図の数値を表で見る</summary><table><thead><tr><th>条件</th><th>正しい図</th><th>1位を隠した</th><th>1位と2位を隠した</th></tr></thead><tbody><tr><th>なし</th><td>4.6</td><td>4.7</td><td>4.6</td></tr><tr><th>重ねる・元データ</th><td>4.8</td><td>2.2</td><td>1.7</td></tr><tr><th>重ねる・要約</th><td>4.5</td><td>4.7</td><td>3.6</td></tr><tr><th>横に置く・元データ</th><td>4.8</td><td>4.4</td><td>4.0</td></tr><tr><th>横に置く・要約</th><td>4.6</td><td>4.4</td><td>4.3</td></tr></tbody></table></details><figcaption class="data-note">棒は0から描いたが、答えは1から5までの5段階である。1条件の人数は本ページの目視で44〜47人。平均の裏で、答えは1と5に分かれていた。</figcaption></figure>
+
+<p>元データを重ねる方法は隠した数にかかわらず同意を大きく下げた（どちらも p &lt; .0001）。要約を重ねる方法は、2つ隠した図でだけ効果があった（p = .002）。正しい図への同意はどの種類でも変わらず、正しい図まで疑わせる副作用は見つからなかった<span class="source-ref">（PDF p. 14, §8.2.1）</span>。</p>
+<h3>平均の裏で分かれた答え</h3>
+<p>答えは「強く賛成」と「強く反対」の両端に集まった。2つ隠した図に要約を重ねた条件で理由の文を読むと、正しく反対した15人のうち13人が平均の線に触れていた。間違って賛成した31人では9人だけで、その9人も判断には使えていなかった<span class="source-ref">（PDF p. 15, §8.2.2）</span>。</p>
+<p>つまりガードレールは全員を少しずつ慎重にするというより、気づいて読めた人の答えを変えている。平均だけを見ると、この違いは見えない。</p>
+<h2 id="section-5">5. 4つの提案</h2>
+<p>著者は結果から4つの提案をまとめた<span class="source-ref">（PDF p. 16, §9）</span>。</p>
+<ol>
+<li>元のグラフと見た目が近い簡単なガードレールを優先する。基本は元データを使い、要約を使うときは説明を付ける。</li>
+<li>何と比べるかを、分野の専門家と慎重に決める。</li>
+<li>重ねる配置と横に置く配置を組み合わせ、誤用を防ぎながら使いやすさも上げる。</li>
+<li>誤解させる手口は変わり続けるので、ガードレールも更新し続ける。</li>
+</ol>
+<figure class="mechanism-contrast"><figcaption><span class="figure-kicker">比較</span><strong>元データと要約のどちらを使うか</strong><p>提案1をもとに、本ページで選び方に整理した。</p></figcaption><div class="contrast-grid"><section class="contrast-branch b0"><h3>元データを重ねる</h3><p class="contrast-lead">まず試す基本の形</p><dl><div><dt>対象</dt><dd>比べる相手を数本の線で示せるとき</dd></div><div><dt>判断のしかた</dt><dd>説明なしで、隠れたデータに気づくか</dd></div><div><dt>仕組み</dt><dd>線が増えて読みにくくなったら、比べる相手を絞る。</dd></div><div><dt>意味</dt><dd>見る人を調べた2つの実験で効果が最も大きかった</dd></div></dl><span class="source-badge">PDF pp. 12–16, §7–9</span></section><section class="contrast-branch b1"><h3>要約を重ねる</h3><p class="contrast-lead">説明とセットで使う</p><dl><div><dt>対象</dt><dd>比べる相手が多く、線では描ききれないとき</dd></div><div><dt>判断のしかた</dt><dd>平均の線の意味を、見る人が言えるか</dd></div><div><dt>仕組み</dt><dd>「線に触れたが判断に使えない」人が多ければ、注釈を足す。</dd></div><div><dt>意味</dt><dd>効果はあったが、気づかない人と読めない人が残った</dd></div></dl><span class="source-badge">PDF pp. 14–16, §8.2, §9</span></section></div></figure><h2 id="section-6">6. 数字を読むときの注意</h2>
+<h3>効果の強さは種類と場面で違う</h3>
+<p>論文の結論は「ガードレールは都合のよい図を作りにくくし、見る人の疑いを促す」と書く。実験の中身を見ると、そう言えるのは一部である。</p>
+<ul>
+<li>作りにくくなったのは重ねる配置で、横に置く配置では楽になった。</li>
+<li>説明文の付いた図で有意な差が出たのは、4つの場面のうち1つだった。</li>
+<li>横に置く要約には3つ目の実験で有意な効果がなかった。</li>
+</ul>
+<h3>論文の中で合わない記述</h3>
+<table>
+<thead>
+<tr>
+<th>箇所</th>
+<th>合わない点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>有意かどうかの基準</td>
+<td>3つ目の実験は基準を0.05とした（§8.1）。一方、p = .058 の「横に置く・元データ」も「有意な効果」と書く（§8.2.1, Fig. 13）</td>
+</tr>
+<tr>
+<td>2つ目の実験</td>
+<td>§7.1 の最後では「4条件のうち3つで観察できる効果」、次の段落では場面A以外に有意な差がないと書く</td>
+</tr>
+<tr>
+<td>取り除きにくさ</td>
+<td>重ねる配置は「取り除くのが非常に難しい」とする（§4.2.1）が、切り取りや加工は実験していない</td>
+</tr>
+<tr>
+<td>1つ目の実験の人数</td>
+<td>募集は130人。条件ごとの作業のしにくさを示した Fig. 8 の人数を足すと120人になる</td>
+</tr>
+</tbody></table>
+<h3>結論の範囲</h3>
+<ul>
+<li>試したのは項目の選択だけで、期間の選択は実験していない。</li>
+<li>お金は仮のもので、SNSで実際に広まるかどうかは調べていない。</li>
+<li>何を比較の相手にするかは著者が決めた。相手の選び方が偏れば、ガードレールが新しい偏りを持ち込む。これは本ページの指摘で、論文は専門家への相談を勧めている。</li>
+<li>著者自身、ガードレールのある画面を避けて別のサイトに移る人が出ると予想している<span class="source-ref">（PDF p. 16, §10）</span>。</li>
+</ul>
+<h2 id="section-7">7. 画面を作る人への示唆</h2>
+<p>新しい公開画面を作るなら、選んだ項目だけを描く初期設定を見直す価値がある。比べる相手を薄い点線で数本足すだけでも、この実験の「元データを重ねる」に近い形になる。</p>
+<p>確かめるときは、平均の評価に加えて、気づいた人の割合と、読み方を説明できた人の割合を測りたい。この実験で結果を分けたのは、そこだったからである。この測り方の提案は本ページの補足である。</p>
+<h2 id="section-8">8. 引用文献で確かめたこと</h2>
+<p>論文が引く文献のうち、主張に関わる9件を確かめた。「一部」は要旨と、関係する節を検索して読んだことを指す。</p>
+<table>
+<thead>
+<tr>
+<th>文献</th>
+<th>読んだ範囲</th>
+<th>わかったこと</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://doi.org/10.1145/3544548.3580910">Lisnic ほか, 2023</a></td>
+<td>要旨</td>
+<td>Twitterの新型コロナのグラフでは、設計の決まりを破ることより、正しく描いた図を使った推論の誤りが目立った</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1145/3613904.3642448">Lisnic ほか, 2024</a></td>
+<td>要旨</td>
+<td>誤解を招く図の投稿には、読み方の誤りや注意点を指摘する返信が多く付いた</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.14778/3380750.3380762">Asudeh ほか, 2020</a></td>
+<td>要旨</td>
+<td>時系列の傾向が都合よく選ばれた度合いを計算する方法を示した</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2108.03536">Wall ほか, 2022</a></td>
+<td>一部</td>
+<td>自分の操作の履歴を見せると気づきや行動は変わりうるが、最終的な決定はあまり変わらなかった</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1109/TVCG.2018.2864884">Ondov ほか, 2019</a></td>
+<td>要旨</td>
+<td>2つのデータを比べる課題では、重ねた配置の成績が高かった</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1145/3173574.3174053">Zgraggen ほか, 2018</a></td>
+<td>要旨</td>
+<td>図を見て得た「発見」の60%以上が、作り物のデータでは誤りだった</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1287/mnsc.2019.3478">Pennycook ほか, 2020</a></td>
+<td>要旨</td>
+<td>一部の見出しにだけ警告を付けると、付いていない偽の見出しが正しく見えた</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1177/0093650219854600">Walter ほか, 2020</a></td>
+<td>要旨</td>
+<td>32件の研究を合わせると、訂正しても誤情報の影響は完全には消えなかった</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.3390/su14116943">Barchetti ほか, 2022</a></td>
+<td>一部</td>
+<td>本当の主張のあとに置かれた偽の主張は、無関係でも信じられやすかった</td>
+</tr>
+</tbody></table>
+<h3>警告の研究から見える心配</h3>
+<p>Pennycook らの研究は、警告が付いていないことが「問題なし」の印に読まれる危険を示した。ガードレールのある画面が広まったときに、ガードレールのない図がどう読まれるかを、この論文は調べていない。2つの研究をつなげたのは本ページの解釈である。</p>
+<h3>読めなかった資料</h3>
+<ul>
+<li>表で「要旨」とした7件は本文を確かめていない。</li>
+<li>論文の補足資料には統計検定の全結果があるが、公開先のサイトにつながらず確認できなかった。場面B〜Dと「横に置く・要約」の詳しい数値は、そこで確かめる必要がある。</li>
+</ul>
+<h2 id="section-9">9. 理解の確認</h2>
+<section class="understanding-check"><p class="figure-kicker">理解の確認</p><h3>結果の読み方を確かめる</h3><ol><li><p class="check-question">横に置く配置が、都合のよい図を作る作業を楽にしたのはなぜか。</p><p class="check-hint">3章</p><details><summary>答えを見る</summary><p>項目の一覧の横に全体の様子が出るので、どれを選べば都合がよいかを、1つずつ表示しなくても見つけられたから。</p><span class="source-badge">PDF pp. 9–10, §6.2</span></details></li><li><p class="check-question">平均の同意が3.6だった条件で、「多くの人が少し疑った」と読むのが誤りなのはなぜか。</p><p class="check-hint">4章の最後</p><details><summary>答えを見る</summary><p>答えは両端に分かれていたから。気づいて読めた人は強く反対し、残りの人は強く賛成していた。</p><span class="source-badge">PDF p. 15, §8.2</span></details></li><li><p class="check-question">ガードレールを導入しても、作り手の判断がなくならないのはなぜか。</p><p class="check-hint">2章と6章</p><details><summary>答えを見る</summary><p>何を比べる相手にするかを、画面の作り手が決める必要があるから。相手の選び方で図の印象は変わる。</p><span class="source-badge">PDF p. 16, §9 の提案2。判断が残るという整理は本ページの解釈</span></details></li></ol></section><h2 id="section-10">10. 資料</h2>
+<ul>
+<li>Maxim Lisnic, Zach Cutler, Marina Kogan, and Alexander Lex. 2025. <em>Visualization Guardrails: Designing Interventions Against Cherry-Picking in Interactive Data Explorers.</em> In CHI Conference on Human Factors in Computing Systems (CHI &#39;25), April 26–May 01, 2025, Yokohama, Japan. ACM. 19ページ。<a href="https://doi.org/10.1145/3706598.3713385">https://doi.org/10.1145/3706598.3713385</a></li>
+<li>関連する図解：<a href="bar-chart-truncation.html">棒グラフの軸の切り詰めは課題によって効果が変わる</a>。軸の描き方による誤解を扱う。</li>
+<li>関連する図解：<a href="visualization-trust.html">グラフの何を見て信じるか</a>。見る人がグラフを信じる理由を扱う。</li>
+</ul>
+<p>原論文の図はCC BY 4.0 にもとづき切り抜いて掲載した。描き直した図と操作できる図は本ページで作成した。</p>
+</div></main></div><footer class="page-footer"><span><a href="https://github.com/xiaofengShi/paper-reading-skill">Paper Reading Skill</a> · 1ファイルで読める版</span><a href="#top">先頭に戻る ↑</a></footer></body></html>
