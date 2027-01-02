@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' data: blob:; style-src 'unsafe-inline' data:; img-src data: blob:; font-src data:; media-src data: blob:; frame-src about: data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="paper-reading-mode" content="brief"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="グラフの何を見て信じるか：論文の問い、方法、主な根拠、限界を図でたどる解説。"><title>グラフの何を見て信じるか · 論文の図解</title><style>:root {
+  color-scheme: light;
+  --ink: #18313b;
+  --ink-soft: #455b60;
+  --subtle: #607276;
+  --teal: #16685f;
+  --teal-dark: #123e40;
+  --teal-pale: #eaf3ef;
+  --orange: #c16736;
+  --orange-pale: #fff2e9;
+  --line: #dce6e2;
+  --paper: #fffefa;
+  --surface: #fff;
+  --page: #f3f7f5;
+  --hero: #14353a;
+  --hero-ink: #f7fcf8;
+  --hero-muted: #d0e5df;
+  --hero-kicker: #90d5bd;
+  --hero-line: #8bb7a688;
+  --hero-secondary: #efae7c;
+  --hero-button-hover: #cbeadd;
+}
+body[data-theme="cobalt"] {
+  --ink: #1b2b44;
+  --ink-soft: #3f536f;
+  --subtle: #62748b;
+  --teal: #255ea2;
+  --teal-dark: #194879;
+  --teal-pale: #e8f0fa;
+  --orange: #b85a34;
+  --orange-pale: #fff0e7;
+  --line: #dce4ee;
+  --paper: #fff;
+  --page: #f2f5fa;
+  --hero: #142d54;
+  --hero-ink: #f6f9ff;
+  --hero-muted: #d3e1f6;
+  --hero-kicker: #a7cdf5;
+  --hero-line: #adc9ed88;
+  --hero-secondary: #ffbd90;
+  --hero-button-hover: #d8e8ff;
+}
+body[data-theme="plum"] {
+  --ink: #322942;
+  --ink-soft: #554b65;
+  --subtle: #746780;
+  --teal: #70529a;
+  --teal-dark: #4e3571;
+  --teal-pale: #f1eaf6;
+  --orange: #ad5066;
+  --orange-pale: #fcebf0;
+  --line: #e5dce9;
+  --paper: #fffefd;
+  --page: #f8f5fa;
+  --hero: #3e2d50;
+  --hero-ink: #fbf7ff;
+  --hero-muted: #e6d8ef;
+  --hero-kicker: #d9bbeb;
+  --hero-line: #d7bde788;
+  --hero-secondary: #ffb2bc;
+  --hero-button-hover: #f0dcf6;
+}
+body[data-theme="saffron"] {
+  --ink: #322b28;
+  --ink-soft: #5b4c46;
+  --subtle: #74645c;
+  --teal: #926020;
+  --teal-dark: #643f1f;
+  --teal-pale: #f9f1e2;
+  --orange: #a64e4c;
+  --orange-pale: #f9ebea;
+  --line: #e8ded0;
+  --paper: #fffdfa;
+  --page: #f8f4ed;
+  --hero: #523c31;
+  --hero-ink: #fffbf1;
+  --hero-muted: #eadccd;
+  --hero-kicker: #f2cf92;
+  --hero-line: #eed8ae77;
+  --hero-secondary: #f2aaa1;
+  --hero-button-hover: #fff0cc;
+}
+body:has(#dark-mode:checked) {
+  color-scheme: dark;
+  --ink: #e8f1f3;
+  --ink-soft: #b9cbd0;
+  --subtle: #8ea4aa;
+  --teal: #4ec4b2;
+  --teal-dark: #7de0d0;
+  --teal-pale: #173533;
+  --orange: #f0a06e;
+  --orange-pale: #33221a;
+  --line: #283a41;
+  --paper: #131c20;
+  --surface: #182328;
+  --page: #0e1518;
+}
+body[data-theme="cobalt"]:has(#dark-mode:checked) {
+  --ink: #e8effa;
+  --ink-soft: #b8c7de;
+  --subtle: #8ca0bd;
+  --teal: #6ba8ef;
+  --teal-dark: #97c4f7;
+  --teal-pale: #192b44;
+  --orange: #f2a272;
+  --orange-pale: #33231b;
+  --line: #273852;
+  --paper: #121b28;
+  --surface: #172334;
+  --page: #0d141e;
+}
+body[data-theme="plum"]:has(#dark-mode:checked) {
+  --ink: #f1eaf8;
+  --ink-soft: #c7bcd4;
+  --subtle: #9c8fae;
+  --teal: #b997e6;
+  --teal-dark: #d2baf2;
+  --teal-pale: #281f38;
+  --orange: #ee90a6;
+  --orange-pale: #362029;
+  --line: #372d47;
+  --paper: #1a1522;
+  --surface: #221c2d;
+  --page: #130f19;
+}
+body[data-theme="saffron"]:has(#dark-mode:checked) {
+  --ink: #f5eee6;
+  --ink-soft: #cbbeb2;
+  --subtle: #a39385;
+  --teal: #e2ad5f;
+  --teal-dark: #f2c987;
+  --teal-pale: #322719;
+  --orange: #e68a87;
+  --orange-pale: #362121;
+  --line: #3f362e;
+  --paper: #1e1915;
+  --surface: #26201b;
+  --page: #15120f;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 78px; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.72 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+a { color: var(--teal); text-underline-offset: 4px; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: var(--surface); z-index: 10; }
+.topbar { height: 56px; padding: 0 clamp(1rem, 4vw, 4rem); display: flex; align-items: center; gap: 1rem; background: var(--surface); border-bottom: 1px solid var(--line); }
+.topbar .brand { font-size: .8rem; font-weight: 900; letter-spacing: .16em; text-decoration: none; color: var(--ink); white-space: nowrap; }
+.topbar span { color: var(--subtle); font-size: .82rem; margin-right: auto; }
+.topbar > a:last-child { font-size: .82rem; font-weight: 700; text-decoration: none; }
+.source-toggle, .theme-toggle, .toc-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.source-toggle-label, .theme-toggle-label { cursor: pointer; color: var(--ink-soft); font-size: .78rem; font-weight: 700; white-space: nowrap; border: 1px solid var(--line); padding: .3rem .65rem; border-radius: 3px; }
+.source-toggle-label::before { content: '□'; margin-right: .4em; }
+.theme-toggle-label::before { content: '◐'; margin-right: .35em; }
+#show-sources:checked ~ .topbar .source-toggle-label, #dark-mode:checked ~ .topbar .theme-toggle-label { color: var(--teal); background: var(--teal-pale); border-color: color-mix(in srgb, var(--teal) 35%, var(--surface)); }
+#show-sources:checked ~ .topbar .source-toggle-label::before { content: '☑'; }
+#dark-mode:checked ~ .topbar .theme-toggle-label::before { content: '☀'; }
+#show-sources:focus-visible ~ .topbar .source-toggle-label, #dark-mode:focus-visible ~ .topbar .theme-toggle-label { outline: 3px solid var(--orange); outline-offset: 3px; }
+.topbar .gallery-link { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 800; text-decoration: none; color: var(--teal-dark); border: 1px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .3rem .68rem; border-radius: 3px; white-space: nowrap; }
+.topbar .gallery-link:hover { background: var(--teal); border-color: var(--teal); color: var(--surface); }
+.topbar .gallery-link:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.page-footer a { text-decoration: none; font-weight: 700; }
+#show-sources:not(:checked) ~ * .source-ref, #show-sources:not(:checked) ~ * .source-badge { display: none; }
+.source-ref { color: var(--subtle); font-size: .82em; }
+.source-ref, .source-badge, .article a { overflow-wrap: anywhere; }
+.understanding-check { margin: 2rem 0; padding: 1.2rem 1.4rem; border: 1px solid var(--line); border-top: 3px solid var(--teal); border-radius: 6px; background: var(--paper); }
+.understanding-check > h3 { margin: .3rem 0 1rem; }
+.understanding-check ol { padding-left: 1.25rem; }
+.understanding-check li + li { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.check-question { font-weight: 750; color: var(--ink); }
+.check-hint { color: var(--subtle); font-size: .88rem; }
+.understanding-check summary { cursor: pointer; color: var(--teal); padding: .5rem 0; font-weight: 700; }
+.understanding-check summary:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.understanding-check details[open] { padding-bottom: .5rem; }
+.hero { background: var(--hero); color: var(--hero-ink); overflow: hidden; }
+.hero-inner { max-width: 1440px; min-height: 440px; margin: 0 auto; padding: clamp(3rem, 6vw, 6rem) clamp(1.5rem, 5vw, 5rem); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(340px, .9fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.eyebrow { color: var(--hero-kicker); font-size: .73rem; font-weight: 800; letter-spacing: .18em; margin: 0 0 1.2rem; }
+.hero-kicker { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.1rem; margin: 0 0 1.2rem; }
+.hero-kicker .eyebrow { margin: 0; }
+.eyebrow-time { color: var(--hero-muted); font-size: .73rem; font-weight: 700; letter-spacing: .08em; margin: 0; font-variant-numeric: tabular-nums; }
+.hero h1 { font-size: clamp(2.5rem, 4.5vw, 4.7rem); line-height: 1.12; letter-spacing: -.045em; max-width: 17ch; margin: 0 0 1.3rem; }
+.hero-sub { font-size: clamp(1rem, 1.4vw, 1.2rem); color: var(--hero-muted); margin: 0 0 2rem; max-width: 40ch; }
+.hero-reader { color: var(--hero-muted); font-size: .82rem; max-width: 48ch; margin: 0 0 .8rem; }
+.hero-reader strong { color: var(--hero-ink); }
+.hero-goals { margin: 0 0 1.6rem; color: var(--hero-muted); font-size: .88rem; }
+.hero-goals p { color: var(--hero-kicker); font-size: .76rem; font-weight: 750; margin: 0 0 .3rem; }
+.hero-goals ul { padding-left: 1.2rem; margin: 0; }
+.hero-goals li { padding: .12rem 0; }
+.hero-link { display: inline-flex; align-items: center; gap: 1.7rem; padding: .7rem 1.15rem; background: var(--hero-ink); color: var(--hero); text-decoration: none; font-weight: 800; font-size: .9rem; border-radius: 4px; }
+.hero-link:hover { background: var(--hero-button-hover); }
+.hero-map { border-top: 1px solid var(--hero-line); border-bottom: 1px solid var(--hero-line); }
+.hero-map-title { display: flex; justify-content: space-between; margin: 0; padding: .7rem 0; color: var(--hero-kicker); font-size: .75rem; font-weight: 800; letter-spacing: .09em; }
+.hero-map-title span { font-family: ui-monospace, monospace; }
+.hero-map ol { list-style: none; margin: 0; padding: 0; }
+.hero-map li { display: grid; grid-template-columns: 2.1rem minmax(0, 1fr); gap: .8rem; padding: .8rem 0; border-top: 1px solid var(--hero-line); }
+.hero-map-index { color: var(--hero-secondary); font: 800 .82rem ui-monospace, monospace; padding-top: .13rem; }
+.hero-map strong { font-size: 1.04rem; }
+.hero-map-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .1rem .5rem; }
+.hero-map-heading b { color: var(--hero-secondary); font-size: .78rem; font-variant-numeric: tabular-nums; }
+.hero-map li p { margin: .1rem 0 .35rem; color: var(--hero-muted); font-size: .85rem; line-height: 1.45; }
+.hero-map .source-badge { color: var(--hero-kicker); background: #ffffff12; border-color: var(--hero-line); font-size: .66rem; }
+.hero-map-outcome { display: grid; grid-template-columns: 2.1rem minmax(0, 1fr); gap: .8rem; padding: .8rem 0 1rem; border-top: 1px solid var(--hero-line); }
+.hero-map-outcome > span { color: var(--hero-secondary); font: 800 1.2rem/1.2 ui-monospace, monospace; }
+.hero-map-outcome strong { display: block; font-size: .92rem; line-height: 1.4; }
+.hero-map-outcome .source-badge { margin-top: .35rem; }
+.reading-shell { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: start; gap: 0; }
+.toc { position: sticky; top: 0; padding: 2rem 1.5rem 2rem clamp(1.5rem, 3vw, 3rem); max-height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: .22rem; }
+.toc-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.toc-title { color: var(--orange); font-size: .72rem; letter-spacing: .18em; font-weight: 900; margin-bottom: .6rem; }
+.toc-toggle-label { display: none; cursor: pointer; color: var(--teal); font-size: .76rem; font-weight: 750; border: 1px solid var(--line); background: var(--surface); padding: .22rem .55rem; border-radius: 3px; white-space: nowrap; }
+.toc-toggle:focus-visible + .toc-head .toc-toggle-label { outline: 3px solid var(--orange); outline-offset: 2px; }
+.toc-links { display: flex; flex-direction: column; gap: .22rem; }
+.toc a { display: block; padding: .48rem .55rem; color: var(--ink-soft); font-size: .82rem; line-height: 1.35; text-decoration: none; border-left: 2px solid transparent; }
+.toc a:hover, .toc a:focus-visible { color: var(--teal); background: color-mix(in srgb, var(--teal) 9%, var(--surface)); border-left-color: var(--teal); }
+.article { min-width: 0; background: var(--paper); border-left: 1px solid var(--line); }
+.article-inner { max-width: 1040px; margin: 0 auto; padding: 2.3rem clamp(1.5rem, 5vw, 5.5rem) 6rem; overflow-wrap: break-word; }
+.article h2 { scroll-margin-top: 1rem; margin: 4rem 0 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: clamp(1.65rem, 2.6vw, 2.45rem); line-height: 1.24; letter-spacing: -.035em; }
+.article h2:first-of-type { margin-top: 2.2rem; }
+.article h3 { margin: 2.7rem 0 .8rem; font-size: 1.2rem; line-height: 1.35; }
+.article p { margin: 0 0 1.1rem; color: var(--ink-soft); }
+.article p strong { color: var(--ink); }
+.article > .article-inner > blockquote { border-left: 3px solid var(--teal); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); margin: 0 0 2.5rem; padding: 1rem 1.25rem; border-radius: 0 6px 6px 0; }
+.article blockquote p { margin: 0; color: var(--ink-soft); font-size: .9rem; }
+.article ol, .article ul { margin: 0 0 1.5rem; padding-left: 1.4rem; }
+.article li { margin: .35rem 0; }
+.article code { background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .1em .28em; border-radius: 3px; color: var(--ink); overflow-wrap: anywhere; }
+.article pre { max-width: 100%; overflow-x: auto; padding: .9rem 1.1rem; border-radius: 6px; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border: 1px solid var(--line); }
+.article pre code { background: none; padding: 0; }
+.article a:not(.hero-link) { font-weight: 650; }
+.article table { border-collapse: collapse; display: block; overflow-x: auto; contain: paint; max-width: 100%; margin: 1.4rem 0 2rem; font-size: .9rem; }
+.article th, .article td { border-bottom: 1px solid var(--line); padding: .65rem .9rem; text-align: left; min-width: 7rem; }
+.article th { background: color-mix(in srgb, var(--teal) 7%, var(--surface)); color: var(--ink); }
+.principle-grid { margin: 2.2rem 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; border: 1px solid var(--line); background: var(--line); }
+.principle { min-width: 0; overflow-wrap: anywhere; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); padding: 1.25rem 1.4rem; }
+.principle-number { color: var(--orange); font: 800 .8rem ui-monospace, monospace; }
+.principle h3 { margin: .55rem 0 .4rem; font-size: 1.1rem; }
+.principle p { font-size: .9rem; margin-bottom: .7rem; }
+.reading-path, .mechanism-contrast { margin: 2rem 0 2.3rem; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); box-shadow: 0 10px 25px #18362e0b; overflow: hidden; }
+.reading-path > figcaption, .mechanism-contrast > figcaption { display: block; padding: 1.15rem 1.3rem; background: color-mix(in srgb, var(--teal) 6%, var(--surface)); border-bottom: 1px solid var(--line); }
+.reading-path > figcaption strong, .mechanism-contrast > figcaption strong { display: block; font-size: 1.15rem; line-height: 1.35; }
+.reading-path > figcaption p, .mechanism-contrast > figcaption p { margin: .3rem 0 0; font-size: .84rem; }
+.reading-path ol { list-style: none; padding: .1rem 1.3rem 1rem !important; margin: 0 !important; max-width: none !important; }
+.reading-path li { display: grid; grid-template-columns: 2.4rem minmax(0,1fr); gap: .85rem; margin: 0 !important; padding: 1rem 0; position: relative; }
+.reading-path li:not(:last-child) { border-bottom: 1px solid var(--line); }
+.path-index { width: 2.25rem; height: 2.25rem; border: 2px solid color-mix(in srgb, var(--teal) 55%, var(--surface)); border-radius: 50%; display: grid; place-items: center; color: var(--teal); background: var(--surface); font: 800 .8rem ui-monospace, monospace; z-index: 1; }
+.reading-path li:not(:last-child)::before { content: ''; position: absolute; left: 1.07rem; top: 3.25rem; bottom: -1rem; width: 2px; background: color-mix(in srgb, var(--teal) 55%, var(--surface)); }
+.path-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .7rem; }
+.path-title h3 { margin: .05rem 0 .35rem; font-size: 1.03rem; }
+.path-title span { color: var(--orange); font-size: .74rem; font-weight: 800; }
+.path-content > p { margin: 0 0 .55rem; font-size: .91rem; }
+.path-content dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem; margin: .6rem 0; }
+.path-content dl > div { padding: .55rem .7rem; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); border-left: 2px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); }
+.path-content dt, .contrast-branch dt { color: var(--teal); font-size: .7rem; font-weight: 850; }
+.path-content dd, .contrast-branch dd { margin: .15rem 0 0; color: var(--ink-soft); font-size: .79rem; line-height: 1.5; }
+.contrast-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.contrast-branch { padding: 1.2rem 1.3rem; }
+.contrast-branch + .contrast-branch { border-left: 1px solid var(--line); }
+.contrast-branch h3 { margin: 0 0 .35rem; font-size: 1.15rem; color: var(--teal-dark); }
+.contrast-branch.b1 h3 { color: var(--orange); }
+.contrast-lead { margin: 0 0 .8rem !important; font-size: .88rem; }
+.contrast-branch dl { margin: 0 0 .8rem; }
+.contrast-branch dl > div { padding: .55rem 0; border-top: 1px solid var(--line); }
+.archify-disclosure { margin: 1.2rem 0 2rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 4%, var(--surface)); }
+.archify-disclosure > summary { padding: .75rem 1rem; cursor: pointer; color: var(--teal); font-size: .85rem; font-weight: 800; }
+.archify-disclosure > summary span { margin-left: .7rem; color: var(--subtle); font-size: .76rem; font-weight: 500; }
+.archify-disclosure .archify-figure { margin: 0; border: 0; box-shadow: none; border-radius: 0; }
+.source-note { margin: .8rem 0 1.4rem; border-left: 2px solid var(--line); padding: .25rem 0 .25rem .85rem; color: var(--subtle); }
+.source-note > summary { cursor: pointer; font-size: .8rem; font-weight: 700; }
+.source-note > p { margin: .5rem 0 0; font-size: .8rem; }
+.reading-detail { margin: 1.3rem 0 1.8rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
+.reading-detail > summary { cursor: pointer; padding: .8rem 0; font-weight: 750; color: var(--teal); }
+.reading-detail[open] { padding-bottom: .8rem; }
+.reading-detail > :last-child { margin-bottom: .3rem; }
+.experiment-atlas { margin: 1.7rem 0 2.3rem; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
+.experiment-atlas figcaption { padding: 1.1rem 1.2rem; border-bottom: 1px solid var(--line); }
+.experiment-atlas figcaption strong { display: block; font-size: 1.1rem; }
+.experiment-head, .experiment-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.25fr); gap: 1.1rem; }
+.experiment-head { padding: .5rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 6%, var(--surface)); font-size: .72rem; font-weight: 800; }
+.experiment-row { align-items: start; padding: .95rem 1.2rem; border-top: 1px solid var(--line); }
+.experiment-row:first-child { border-top: 0; }
+.experiment-row p { margin: 0 !important; font-size: .82rem; line-height: 1.5; }
+.experiment-question { display: flex; gap: .6rem; align-items: baseline; line-height: 1.4; }
+.experiment-question span { color: var(--orange); font: 800 .7rem ui-monospace, monospace; }
+.experiment-question strong { font-size: .88rem; }
+.experiment-row .source-badge { margin-top: .45rem; }
+.source-badge, .renderer-badge { display: inline-block; color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .25rem .48rem; border-radius: 3px; font-size: .72rem; line-height: 1.4; font-weight: 700; white-space: normal; }
+.figure-head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; padding: 1.1rem 1.2rem; border-bottom: 1px solid var(--line); }
+.figure-kicker { display: block; color: var(--orange); font-size: .68rem; letter-spacing: .16em; font-weight: 900; margin-bottom: .25rem; }
+.figure-head h3 { margin: 0; font-size: 1.15rem; }
+.figure-head p { margin: .25rem 0 0; font-size: .8rem; }
+.archify-figure, .data-figure, .paper-figure { max-width: 100%; margin: 2rem 0 2.4rem; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
+.archify-figure iframe { display: block; width: 100%; height: 610px; border: 0; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
+.archify-figure figcaption, .paper-figure figcaption { padding: .7rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 2%, var(--surface)); border-top: 1px solid var(--line); font-size: .83rem; line-height: 1.5; }
+.figure-hint { display: none; }
+.figure-viewport { overflow-x: auto; }
+.figure-viewport:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; }
+.paper-figure img { display: block; width: 100%; height: auto; padding: .6rem; background: #fff; }
+.display-math { overflow-x: auto; padding: 1rem 1.2rem; margin: 1.5rem 0; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border-left: 3px solid var(--teal); font-size: 1.17rem; }
+.inline-math { display: inline-block; vertical-align: -.08em; white-space: nowrap; color: var(--ink); line-height: 1; }
+.inline-math .katex { font-size: 1em; }
+.display-math .katex-display { margin: 0; }
+.segments { height: 48px; display: flex; margin: 1.4rem 1.2rem 1.1rem; border-radius: 3px; overflow: hidden; }
+.segment { display: block; }
+.s0 { background: var(--teal); }.s1 { background: var(--orange); }.s2 { background: color-mix(in srgb, var(--teal) 45%, var(--paper)); }.s3 { background: var(--teal-dark); }.s4 { background: color-mix(in srgb, var(--orange) 52%, var(--paper)); }.s5 { background: var(--subtle); }.s6 { background: color-mix(in srgb, var(--teal-dark) 55%, var(--orange)); }.s7 { background: color-mix(in srgb, var(--subtle) 45%, var(--paper)); }
+.segment-legend { display: grid; grid-template-columns: repeat(3,1fr); gap: .6rem; padding: 0 1.2rem 1.3rem; }
+.segment-legend > div { display: flex; align-items: baseline; gap: .35rem; font-size: .8rem; line-height: 1.4; }
+.segment-legend strong { margin-left: auto; color: var(--ink); }
+.swatch { flex: 0 0 9px; width: 9px; height: 9px; border-radius: 50%; }
+.paired-chart { padding: 1rem 1.5rem .5rem; }
+.pair-row { padding: .8rem 0 1.2rem; border-bottom: 1px solid var(--line); }
+.pair-row:last-child { border-bottom: 0; }
+.pair-label { font-weight: 750; font-size: .89rem; margin-bottom: .32rem; }
+.pair-track { position: relative; height: 26px; margin: 0 .42rem; }
+.pair-track::before { content: ''; position: absolute; inset: 11px 0 auto; height: 3px; background: color-mix(in srgb, var(--teal) 20%, var(--surface)); border-radius: 3px; }
+.pair-connector { position: absolute; top: 9px; height: 7px; background: color-mix(in srgb, var(--teal) 50%, var(--surface)); border-radius: 4px; }
+.pair-point { position: absolute; top: 5px; width: 16px; height: 16px; transform: translateX(-50%); border-radius: 50%; border: 3px solid var(--teal); background: var(--surface); }
+.pair-point.after { z-index: 1; background: var(--teal); box-shadow: 0 0 0 2px var(--surface); }
+.pair-values { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1rem; color: var(--ink-soft); font-size: .8rem; }
+.pair-values span { white-space: nowrap; }
+.pair-values strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.pair-symbol { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--teal); margin-right: .3rem; }
+.pair-symbol.after { background: var(--teal); }
+.pair-delta { margin-left: auto; color: var(--teal); font-weight: 850; font-variant-numeric: tabular-nums; }
+.pair-axis { display: flex; justify-content: space-between; color: var(--subtle); font: 600 .67rem ui-monospace, monospace; margin: 0 .42rem; }
+.chart-table { border-top: 1px solid var(--line); padding: .6rem 1.2rem; font-size: .79rem; }
+.chart-table summary { cursor: pointer; color: var(--teal); font-weight: 700; }
+.chart-table table { margin: .6rem 0 !important; }
+.data-note { padding: .7rem 1.2rem; color: var(--ink-soft); background: color-mix(in srgb, var(--teal) 2%, var(--surface)); border-top: 1px solid var(--line); font-size: .82rem; line-height: 1.5; }
+.experiment-conclusion { margin-top: .45rem !important; padding: .45rem .65rem; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border-left: 2px solid var(--teal); }
+.experiment-conclusion > span { display: block; color: var(--teal); font-size: .68rem; font-weight: 850; margin-bottom: .12rem; }
+.bars-chart { padding: 1rem 1.5rem .5rem; }
+.bar-row { padding: .55rem 0 .75rem; border-bottom: 1px solid var(--line); }
+.bar-row:last-of-type { border-bottom: 0; }
+.bar-label { font-weight: 750; font-size: .85rem; margin-bottom: .3rem; }
+.bar-track { height: 18px; margin: 0 .25rem .28rem; background: color-mix(in srgb, var(--teal) 12%, var(--surface)); border-radius: 3px; overflow: hidden; }
+.bar-fill { display: block; height: 100%; background: var(--teal); border-radius: 3px; }
+.bar-values { color: var(--ink); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.bar-axis { display: flex; justify-content: space-between; color: var(--subtle); font: 600 .67rem ui-monospace, monospace; margin: .2rem .25rem 0; }
+.page-footer { display: flex; justify-content: space-between; padding: 1.5rem clamp(1rem, 4vw, 4rem); color: var(--subtle); background: color-mix(in srgb, var(--teal) 9%, var(--surface)); border-top: 1px solid var(--line); font-size: .8rem; }
+@media (max-width: 1000px) {
+  .reading-shell { display: block; }
+  .toc { position: sticky; top: 0; z-index: 3; width: 100%; max-height: none; padding: .45rem .8rem; overflow: visible; gap: .35rem; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); border-bottom: 1px solid var(--line); }
+  .toc-head { width: 100%; }
+  .toc-title { flex: 0 0 auto; margin: 0; }
+  .toc-toggle-label { display: inline-flex; align-items: center; gap: .3rem; }
+  .toc-toggle-label::after { content: '▾'; }
+  .toc-toggle:checked + .toc-head .toc-toggle-label { background: var(--teal-pale); border-color: color-mix(in srgb, var(--teal) 35%, var(--surface)); }
+  .toc-toggle:checked + .toc-head .toc-toggle-label::after { content: '▴'; }
+  .toc-links { flex-direction: row; align-items: center; overflow-x: auto; overflow-y: hidden; white-space: nowrap; gap: .15rem; }
+  .toc-toggle:checked ~ .toc-links { flex-direction: column; align-items: stretch; white-space: normal; overflow-x: hidden; overflow-y: auto; max-height: 55vh; padding-top: .25rem; border-top: 1px solid var(--line); }
+  .toc a { flex: 0 0 auto; padding: .42rem .65rem; border-left: 0; border-bottom: 2px solid transparent; }
+  .toc-toggle:checked ~ .toc-links a { border-bottom: 0; border-left: 2px solid transparent; padding: .48rem .55rem; }
+  .toc a:hover, .toc a:focus-visible { border-bottom-color: var(--teal); border-left: 0; }
+  .toc-toggle:checked ~ .toc-links a:hover, .toc-toggle:checked ~ .toc-links a:focus-visible { border-left: 2px solid var(--teal); border-bottom-color: transparent; }
+  .article { border-left: 0; }
+}
+@media (max-width: 700px) {
+  .topbar { height: auto; min-height: 56px; flex-wrap: wrap; gap: .4rem .6rem; padding-block: .5rem; }
+  .topbar > span { display: none; }
+  .topbar .brand { margin-right: auto; }
+  .topbar > a:last-child { display: none; }
+  .hero-inner { min-height: 0; display: block; padding: 2.4rem 1.3rem; }
+  .hero-map { margin-top: 2.3rem; }
+  .article-inner { padding: 1.3rem 1.05rem 4rem; }
+  .article h2 { margin-top: 3.1rem; font-size: 1.65rem; }
+  .principle-grid { grid-template-columns: 1fr; }
+  .path-content dl, .contrast-grid { grid-template-columns: 1fr; }
+  .contrast-branch + .contrast-branch { border-left: 0; border-top: 1px solid var(--line); }
+  .archify-disclosure > summary span { display: block; margin: .15rem 0 0 1.25rem; }
+  .experiment-head { display: none; }
+  .experiment-row { display: block; }
+  .experiment-row > p { margin: .4rem 0 !important; }
+  .figure-head { display: block; }
+  .figure-head .source-badge, .figure-head .renderer-badge { margin-top: .6rem; }
+  .archify-figure iframe { height: 480px; }
+  .segment-legend { grid-template-columns: 1fr; }
+  .figure-hint { display: block; padding: .45rem .65rem; color: var(--subtle); font-size: .72rem; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
+  .paper-figure img { width: auto; min-width: 100%; max-width: 900px; padding: .2rem; }
+  /* Three- and four-column tables fit a phone: short columns give way to long names; wider tables keep scrolling. */
+  .article table:has(td:nth-child(3)):not(:has(td:nth-child(5))) th, .article table:has(td:nth-child(3)):not(:has(td:nth-child(5))) td { min-width: 4.4rem; padding: .55rem .6rem; }
+  .pair-delta { margin-left: 0; width: 100%; }
+  .inline-math { max-width: 100%; overflow-x: auto; vertical-align: bottom; padding-block: .18em; margin-block: -.18em; }
+}
+@media print {
+  @page { margin: 14mm; }
+  body, body:has(#dark-mode:checked), body[data-theme]:has(#dark-mode:checked) { color-scheme: light; --ink: #18313b; --ink-soft: #455b60; --subtle: #607276; --line: #dce6e2; --paper: #fff; --surface: #fff; --page: #fff; background: #fff; font-size: 11pt; }
+  .topbar, .toc, .hero-link, .page-footer { display: none; }
+  .hero { color: var(--ink); background: #fff; }
+  .hero-inner { display: block; min-height: 0; padding: .4rem 0; }
+  .hero h1 { max-width: none; font-size: 22pt; }
+  .hero-sub, .eyebrow, .eyebrow-time, .hero-reader, .hero-reader strong, .hero-goals, .hero-goals p { color: var(--ink-soft); }
+  .hero-map { color: var(--ink); border-color: var(--line); }
+  .hero-map li { border-color: var(--line); }
+  .hero-map li p, .hero-map-title { color: var(--ink-soft); }
+  .hero-map-heading b { color: var(--orange); }
+  .hero-map .source-badge { color: var(--teal); border-color: var(--line); }
+  .reading-shell { display: block; }
+  .article-inner { max-width: none; padding: 0; }
+  .article table { display: table; width: 100%; table-layout: auto; overflow: visible; contain: none; font-size: 8pt; }
+  .article th, .article td { min-width: 0; padding: .3rem .25rem; }
+  .article tr { break-inside: avoid; }
+  .figure-viewport { overflow: visible; }
+  .paper-figure img { width: 100%; max-width: 100%; }
+  .display-math { font-size: 1rem; padding: .6rem; }
+  .archify-figure, .paper-figure, .data-figure { break-inside: avoid; box-shadow: none; }
+  .archify-figure iframe { height: 320px; }
+  .article h2 { break-after: avoid; }
+}
+
+/* Visible experiments keep the task and static lesson outside the sandbox. */
+.learning-lab { margin: 2rem 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.learning-lab figcaption, .lab-takeaway { padding: 1rem 1.2rem; }
+.learning-lab figcaption h3 { margin: .35rem 0 .75rem; }
+.learning-lab figcaption p { margin: .45rem 0; }
+.learning-lab iframe { display: block; width: 100%; border: 0; border-block: 1px solid var(--line); background: #f5f8fb; }
+.lab-takeaway { background: color-mix(in srgb, var(--teal) 5%, var(--surface)); font-size: .95rem; }
+.lab-takeaway .source-badge { display: none; }
+#show-sources:checked ~ .reading-shell .lab-takeaway .source-badge { display: inline-block; }
+@media print { .learning-lab iframe { display: none; } .learning-lab { break-inside: avoid; } }
+
+/* 日本語版の調整 */
+body { --c1: #255ea2; --c2: #b85a34; --cm: #aab4bd; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic Medium", "Meiryo", sans-serif; line-height: 1.85; line-break: strict; }
+body:has(#dark-mode:checked) { --c1: #4b8fdc; --c2: #d07a45; --cm: #66727d; }
+.hero h1 { font-size: clamp(1.9rem, 3.3vw, 3.1rem); line-height: 1.32; letter-spacing: 0; max-width: 15em; word-break: auto-phrase; }
+.article h2, .article h3, .figure-head h3 { letter-spacing: 0; word-break: auto-phrase; }
+.article h2 { font-size: clamp(1.45rem, 2.2vw, 1.95rem); }
+.eyebrow, .toc-title, .figure-kicker { letter-spacing: .06em; }
+.jv { padding: 1rem 1.2rem .9rem; }
+.jv-legend { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .8rem; color: var(--ink-soft); margin-bottom: .7rem; }
+.jv-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: .4rem; vertical-align: -1px; }
+.jv-row { margin: .75rem 0 1rem; }
+.jv-name { font-size: .88rem; font-weight: 700; color: var(--ink); margin-bottom: .3rem; }
+.jv-name small { font-weight: 400; color: var(--subtle); margin-left: .5rem; }
+.jv-bar { display: flex; gap: 2px; height: 26px; }
+.jv-bar span { border-radius: 3px; min-width: 2px; }
+.jv-nums { display: flex; gap: 2px; font-size: .78rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.jv-div { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; align-items: center; }
+.jv-div > div { display: flex; align-items: center; gap: .5rem; font-size: .84rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+.jv-div > div:first-child { flex-direction: row-reverse; }
+.jv-div b { display: block; height: 22px; border-radius: 4px; }
+.jv-ends { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; font-size: .76rem; color: var(--subtle); line-height: 1.5; margin-top: .2rem; }
+.jv-ends span:first-child { text-align: right; }
+.jv-panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+.jv-panels h4 { margin: 0 0 .1rem; font-size: .92rem; color: var(--ink); }
+.jv-panels p { margin: 0 0 .3rem; font-size: .76rem; color: var(--subtle); }
+.jv-panels svg { width: 100%; height: auto; display: block; }
+.jv text { fill: var(--subtle); font-size: 12px; font-family: inherit; }
+.jv text.v { fill: var(--ink); font-size: 12px; font-weight: 700; }
+@media (max-width: 700px) { .jv-panels { grid-template-columns: 1fr; gap: 1.2rem; } .jv { padding-inline: .8rem; } }
+</style></head>
+<body data-theme="cobalt"><a class="skip-link" href="#content">本文へ移動</a><input class="source-toggle" id="show-sources" type="checkbox"><input class="theme-toggle" id="dark-mode" type="checkbox"><header class="topbar"><a class="brand" href="#top">PAPER / READING</a><span>図解で読む論文</span><label class="source-toggle-label" for="show-sources">出典の位置を表示</label><label class="theme-toggle-label" for="dark-mode">ダークモード</label><a href="#content">読み始める ↘</a></header><div id="top" class="hero"><div class="hero-inner"><div class="hero-copy"><div class="hero-kicker"><p class="eyebrow">論文の図解 · BRIEF READING</p><p class="eyebrow-time">約20分</p></div><h1>グラフの何を見て信じるか</h1><p class="hero-sub">グラフを信じる理由は人によって違うが、1人の中では図が変わってもほぼ同じだった。全体で最も多く挙がった理由は、正確さや出典よりも先に、わかりやすさだった。</p><p class="hero-reader"><strong>想定する読者</strong> · グラフを公開する人と、信頼される情報の見せ方に関心がある人。</p><div class="hero-goals"><p>読み終えたらできること</p><ul><li>個人の中の一貫性と、人どうしの違いを区別する</li><li>挙がった理由の多い順を説明する</li><li>「信じてもらう」と「信じてよい」を分けて提案を読む</li></ul></div><a class="hero-link" href="#section-1">本文へ進む <span aria-hidden="true">↘</span></a></div><div class="hero-map"><p class="hero-map-title">論文の全体図 <span>01 — 05</span></p><ol><li><span class="hero-map-index">01</span><div><div class="hero-map-heading"><strong>問い</strong><b>見る人の言葉</b></div><p>人はグラフのどこを見て、信頼できると判断しているか。</p><span class="source-badge">PDF pp. 1–3, §1–2</span></div></li><li><span class="hero-map-index">02</span><div><div class="hero-map-heading"><strong>方法</strong><b>37人、185の説明</b></div><p>6枚の図を信頼できる順に並べ、理由を書くことを5回くり返した。</p><span class="source-badge">PDF pp. 3–5, §3</span></div></li><li><span class="hero-map-index">03</span><div><div class="hero-map-heading"><strong>個人</strong><b>同じ理由を使い続ける</b></div><p>5回で使った理由は、1人あたり平均4.6種類だけだった。</p><span class="source-badge">PDF p. 5, §4.1.1</span></div></li><li><span class="hero-map-index">04</span><div><div class="hero-map-heading"><strong>人どうし</strong><b>同じ図で正反対</b></div><p>イラスト入りの図は、読みやすいとも、ごちゃごちゃだとも言われた。</p><span class="source-badge">PDF p. 8, §4.2.2</span></div></li><li><span class="hero-map-index">05</span><div><div class="hero-map-heading"><strong>全体</strong><b>84%がわかりやすさ</b></div><p>次に多かったのは図の種類と出典だった。</p><span class="source-badge">PDF p. 9, §4.3</span></div></li></ol><div class="hero-map-outcome"><span aria-hidden="true">↳</span><div><strong>著者は6つの指針を示した。ただし、指針どおりに作ると信頼が上がるかは、まだ試されていない。</strong><span class="source-badge">PDF pp. 11–12, §5.1, §5.3</span></div></div></div></div></div><div class="reading-shell"><nav class="toc" aria-label="目次"><input class="toc-toggle" id="toc-open" type="checkbox"><div class="toc-head"><div class="toc-title">目次</div><label class="toc-toggle-label" for="toc-open">目次を開く（9章）</label></div><div class="toc-links"><a href="#section-1">1. 定義からではなく、見る人の言葉から</a><a href="#section-2">2. 並べてもらい、理由を聞く</a><a href="#section-3">3. 一貫した個人と、ばらばらの集団</a><a href="#section-4">4. 全体で見えた傾向</a><a href="#section-5">5. 数字を読むときの注意</a><a href="#section-6">6. 6つの指針</a><a href="#section-7">7. 引用文献で確かめたこと</a><a href="#section-8">8. 理解の確認</a><a href="#section-9">9. 資料</a></div></nav><main id="content" class="article"><div class="article-inner"><!-- 確認記録
+- 論文: Oen McKinley, Saugat Pandey, Alvitta Ottley, "Trustworthy by Design: The Viewer's Perspective on Trust in Data Visualization", CHI '25, 17ページ, DOI 10.1145/3706598.3713824, CC BY 4.0
+- PDF SHA-256: 93d2fa32375f5acd9e05277ea90dd446358d4a23b258572872cfe9deaa671c6d
+- 読んだ範囲: 本文§1–6、付録A–C、Fig. 1–6、Table 1–2、参考文献一覧。引用文献は9本を確かめた（一部5本、要旨4本。7章）。
+- 想定読者: グラフを公開する人、情報の信頼に関心がある人で、この論文を読んでいない人。
+- 本ページでの計算: 人数からの割合の検算。
+- 操作できる図: 架空の4つの図を、重視する点で並べ替えるもの。
+- 実験で使った図（Fig. 5）は既存の図の集まりから取られているため転載していない。
+
+見出しにした根拠の確認
+1. 読みやすさ 32/37、わかりやすさ 31/37。§4.1.1, §4.3.1, PDF pp. 5, 9。
+2. 同じ言葉を5回 12/37、4回以上 20/37。§4.1.1, PDF p. 5。
+3. 属性との関係 32の検定で有意なし。§4.5, PDF p. 10。
+原文内の食い違いは5章に記載。
+-->
+
+<p><span class="source-ref">Oen McKinley, Saugat Pandey, Alvitta Ottley, Trustworthy by Design: The Viewer&#39;s Perspective on Trust in Data Visualization, CHI &#39;25, <a href="https://doi.org/10.1145/3706598.3713824">https://doi.org/10.1145/3706598.3713824</a></span></p>
+<h2 id="section-1">1. 定義からではなく、見る人の言葉から</h2>
+<p>グラフを公開する人は正しいだけでなく信じてもらえる図を作りたい。これまでの研究は信頼をいくつかの要素に分けて定義し、点数で測ってきた。見る人自身が何を手がかりにしているかを、自分の言葉で聞いた研究は少なかった<span class="source-ref">（PDF pp. 1–3, §1–2）</span>。</p>
+<p>論文は先行研究にならい、2つの言葉を区別する。「信頼性」は図やデータの側の性質で、「信頼の知覚」は見る人の主観的な評価である。この調査が扱うのは後者である<span class="source-ref">（PDF p. 3, §2.2）</span>。つまり、人が信じた図が正しい図だったかは調べていない。</p>
+<h2 id="section-2">2. 並べてもらい、理由を聞く</h2>
+<figure class="reading-path"><figcaption><span class="figure-kicker">手順</span><strong>順位と理由を5回集める</strong><p>点数を付けてもらうのではなく、6枚を比べて順位を付けてもらう。</p></figcaption><ol><li><span class="path-index">01</span><div class="path-content"><div class="path-title"><h3>17枚の図を選ぶ</h3><span>Stimuli</span></div><p>ニュース、論文、政府の資料、イラスト入りの図解（インフォグラフィック）から集める。一部は何度も出す。</p><dl><div><dt>こうする理由</dt><dd>ふだん目にする多様な図で、同じ図への評価が変わるかも見るため。</dd></div><div><dt>代償と仮定</dt><dd>話題も種類も違うので、どの要素が順位を決めたかは理由の文から推測する。</dd></div><div><dt>次の段階に渡すもの</dt><dd>6枚組が5回分</dd></div></dl><span class="source-badge">PDF p. 4, §3.1–3.2</span></div></li><li><span class="path-index">02</span><div class="path-content"><div class="path-title"><h3>順位と理由を書く</h3><span>Response</span></div><p>信頼できる順に1位から6位まで並べ、「順位を説明してください」という欄に自由に書く。</p><dl><div><dt>こうする理由</dt><dd>選択肢を示すと、考えていなかった理由まで選ばれるから。</dd></div><div><dt>代償と仮定</dt><dd>とっさの印象ではなく、あとから言葉にできる理由だけが集まる。</dd></div><div><dt>次の段階に渡すもの</dt><dd>200の説明</dd></div></dl><span class="source-badge">PDF p. 4, §3.3</span></div></li><li><span class="path-index">03</span><div class="path-content"><div class="path-title"><h3>言葉に分類を付ける</h3><span>Coding</span></div><p>2人の著者が別々に分類し、食い違いを話し合って決める。意味のある回答がなかった3人は除く。</p><dl><div><dt>こうする理由</dt><dd>1人の見方だけで決めないため。</dd></div><div><dt>代償と仮定</dt><dd>最初の一致度は0.44で、中程度にとどまった。</dd></div><div><dt>この段階で残るもの</dt><dd>37人、185の説明</dd></div></dl><span class="source-badge">PDF pp. 4–5, §3.4</span></div></li></ol></figure><figure class="paper-figure"><div class="figure-hint">↔ 図は横にスクロールできます</div><div class="figure-viewport" tabindex="0" aria-label="↔ 図は横にスクロールできます"><img src="data:image/png;base64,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" alt="論文のFig. 2。信頼に影響する要素を、読みやすさ、誠実さと透明性、品質と設計、なじみ、個人的なことの5つに分けた木の図" loading="lazy" decoding="async"></div><figcaption>原論文 Fig. 2。上の段が5つの分類、下の段が分類の中の言葉。McKinley et al. (2025), CC BY 4.0。</figcaption></figure><p>参加者は米国に住み英語を話す人で、オンラインの調査サービスで集めた<span class="source-ref">（PDF p. 4, §3.3）</span>。</p>
+<h2 id="section-3">3. 一貫した個人と、ばらばらの集団</h2>
+<h3>1人の中では変わらない</h3>
+<figure class="data-figure"><div class="figure-head"><div><span class="figure-kicker">本ページで描き直し · 原論文 §4.1.1 の人数</span><h3>同じ人は、図が変わっても同じところを見ていた</h3><p>5回の順位付けで、同じ要素をくり返し理由に挙げた人の割合。</p></div><span class="source-badge">PDF pp. 5, 7, §4.1.1</span></div><div class="jv"><div class="jv-legend"><span><i style="background:var(--c1)"></i>同じ言葉</span><span><i style="background:var(--c2)"></i>同じ分類</span></div><div class="jv-row"><div class="jv-name">5回すべてで<small></small></div><div role="img" aria-label="同じ言葉：32.4%" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c1);width:32.4%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">32.4%</span></div><div role="img" aria-label="同じ分類：40.5%" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c2);width:40.5%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">40.5%</span></div></div><div class="jv-row"><div class="jv-name">4回以上で<small></small></div><div role="img" aria-label="同じ言葉：54.1%" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c1);width:54.1%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">54.1%</span></div></div><div class="jv-row"><div class="jv-name">3回以上で<small></small></div><div role="img" aria-label="同じ分類：100.0%" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c2);width:100.0%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">100.0%</span></div></div></div><details class="chart-table"><summary>図の数値を表で見る</summary><table><thead><tr><th>くり返し</th><th>同じ言葉</th><th>同じ分類</th></tr></thead><tbody><tr><th>5回すべて</th><td>12人（32.4%）</td><td>15人（40.5%）</td></tr><tr><th>4回以上</th><td>20人（54.1%）</td><td>本文に記載なし</td></tr><tr><th>3回以上</th><td>本文に記載なし</td><td>37人（100%）</td></tr></tbody></table></details><figcaption class="data-note">分類は5つしかないので、3回重なることは偶然でも起きやすい。この注意は本ページの補足である。</figcaption></figure>
+
+<p>参加者は1回に平均1.8の理由を挙げた。5回で合計すれば9だが、種類は4.6にとどまる。同じ理由を使い回していたのである。読みやすさばかりを見る人も、出典ばかりを確かめる人もいた<span class="source-ref">（PDF pp. 5–7, §4.1.1）</span>。</p>
+<p>同じ図がもう一度出てきたとき、前の評価を覚えていて、同じ理由で同じように判断した人もいた。著者は、この一貫性が安定した判断の枠組みから来る場合も、目立つ図を覚えていただけの場合もあると注意している<span class="source-ref">（PDF pp. 7–8, 12）</span>。</p>
+<h3>人どうしでは食い違う</h3>
+<p>37人のうち26人が「誠実さと透明性」に触れた。しかし中身は同じではない。ある人は出典が書かれているかを見ていた。別の人は、作り手が何かを隠したり、結論へ誘導したりしていないかを見ていた。前者は誘導を疑わず、後者は出典に一度も触れなかった<span class="source-ref">（PDF p. 8, §4.2.1）</span>。</p>
+<p>評価が最も割れたのはイラスト入りの図解である。NBAの労使紛争を描いた同じ図が、ある人には「とりとめがなく、ごちゃごちゃしている」、別の人には「見て楽しく、わかりやすい」と映った<span class="source-ref">（PDF p. 8, §4.2.2）</span>。</p>
+<figure class="learning-lab"><figcaption><span class="figure-kicker">動かして確かめる</span><h3>重視する点を1つに決めて並べる</h3><p><strong>操作 · </strong>4つのボタンを押して、架空の4つの図の順位を比べる。</p><p><strong>見るところ · </strong>重視する点を変えると、1位と最下位がどう入れ替わるか。</p></figcaption><iframe title="重視する点を1つに決めて並べる" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;head&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src 'none'; script-src 'unsafe-inline' data: blob:; style-src 'unsafe-inline' data:; img-src data: blob:; font-src data:; media-src data: blob:; frame-src about: data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;見るところが違えば順位も変わる&lt;/title&gt;&lt;style&gt;
+:root{--ink:#1b2b44;--soft:#4a5b74;--line:#d5dde8;--c1:#255ea2;--c2:#b85a34}
+*{box-sizing:border-box}body{margin:0;padding:14px 16px;font:14px/1.7 -apple-system,&quot;Hiragino Sans&quot;,&quot;Noto Sans JP&quot;,&quot;Noto Sans CJK JP&quot;,&quot;Yu Gothic Medium&quot;,Meiryo,sans-serif;color:var(--ink);background:#fff}
+.ctl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}label,.t{font-weight:700}input[type=range]{flex:1 1 160px;min-width:0;accent-color:var(--c1);height:28px}button{font:inherit;padding:4px 12px;border:1px solid var(--soft);background:#fff;border-radius:4px;cursor:pointer;color:var(--ink)}button[aria-pressed=true]{background:var(--c1);color:#fff;border-color:var(--c1)}button:focus-visible,input:focus-visible{outline:3px solid var(--c2);outline-offset:2px}.v{min-width:4em;text-align:right;font-variant-numeric:tabular-nums}
+#say{margin:8px 0 0;min-height:3.4em}
+#o{margin:0;padding:0 0 0 24px;max-width:520px}#o li{padding:6px 0;border-bottom:1px solid var(--line)}#o b{margin-right:10px}#o span{color:var(--soft);font-size:12.5px}.bar{height:10px;background:#eef2f7;border-radius:5px;margin-top:4px}.bar i{display:block;height:10px;background:var(--c1);border-radius:5px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div class=&quot;ctl&quot;&gt;&lt;span class=&quot;t&quot;&gt;重視すること&lt;/span&gt;&lt;button type=&quot;button&quot; data-v=&quot;c&quot; aria-pressed=&quot;true&quot;&gt;読みやすさ&lt;/button&gt;&lt;button type=&quot;button&quot; data-v=&quot;s&quot; aria-pressed=&quot;false&quot;&gt;出典&lt;/button&gt;&lt;button type=&quot;button&quot; data-v=&quot;i&quot; aria-pressed=&quot;false&quot;&gt;意図のなさ&lt;/button&gt;&lt;button type=&quot;button&quot; data-v=&quot;a&quot; aria-pressed=&quot;false&quot;&gt;見た目&lt;/button&gt;&lt;/div&gt;
+&lt;ol id=&quot;o&quot;&gt;&lt;/ol&gt;&lt;p id=&quot;say&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;&lt;noscript&gt;スクリプトが動かない環境では、本文と図の表で同じ内容を確かめられます。&lt;/noscript&gt;
+&lt;script&gt;
+var $=function(i){return document.getElementById(i)};
+function press(s,fn){var all=document.querySelectorAll(s);all.forEach(function(x){x.addEventListener(&quot;click&quot;,function(){all.forEach(function(y){y.setAttribute(&quot;aria-pressed&quot;,y===x)});fn(x.dataset.v)})})}
+
+/* 図と点数はすべて架空 */
+var D=[[&quot;簡単な棒グラフ&quot;,&quot;題名と目盛りだけ。出典はない&quot;,{c:5,s:1,i:4,a:2}],[&quot;出典付きの表&quot;,&quot;統計局の名前がある。数字が並ぶ&quot;,{c:3,s:5,i:5,a:1}],[&quot;イラスト入りの図&quot;,&quot;絵と短い文で説明する。企業の名前が大きい&quot;,{c:4,s:2,i:1,a:5}],[&quot;専門的な散布図&quot;,&quot;論文の図。軸の記号がわからない&quot;,{c:1,s:4,i:3,a:3}]];
+var T={c:[&quot;読みやすさ&quot;,&quot;すぐに読める棒グラフが上に来る。出典がないことは順位に表れない。&quot;],s:[&quot;出典&quot;,&quot;統計局の表が上に来る。難しい散布図も、論文の図なら順位が上がる。&quot;],i:[&quot;意図のなさ&quot;,&quot;宣伝に見えるイラスト入りの図が一番下になる。&quot;],a:[&quot;見た目&quot;,&quot;意図のなさで選ぶと最下位だったイラスト入りの図が、一番上になる。&quot;]};
+function draw(k){var r=D.slice().sort(function(a,b){return b[2][k]-a[2][k]});$(&quot;o&quot;).innerHTML=r.map(function(d){return &quot;&lt;li&gt;&lt;div&gt;&lt;b&gt;&quot;+d[0]+&quot;&lt;/b&gt;&lt;span&gt;&quot;+d[1]+'&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;bar&quot; role=&quot;img&quot; aria-label=&quot;'+T[k][0]+&quot; &quot;+d[2][k]+'点&quot;&gt;&lt;i style=&quot;width:'+d[2][k]*20+'%&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;/li&gt;'}).join(&quot;&quot;);$(&quot;say&quot;).textContent=T[k][1]}
+press(&quot;button&quot;,draw);draw(&quot;c&quot;);
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" sandbox="allow-scripts" loading="lazy" style="height:480px"></iframe><div class="lab-takeaway"><strong>わかること · </strong>1人の中では筋が通っていても、見る点が違う人どうしでは順位が合わない。<span class="source-badge">PDF pp. 5–8, §4.1–4.2 の結果をもとにした説明用の例。図と点数は架空</span></div></figure><h2 id="section-4">4. 全体で見えた傾向</h2>
+<figure class="data-figure"><div class="figure-head"><div><span class="figure-kicker">本ページで描き直し · 原論文 §4.2–5.1 の人数</span><h3>信頼の理由として、読みやすさを挙げた人が最も多かった</h3><p>37人のうち、順位の理由でその要素に1回以上触れた人の割合。</p></div><span class="source-badge">PDF pp. 5–12, §4.1–5.1</span></div><div class="jv"><div class="jv-row"><div class="jv-name">読みやすさ（分類全体）<small>32人 / 37人</small></div><div role="img" aria-label="割合：86.5%" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c1);width:86.5%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">86.5%</span></div></div><div class="jv-row"><div class="jv-name">　わかりやすさ（言葉）<small>31人 / 37人</small></div><div role="img" aria-label="割合：83.8%" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--cm);width:83.8%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">83.8%</span></div></div><div class="jv-row"><div class="jv-name">誠実さと透明性（分類全体）<small>26人 / 37人</small></div><div role="img" aria-label="割合：70.3%" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c1);width:70.3%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">70.3%</span></div></div><div class="jv-row"><div class="jv-name">　図の種類（言葉）<small>18人 / 37人</small></div><div role="img" aria-label="割合：48.6%" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--cm);width:48.6%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">48.6%</span></div></div><div class="jv-row"><div class="jv-name">　話題になじみがある（言葉）<small>12人 / 37人</small></div><div role="img" aria-label="割合：32.4%" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--cm);width:32.4%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">32.4%</span></div></div><div class="jv-row"><div class="jv-name">　見た目の美しさ（言葉）<small>11人 / 37人</small></div><div role="img" aria-label="割合：29.7%" style="display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;margin:2px 0"><div style="height:16px"><b style="display:block;height:16px;border-radius:0 4px 4px 0;background:var(--cm);width:29.7%"></b></div><span style="font-size:.84rem;font-variant-numeric:tabular-nums">29.7%</span></div></div></div><details class="chart-table"><summary>図の数値を表で見る</summary><table><thead><tr><th>要素</th><th>人数</th><th>割合</th></tr></thead><tbody><tr><th>読みやすさ（分類全体）</th><td>32人</td><td>86.5%</td></tr><tr><th>わかりやすさ</th><td>31人</td><td>83.8%</td></tr><tr><th>誠実さと透明性（分類全体）</th><td>26人</td><td>70.3%</td></tr><tr><th>図の種類</th><td>18人</td><td>48.6%</td></tr><tr><th>話題になじみがある</th><td>12人</td><td>32.4%</td></tr><tr><th>見た目の美しさ</th><td>11人</td><td>29.7%</td></tr></tbody></table></details><figcaption class="data-note">青は5つの大きな分類のうち人数が本文にある2つ、灰色は分類の中の個別の言葉。分類と言葉は重なるので足し合わせられない。3番目に多いとされた「出典」の人数は本文に載っていない。</figcaption></figure>
+
+<p>わかりやすさは185の説明のうち91で挙がり、ほかのどの言葉よりも多かった。</p>
+<table>
+<thead>
+<tr>
+<th>要素</th>
+<th>見る人の説明に出てきたこと</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>図の種類</td>
+<td>棒や折れ線は信じやすいとされ、イラスト入りの図解は意見が割れた</td>
+</tr>
+<tr>
+<td>出典</td>
+<td>あるだけで良いとする人が多いが、Twitterの利用者が出典の図は疑われた。誰の情報かも見られている</td>
+</tr>
+<tr>
+<td>なじみ</td>
+<td>よく知っている話題や、もともと持っていた考えに合う図は信じられやすかった</td>
+</tr>
+<tr>
+<td>見た目</td>
+<td>11人が挙げたが、多くは二番目以降の理由だった</td>
+</tr>
+</tbody></table>
+<p>順位の集計もこの傾向と合っていた。簡単な棒や折れ線は上位、専門的な論文の図は下位、イラスト入りの図解はその間に入ることが多かった。宣伝のように見えた図解は最下位になった<span class="source-ref">（PDF p. 10, §4.4）</span>。</p>
+<p>年齢、性別、学歴、グラフを作った経験と、挙げた理由との関係は、32の組み合わせのどれでも有意でなかった<span class="source-ref">（PDF p. 10, §4.5）</span>。</p>
+<h2 id="section-5">5. 数字を読むときの注意</h2>
+<h3>信じてもらえる図と、信じてよい図</h3>
+<p>この調査で多かった理由はどれもデータの正しさを確かめる行動ではない。わかりやすく、見慣れた種類で、知っている話題の図は、誤った内容でも信じられうる。著者も、少ない手がかりに頼ると大事な点を見落とすおそれがあると書いている<span class="source-ref">（PDF p. 7, §4.1.1）</span>。</p>
+<p>6つの指針を「信じてもらうための手法」としてだけ使うと、中身の確かさが置き去りになる。この注意は本ページの解釈である。</p>
+<h3>論文の中で合わない記述</h3>
+<table>
+<thead>
+<tr>
+<th>箇所</th>
+<th>合わない点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>図の種類に触れた割合</td>
+<td>本文は185のうち42を22.2%とする。計算すると22.7%になる</td>
+</tr>
+<tr>
+<td>付録への参照</td>
+<td>§4.4 は順位の分布を「付録CのFig. 5」とするが、付録CにあるのはFig. 6</td>
+</tr>
+<tr>
+<td>本文への参照</td>
+<td>§4.3.2 は「2章で述べた外部の不一致」とするが、2章にその言葉はない</td>
+</tr>
+<tr>
+<td>相手に合わせる必要</td>
+<td>§4.5 は属性ごとに作り分けなくてよい可能性を述べ、§4.2 と §6 は万人向けの作り方はないと述べる</td>
+</tr>
+</tbody></table>
+<p>最後の点は矛盾とまでは言えない。年齢や学歴では分けられないが、個人の違いは大きい、と読めば両立する。</p>
+<h3>差がないことの読み方</h3>
+<p>37人では、小さな差は見つけにくい。「有意でない」ことは「属性は関係がない」ことの証明ではなく、著者も人数の少なさを挙げている。先行研究では、グラフを読む力が信頼の違いと強く関わっていたが、この調査では測っていない<span class="source-ref">（PDF pp. 3, 10, 12）</span>。</p>
+<h3>結論の範囲</h3>
+<ul>
+<li>集めたのは、信頼について聞かれて考えた理由である。ふだん何気なく図を信じるときの手がかりは含まれない。</li>
+<li>米国の英語話者がオンラインで答えた。</li>
+<li>5回の順序は人によって変えたが、1回の中の6枚の組み合わせと並び順は全員同じだった。</li>
+<li>動かない図だけを使った。</li>
+<li>分類には判断が入り、別の人が行えば結果が変わりうる。<span class="source-ref">（PDF pp. 4, 12–13, §3.3, §5.4）</span></li>
+</ul>
+<h2 id="section-6">6. 6つの指針</h2>
+<p>著者は結果を、グラフを作る人向けの指針にまとめた<span class="source-ref">（PDF pp. 11–12, §5.1）</span>。</p>
+<ol>
+<li>データをわかりやすく示す。</li>
+<li>相手に合った種類の図を選ぶ。棒や折れ線は透明に見えやすい。</li>
+<li>信頼できる出典を必ず書く。</li>
+<li>相手が知っている話題や形式を生かす。</li>
+<li>新しい話題や複雑な図には、説明やラベルを付ける。</li>
+<li>見た目を整える。ただし詰め込みすぎない。</li>
+</ol>
+<figure class="mechanism-contrast"><figcaption><span class="figure-kicker">比較</span><strong>指針をどう使うか</strong><p>信頼を得ることと、信頼に値することを分けて、本ページで整理した。</p></figcaption><div class="contrast-grid"><section class="contrast-branch b0"><h3>中身を伝える工夫</h3><p class="contrast-lead">ためらわず取り入れる</p><dl><div><dt>対象</dt><dd>わかりやすい表示、ラベル、信頼できる出典</dd></div><div><dt>判断のしかた</dt><dd>読み手が内容を正しく言い直せるか</dd></div><div><dt>仕組み</dt><dd>出典は名前だけでなく、元のデータにたどれる形で示す。</dd></div><div><dt>意味</dt><dd>信頼の理由に多く挙がり、内容の確認にも役立つ</dd></div></dl><span class="source-badge">PDF pp. 9, 11, §4.3, §5.1。元データへの入口は本ページの補足</span></section><section class="contrast-branch b1"><h3>印象を良くする工夫</h3><p class="contrast-lead">中身を確かめてから使う</p><dl><div><dt>対象</dt><dd>なじみのある形式、整った見た目</dd></div><div><dt>判断のしかた</dt><dd>見た目を変えても、データの限界が見えるか</dd></div><div><dt>仕組み</dt><dd>不確かさや除いたデータがあるなら、見た目を整える前に書く。</dd></div><div><dt>意味</dt><dd>考えに合う図は、確かめずに信じられることがある</dd></div></dl><span class="source-badge">PDF pp. 9, 11–12, §4.3.4, §5.1。限界の書き方は本ページの補足</span></section></div></figure><p>指針は回答者の自己申告をもとにしている。著者は指針どおりに作った図で信頼や行動が変わるかを、今後の実験で確かめる必要があると書いている<span class="source-ref">（PDF p. 12, §5.3）</span>。</p>
+<h2 id="section-7">7. 引用文献で確かめたこと</h2>
+<p>論文が引く文献のうち、主張に関わる9件を確かめた。「一部」は要旨と、関係する節を検索して読んだことを指す。</p>
+<table>
+<thead>
+<tr>
+<th>文献</th>
+<th>読んだ範囲</th>
+<th>わかったこと</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://arxiv.org/abs/2308.04727">Pandey ほか, 2023</a></td>
+<td>一部</td>
+<td>信頼に関わる5つの要素を挙げ、評価が図の設計と出どころで変わることを2つの調査で示した</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2408.03800">Crouser ほか, 2024</a></td>
+<td>一部</td>
+<td>上の調査を分析し直し、図の設計と、読む力などの個人の違いの両方を調べた</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2309.16915">Elhamdadi ほか, 2023</a></td>
+<td>一部</td>
+<td>信頼を、考えて信じる面と感情で信じる面、図への信頼とデータへの信頼に分けた</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2209.14340">Elhamdadi ほか, 2022</a></td>
+<td>一部</td>
+<td>読み取りを難しくした散布図では、その会社に投資する割合が約48%に下がった（読みやすい図は約52%）</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/1901.01920">Peck ほか, 2019</a></td>
+<td>一部</td>
+<td>農村部の42人への面接で、学歴、政治的な立場、個人の経験が態度に関わっていた</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1109/TVCG.2013.234">Borkin ほか, 2013</a></td>
+<td>要旨</td>
+<td>2,070の図を集めて調べると、色や、人が見分けられる物の絵がある図は覚えられやすかった</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.2312/trvis.20191186">Xiong ほか, 2019</a></td>
+<td>要旨</td>
+<td>地図の正確さと情報の公開の度合いの評価が、信頼の評価を予測した。信頼の評価は、どの地図を選ぶかを予測しなかった</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1145/3290605.3300576">Kong ほか, 2019</a></td>
+<td>要旨</td>
+<td>題名が図の内容と食い違っていても、多くの人は図を公平だと感じ続けた</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.2312/trvis.20191187">Mayr ほか, 2019</a></td>
+<td>要旨</td>
+<td>情報を深く理解して信じる道と、表面的な手がかりで信じる道があるとした</td>
+</tr>
+</tbody></table>
+<p>Xiong らの結果は、信頼の評価と実際の行動が別に動きうることを示す。「信頼できる」と答えた図を、人が実際に使うとは限らない。McKinley らの調査も評価だけを集めているので、行動への影響は別に調べる必要がある。</p>
+<h3>読めなかった資料</h3>
+<ul>
+<li>表で「要旨」とした4件は本文を確かめていない。</li>
+<li>参加者の回答の全文は本文に載っておらず、論文が引用した例だけを読んだ。</li>
+</ul>
+<h2 id="section-8">8. 理解の確認</h2>
+<section class="understanding-check"><p class="figure-kicker">理解の確認</p><h3>結果の読み方を確かめる</h3><ol><li><p class="check-question">「個人は一貫している」と「人によって違う」は、なぜ両立するのか。</p><p class="check-hint">3章</p><details><summary>答えを見る</summary><p>同じ人は同じ点を見続けるが、その点が人ごとに違うから。並べ方の規則が1人に1つずつあると考えるとよい。</p><span class="source-badge">PDF pp. 5–8, §4.1–4.2</span></details></li><li><p class="check-question">出典を書けば必ず信頼されるとは言えないのはなぜか。</p><p class="check-hint">4章の表</p><details><summary>答えを見る</summary><p>出典が誰かも評価されるから。知らない相手や信頼していない相手が出典なら、疑いが強まることがある。</p><span class="source-badge">PDF p. 9, §4.3.3</span></details></li><li><p class="check-question">この結果から「わかりやすい図は正しい図だ」と言えないのはなぜか。</p><p class="check-hint">5章のはじめ</p><details><summary>答えを見る</summary><p>調べたのは見る人の評価で、図の正しさではないから。わかりやすく誤った図も信じられうる。</p><span class="source-badge">PDF pp. 3–4, §2.2, §3。後半は本ページの解釈</span></details></li></ol></section><h2 id="section-9">9. 資料</h2>
+<ul>
+<li>Oen McKinley, Saugat Pandey, and Alvitta Ottley. 2025. <em>Trustworthy by Design: The Viewer&#39;s Perspective on Trust in Data Visualization.</em> In CHI Conference on Human Factors in Computing Systems (CHI &#39;25), April 26–May 01, 2025, Yokohama, Japan. ACM. 17ページ。<a href="https://doi.org/10.1145/3706598.3713824">https://doi.org/10.1145/3706598.3713824</a></li>
+<li>関連する図解：<a href="visualization-guardrails.html">グラフの「いいとこ取り」を画面の側で防げるか</a>。正しいデータで誤解させる図への対策を扱う。</li>
+<li>関連する図解：<a href="map-uncertainty-trust.html">地図に不確かさを描くと信頼はどう変わるか</a>。</li>
+</ul>
+<p>原論文の図はCC BY 4.0 にもとづき切り抜いて掲載した。描き直した図は本ページで作成した。</p>
+</div></main></div><footer class="page-footer"><span><a href="https://github.com/xiaofengShi/paper-reading-skill">Paper Reading Skill</a> · 1ファイルで読める版</span><a href="#top">先頭に戻る ↑</a></footer></body></html>

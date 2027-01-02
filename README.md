@@ -7,7 +7,7 @@ Data mining, web science, machine learning and so on.
 - [FAccT 2026: データ × 公平性 × コミュニケーション](facct2026.md) (22 papers, in Japanese)
 - [CHI 2025: データ × 可視化 × コミュニケーション](chi2025.md) (22 papers, in Japanese)
 - [FAccT 2025: データ × 公平性 × コミュニケーション](facct2025.md) (22 papers, in Japanese)
-- [論文の図解](https://okiyuki99.github.io/paper/) (17 papers, in Japanese)
+- [論文の図解](https://okiyuki99.github.io/paper/) (26 papers, in Japanese)
 
 ### List
 
